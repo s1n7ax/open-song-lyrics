@@ -3,7 +3,7 @@
  * the names the cleanup's author wrote.
  */
 
-import { normalizeName, splitCredit } from './credit.js';
+import { splitCredit } from './credit.js';
 
 /**
  * Counts how often each key is seen.
@@ -14,6 +14,18 @@ import { normalizeName, splitCredit } from './credit.js';
  */
 function bump(counts, key) {
 	counts.set(key, (counts.get(key) ?? 0) + 1);
+}
+
+/**
+ * Counts how often each spelling is seen for one artist.
+ *
+ * @param {Map<string, Map<string, number>>} seen the spellings seen for each artist
+ * @param {string} artist
+ * @param {string} spelling
+ */
+function bumpSpelling(seen, artist, spelling) {
+	if (!seen.has(artist)) seen.set(artist, new Map());
+	bump(/** @type {Map<string, number>} */ (seen.get(artist)), spelling);
 }
 
 /** @param {string} text */
@@ -53,17 +65,11 @@ export function writeReport({ songs, cleaned, lists, source }) {
 	songs.forEach((song, i) => {
 		const { names, found } = cleaned[i];
 		for (const name of new Set(names)) bump(songCount, name);
-		names.forEach((name, j) => {
-			if (!siSeen.has(name)) siSeen.set(name, new Map());
-			bump(/** @type {Map<string, number>} */ (siSeen.get(name)), found[j]);
-		});
+		names.forEach((name, j) => bumpSpelling(siSeen, name, found[j]));
 		// English spellings are matched to names by position, when the counts agree.
 		const english = song.artist_name_en ? splitCredit(song.artist_name_en, actNames).names : [];
 		if (english.length !== names.length) return;
-		names.forEach((name, j) => {
-			if (!enSeen.has(name)) enSeen.set(name, new Map());
-			bump(/** @type {Map<string, number>} */ (enSeen.get(name)), normalizeName(english[j]));
-		});
+		names.forEach((name, j) => bumpSpelling(enSeen, name, english[j]));
 	});
 
 	const used = lists.artists.filter((artist) => songCount.has(artist.si));
