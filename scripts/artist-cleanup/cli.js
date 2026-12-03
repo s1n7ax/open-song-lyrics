@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cleanCorpus, ListError } from './cleanup.js';
+import { cleanCorpus, ListError, unusedEntries } from './cleanup.js';
 import { writeReport } from './report.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -51,6 +51,12 @@ try {
 			JSON.stringify(song.artists) !== JSON.stringify(cleaned[i].artists)
 	).length;
 	console.log(`${songs.length} songs, ${changed} with changed artists, written to ${output}`);
+	const unused = unusedEntries(lists, cleaned);
+	for (const [list, entries] of Object.entries(unused))
+		if (entries.length > 0)
+			console.log(
+				`${entries.length} ${list} entries match no song${entries.length <= 20 ? `: ${entries.join(', ')}` : ''}`
+			);
 } catch (error) {
 	if (!(error instanceof ListError)) throw error;
 	console.error(error.message);

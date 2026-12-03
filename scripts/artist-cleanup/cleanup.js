@@ -270,3 +270,20 @@ function checkOnlyArtistsChanged(before, after, clean) {
 			throw new Error(`track ${song.track_id}: the artist fields were not written as cleaned`);
 	});
 }
+
+/**
+ * Finds list entries that no song used, so a stale entry is reported instead of skipped
+ * silently. On an already-cleaned file every merge entry is unused, which is expected.
+ *
+ * @param {Lists} lists
+ * @param {CleanSong[]} cleaned
+ * @returns {{ merges: string[], artists: string[] }} the unused variants and chosen spellings
+ */
+export function unusedEntries(lists, cleaned) {
+	const found = new Set(cleaned.flatMap((song) => song.found));
+	const named = new Set(cleaned.flatMap((song) => song.names));
+	return {
+		merges: Object.keys(lists.merges).filter((variant) => !found.has(variant)),
+		artists: lists.artists.map((artist) => artist.si).filter((si) => !named.has(si))
+	};
+}

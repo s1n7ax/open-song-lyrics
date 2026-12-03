@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Cleaner, cleanCorpus, ListError } from './cleanup.js';
+import { Cleaner, cleanCorpus, ListError, unusedEntries } from './cleanup.js';
 
 /** @type {import('./cleanup.js').Lists} */
 const lists = {
@@ -192,5 +192,28 @@ describe('cleanCorpus', () => {
 
 	it('names every credit it cannot clean', () => {
 		expect(() => cleanCorpus(corpus([['නොදන්නා කෙනෙක්', null]]), lists)).toThrow(/නොදන්නා කෙනෙක්/);
+	});
+});
+
+describe('unusedEntries', () => {
+	it('names the list entries no song used', () => {
+		const { cleaned } = cleanCorpus(
+			corpus([
+				['භාචි සුසාන්', null],
+				['Unknown', null]
+			]),
+			lists
+		);
+		expect(unusedEntries(lists, cleaned)).toEqual({
+			merges: ['Bachi Susan', 'භාතිය සන්තුෂ්', 'තුෂාර ජො සහරා ෆ්ලැෂ්', 'unknown'],
+			artists: [
+				'අජිත් බණ්ඩාර',
+				'ශිහාන් මිහිරංග',
+				'භාතිය සහ සන්තුෂ්',
+				'රන්ධීර්',
+				'තුෂාර ජෝශප්',
+				'සහරා ෆ්ලැෂ්'
+			]
+		});
 	});
 });
