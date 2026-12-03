@@ -1,0 +1,3093 @@
+[
+	{
+		"si": "6ත් ලේන්",
+		"en": "6th Lane",
+		"kind": "act"
+	},
+	{
+		"si": "Unknown",
+		"en": "Unknown",
+		"kind": "none"
+	},
+	{
+		"si": "අංජන කල්හාර",
+		"en": "Anjana Kalhara",
+		"written": "en"
+	},
+	{
+		"si": "අංජුලා සිතාරි",
+		"en": "Anjula Sithari",
+		"written": "en"
+	},
+	{
+		"si": "අකලංක ගුණරත්න",
+		"en": "Akalanka Gunarathne"
+	},
+	{
+		"si": "අකලංක පනාපිටිය",
+		"en": "Akalanka Panapitiya"
+	},
+	{
+		"si": "අක්ෂා චාමුදි",
+		"en": "Aksha Chamudi",
+		"written": "si"
+	},
+	{
+		"si": "අජිත් ආරියරත්න",
+		"en": "Ajith Ariyarathna"
+	},
+	{
+		"si": "අජිත් පෙරේරා",
+		"en": "Ajith Perera"
+	},
+	{
+		"si": "අජිත් බණ්ඩාර",
+		"en": "Ajith Bandara"
+	},
+	{
+		"si": "අජිත් මුතුකුමාරණ",
+		"en": "Ajith Muthukumarana"
+	},
+	{
+		"si": "අතුල අධිකාරී",
+		"en": "Athula Adikari"
+	},
+	{
+		"si": "අතුල ශ්‍රී ගමගේ",
+		"en": "Athula Sri Gamage"
+	},
+	{
+		"si": "අතුල සිල්වා",
+		"en": "Athula Silva",
+		"written": "en"
+	},
+	{
+		"si": "අනිල් කුමාර",
+		"en": "Anil Kumara",
+		"written": "en"
+	},
+	{
+		"si": "අනිල් භාරති",
+		"en": "Anil Bharathi"
+	},
+	{
+		"si": "අනු මධුභාෂිණී",
+		"en": "Anu Madhubhashinie",
+		"written": "si"
+	},
+	{
+		"si": "අනුක් දිල්ෂාන්",
+		"en": "Anuk Dilshan"
+	},
+	{
+		"si": "අනුපම ගුණසේකර",
+		"en": "Anupama Gunasekara"
+	},
+	{
+		"si": "අනුර සේනානායක",
+		"en": "Anura Senanayake",
+		"written": "en"
+	},
+	{
+		"si": "අනුරාධ පෙරේරා",
+		"en": "Anuradha Perera"
+	},
+	{
+		"si": "අනුෂ්ක උදාන",
+		"en": "Anushka Udana"
+	},
+	{
+		"si": "අනෙකුත් ගායකයන්",
+		"en": "Other singers",
+		"kind": "none",
+		"written": "en"
+	},
+	{
+		"si": "අනෝජ් එදිරිමාන්න",
+		"en": "Anoj Edirimanna",
+		"written": "en"
+	},
+	{
+		"si": "අප්සරා ද සිල්වා",
+		"en": "Apsara De Silva",
+		"written": "en"
+	},
+	{
+		"si": "අපි මචං",
+		"en": "Api Machan"
+	},
+	{
+		"si": "අබේවර්ධන බාලසූරිය",
+		"en": "Abeywardana Balasuriya"
+	},
+	{
+		"si": "අභිෂේකා විමලවීර",
+		"en": "Abhisheka Wimalaweera"
+	},
+	{
+		"si": "අමන්ද",
+		"en": "Amanda"
+	},
+	{
+		"si": "අමරසිරි පීරිස්",
+		"en": "Amarasiri Peiris"
+	},
+	{
+		"si": "අමරා රණතුංග",
+		"en": "Amara Ranathunga",
+		"written": "en"
+	},
+	{
+		"si": "අමල්",
+		"en": "Amal"
+	},
+	{
+		"si": "අමල් පෙරේරා",
+		"en": "Amal Perera"
+	},
+	{
+		"si": "අමායා අදිකාරී",
+		"en": "Amaya Adikari",
+		"written": "en"
+	},
+	{
+		"si": "අමිත් ප්‍රියශාන්ත",
+		"en": "Amith Priyashantha",
+		"written": "en"
+	},
+	{
+		"si": "අමිතා වැදිසිංහ",
+		"en": "Amitha Wadisinghe"
+	},
+	{
+		"si": "අමිල නදීෂානි",
+		"en": "Amila Nadeeshani"
+	},
+	{
+		"si": "අමිල නිදහස",
+		"en": "Amila Nidahasa"
+	},
+	{
+		"si": "අමිල පෙරේරා",
+		"en": "Amila Perera"
+	},
+	{
+		"si": "අමිල බද්දේගම",
+		"en": "Amila Baddegama",
+		"written": "en"
+	},
+	{
+		"si": "අමිල සඳරුවන්",
+		"en": "Amila Sandaruwan",
+		"written": "en"
+	},
+	{
+		"si": "අමේෂ්",
+		"en": "Amesh",
+		"written": "en"
+	},
+	{
+		"si": "අයි. සේනාරත්න",
+		"en": "I. Senarathna",
+		"written": "si"
+	},
+	{
+		"si": "අයෝමි පෙරේරා",
+		"en": "Ayomi Perera",
+		"written": "en"
+	},
+	{
+		"si": "අර්ල් ප්‍රනාන්දු",
+		"en": "Earl Fernando",
+		"written": "en"
+	},
+	{
+		"si": "අරුණ තමෙල්",
+		"en": "Aruna Thamel"
+	},
+	{
+		"si": "අරුණ පන්විලගේ",
+		"en": "Aruna Panvilage"
+	},
+	{
+		"si": "අරුණ ලිං",
+		"en": "Aruna Lian"
+	},
+	{
+		"si": "අවන්ත උදේෂ්",
+		"en": "Avantha Udesh",
+		"written": "si"
+	},
+	{
+		"si": "අශාන් ප්‍රනාන්දු",
+		"en": "Ashan Fernando"
+	},
+	{
+		"si": "අශාන් ලක්ෂිත",
+		"en": "Ashan Lakshitha",
+		"written": "si"
+	},
+	{
+		"si": "අශාන්ති",
+		"en": "Ashanthi"
+	},
+	{
+		"si": "අෂාන් ජයකොඩි",
+		"en": "Ashan Jayakodi",
+		"written": "en"
+	},
+	{
+		"si": "අසංක ප්‍රියමන්ත",
+		"en": "Asanka Priyamantha"
+	},
+	{
+		"si": "අසංක ප්‍රියමන්ත පීරිස්",
+		"en": "Asanka Priyamantha Peris"
+	},
+	{
+		"si": "අසංක සහබන්දු",
+		"en": "Asanka Sahabandu"
+	},
+	{
+		"si": "ආත්මා ලියනගේ",
+		"en": "Athma Liyanage"
+	},
+	{
+		"si": "ආදිත්‍ය පෙරේරා",
+		"en": "Adithya Perera",
+		"written": "en"
+	},
+	{
+		"si": "ආනන්ද සනත් විමලවිර",
+		"en": "Ananda Sanath Wimalaweera",
+		"written": "en"
+	},
+	{
+		"si": "ආශා එදිරිසිංහ",
+		"en": "Asha Edirisinghe"
+	},
+	{
+		"si": "ඇන්ජලීන් ගුණතිලක",
+		"en": "Anjaleen Gunathilaka"
+	},
+	{
+		"si": "ඇන්ටන් ජෝන්ස්",
+		"en": "Anton Johns"
+	},
+	{
+		"si": "ඇන්ටන් රොඩ්‍රිගෝ",
+		"en": "Anton Rodrigo",
+		"written": "en"
+	},
+	{
+		"si": "ඇන්ස්ලී මාලේවන",
+		"en": "Annesley Malewana"
+	},
+	{
+		"si": "ඉන්ද්‍රචාපා ලියනගේ",
+		"en": "Indrachapa Liyanage"
+	},
+	{
+		"si": "ඉන්ද්‍රජිත් දොලමුල්ල",
+		"en": "Indrajith Dolamulla"
+	},
+	{
+		"si": "ඉන්ද්‍රනි බෝගොඩ",
+		"en": "Indrani Bogoda",
+		"written": "en"
+	},
+	{
+		"si": "ඉන්ද්‍රාණි සේනාරත්න",
+		"en": "Indrani Senarathna",
+		"written": "en"
+	},
+	{
+		"si": "ඉන්ද්‍රානි පෙරේරා",
+		"en": "Indrani Perera"
+	},
+	{
+		"si": "ඉන්ද්‍රානි විජේබණ්ඩාර",
+		"en": "Indrani Wijebandara"
+	},
+	{
+		"si": "ඉන්දික ප්‍රසාද්",
+		"en": "Indika Prasad"
+	},
+	{
+		"si": "ඉන්දික ප්‍රියසාද්",
+		"en": "Indika Priyasad",
+		"written": "en"
+	},
+	{
+		"si": "ඉන්දික රුවන්",
+		"en": "Indika Ruwan",
+		"written": "si"
+	},
+	{
+		"si": "ඉන්දිකා උපමාලි",
+		"en": "Indika Upamali"
+	},
+	{
+		"si": "ඉන්ඵාස්",
+		"en": "Infaas"
+	},
+	{
+		"si": "ඉඳුනිල් අන්දරමාන",
+		"en": "Indunil Andaramana",
+		"written": "en"
+	},
+	{
+		"si": "ඉමන් පෙරේරා",
+		"en": "Iman Perera"
+	},
+	{
+		"si": "ඉමේෂ් ගුණසේකර",
+		"en": "Imesh Gunasekara",
+		"written": "en"
+	},
+	{
+		"si": "ඉරාජ්",
+		"en": "Iraj"
+	},
+	{
+		"si": "ඉශාන් ප්‍රියසංක",
+		"en": "Ishan Priyasanka",
+		"written": "en"
+	},
+	{
+		"si": "ඉෂාක් බේග්",
+		"en": "Ishaq Beig",
+		"written": "si"
+	},
+	{
+		"si": "ඉෂාන් උදේශ",
+		"en": "Ishan Udesha",
+		"written": "en"
+	},
+	{
+		"si": "ඉෂාර සම්පත්",
+		"en": "Ishara Sampath",
+		"written": "en"
+	},
+	{
+		"si": "ඉසංක ජයවර්ධන",
+		"en": "Isanka Jayawardena",
+		"written": "en"
+	},
+	{
+		"si": "ඉසුරු අතපත්තු",
+		"en": "Isuru Athapaththu",
+		"written": "en"
+	},
+	{
+		"si": "ඉසුරු අබේසූරිය",
+		"en": "Isuru Abeysuriya",
+		"written": "en"
+	},
+	{
+		"si": "ඉසුරු රන්දික",
+		"en": "Isuru Randika",
+		"written": "en"
+	},
+	{
+		"si": "උදය නදීෂාන්",
+		"en": "Udaya Nadeeshan",
+		"written": "en"
+	},
+	{
+		"si": "උදය ශ්‍රී",
+		"en": "Udaya Sri"
+	},
+	{
+		"si": "උදය ශ්‍රී වික්‍රමසිංහ",
+		"en": "Udaya Sri Wickramasinghe"
+	},
+	{
+		"si": "උදාර රත්නායක",
+		"en": "Udara Rathnayake",
+		"written": "en"
+	},
+	{
+		"si": "උදිත අනුපම අල්විස්",
+		"en": "Uditha Anupama Alwis"
+	},
+	{
+		"si": "උදේශ් ඉන්දුල",
+		"en": "Udesh Indula"
+	},
+	{
+		"si": "උදේශ් මනොජ්",
+		"en": "Udesh Manoj",
+		"written": "en"
+	},
+	{
+		"si": "උපාලි කන්නංගර",
+		"en": "Upali Kannangara"
+	},
+	{
+		"si": "උපාලි රන්තිලක",
+		"en": "Upali Ranthilaka",
+		"written": "en"
+	},
+	{
+		"si": "උපුල් ශාන්ත සන්නස්ගල",
+		"en": "Upul Shantha Sannasgala",
+		"written": "en"
+	},
+	{
+		"si": "උපේකා නිර්මානි",
+		"en": "Upeka Nirmani"
+	},
+	{
+		"si": "උමාරා සිංහවංශ",
+		"en": "Umara Sinhawansa",
+		"written": "en"
+	},
+	{
+		"si": "උමාරියා සිංහවංශ",
+		"en": "Umaria Sinhawansa",
+		"written": "en"
+	},
+	{
+		"si": "උමාලි",
+		"en": "Umali",
+		"written": "en"
+	},
+	{
+		"si": "උරේෂ රවිහාරි",
+		"en": "Uresha Ravihari"
+	},
+	{
+		"si": "උසි සඳීර",
+		"en": "Uzi Sandeera",
+		"written": "si"
+	},
+	{
+		"si": "එකෝ එන්ටර්ටේන්මන්ට්",
+		"en": "Echo Entertainment",
+		"written": "si"
+	},
+	{
+		"si": "එච්. ආර්. ජෝතිපාල",
+		"en": "H. R. Jothipala"
+	},
+	{
+		"si": "එඩ්වඩ් ජයකොඩි",
+		"en": "Edward Jayakody"
+	},
+	{
+		"si": "එම්. එස්. ප්‍රනාන්දු",
+		"en": "M. S. Fernando"
+	},
+	{
+		"si": "එම්. ජී. ධනුෂ්ක",
+		"en": "M. G. Dhanushka",
+		"written": "si"
+	},
+	{
+		"si": "එරංග අබේගුණසේකර",
+		"en": "Eranga Abeygunasekara",
+		"written": "si"
+	},
+	{
+		"si": "එරංග මධුශංක",
+		"en": "Eranga Madhushanka",
+		"written": "en"
+	},
+	{
+		"si": "එරංග මිතුන්",
+		"en": "Eranga Mithun",
+		"written": "en"
+	},
+	{
+		"si": "එරංග වීරකෝන්",
+		"en": "Eranga Weerakoon",
+		"written": "en"
+	},
+	{
+		"si": "එරන්ද පැතුම්",
+		"en": "Eranda Pathum",
+		"written": "en"
+	},
+	{
+		"si": "එරන්දි මධුෂිකා",
+		"en": "Erandi Madhushika",
+		"written": "en"
+	},
+	{
+		"si": "ඔගිව් තරංග",
+		"en": "Ogiw Tharanga",
+		"written": "en"
+	},
+	{
+		"si": "ඔලු වසන්ති",
+		"en": "Olu Wasanthi"
+	},
+	{
+		"si": "ඔෂානි සංදීපා",
+		"en": "Oshani Sandeepa",
+		"written": "en"
+	},
+	{
+		"si": "ඕල් රයිට්",
+		"en": "All Right",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "ඕෂධ ආකාශ්",
+		"en": "Oshadha Akash",
+		"written": "si"
+	},
+	{
+		"si": "ඕෂධී ප්‍රතිභාණි",
+		"en": "Oshadhi Prathibhani",
+		"written": "en"
+	},
+	{
+		"si": "කපිලන් කුගවෙල්",
+		"en": "Kapilan Kugavel"
+	},
+	{
+		"si": "කමල් අද්දරආරච්චි",
+		"en": "Kamal Addararachchi"
+	},
+	{
+		"si": "කමල් චිත්‍රසේන",
+		"en": "Kamal Chithrasena"
+	},
+	{
+		"si": "කයිසර්",
+		"en": "Kaizer"
+	},
+	{
+		"si": "කරුණාරත්න අබේසේකර",
+		"en": "Karunarathna Abesekara",
+		"written": "en"
+	},
+	{
+		"si": "කරුණාරත්න දිවුල්ගනේ",
+		"en": "Karunaratna Divulgane"
+	},
+	{
+		"si": "කලනි සේනානායක",
+		"en": "Kalani Senanayake",
+		"written": "en"
+	},
+	{
+		"si": "කල්පනා කාවින්දි",
+		"en": "Kalpana Kavindi"
+	},
+	{
+		"si": "කවීෂ කවිරාජ්",
+		"en": "Kaweesha Kaviraj"
+	},
+	{
+		"si": "කසුන්",
+		"en": "Kasun"
+	},
+	{
+		"si": "කසුන් කල්හාර",
+		"en": "Kasun Kalhara"
+	},
+	{
+		"si": "කසුන් චාමිකර",
+		"en": "Kasun Chamikara"
+	},
+	{
+		"si": "කළිඳු ගම්ලත්",
+		"en": "Kalindu Gamlath",
+		"written": "en"
+	},
+	{
+		"si": "ක්ලැරන්ස් විජේවර්ධන",
+		"en": "Clarence Wijewardena"
+	},
+	{
+		"si": "ක්‍රිෂාන්ත එරන්දක",
+		"en": "Krishantha Erandaka"
+	},
+	{
+		"si": "ක්‍රිස්ටෝපර් පෝල්",
+		"en": "Christopher Paul",
+		"written": "en"
+	},
+	{
+		"si": "කාටූන් සින්දු",
+		"en": "Cartoon Songs",
+		"kind": "none"
+	},
+	{
+		"si": "කාවින්ද්‍යා අදිකාරී",
+		"en": "Kavindya Adikari"
+	},
+	{
+		"si": "කාවින්දි තක්ෂිලා",
+		"en": "Kavindi Thakshila",
+		"written": "en"
+	},
+	{
+		"si": "කාශ්‍යප දිසානායක",
+		"en": "Kashyapa Dissanayake",
+		"written": "en"
+	},
+	{
+		"si": "කැළුම් හෙට්ටිආරච්චි",
+		"en": "Kalum Hettiarachchi",
+		"written": "en"
+	},
+	{
+		"si": "කිංස්ලි පීරිස්",
+		"en": "Kingsley Peiris"
+	},
+	{
+		"si": "කිත්සිරි ජයසේකර",
+		"en": "Kithsiri Jayasekara"
+	},
+	{
+		"si": "කීර්ති පැස්කුවෙල්",
+		"en": "Keerthi Pasquel"
+	},
+	{
+		"si": "කුමාරසිරි පතිරණ",
+		"en": "Kumarasiri Pathirana"
+	},
+	{
+		"si": "කුමාරි මුණසිංහ",
+		"en": "Kumari Munasinghe",
+		"written": "en"
+	},
+	{
+		"si": "කුෂානි සඳරේඛා",
+		"en": "Kushani Sandareka"
+	},
+	{
+		"si": "කෙශාන් ශෂීන්ද්‍ර",
+		"en": "Keshan Shashindra"
+	},
+	{
+		"si": "කේ. සේන",
+		"en": "K. Sena",
+		"written": "en"
+	},
+	{
+		"si": "කෝටිපතියෝ ටෙලිනාට්‍යයෙන්",
+		"en": "Kotipathiyo Teledrama",
+		"kind": "none",
+		"written": "en"
+	},
+	{
+		"si": "ගයන් අරෝෂ",
+		"en": "Gayan Arosha"
+	},
+	{
+		"si": "ගයන් ගුනවර්දේනේ",
+		"en": "Gayan Gunawardene"
+	},
+	{
+		"si": "ගයන් පෙරේරා",
+		"en": "Gayan Perera"
+	},
+	{
+		"si": "ගයන්ත",
+		"en": "Gayantha"
+	},
+	{
+		"si": "ගයන්ත විජේරත්න",
+		"en": "Gayantha Wijerathna",
+		"written": "en"
+	},
+	{
+		"si": "ගයනි මදූශා",
+		"en": "Gayani Madusha"
+	},
+	{
+		"si": "ගයානි කෞෂල්‍යා",
+		"en": "Gayani Kaushalya"
+	},
+	{
+		"si": "ගයාෂාන් බුද්ධික",
+		"en": "Gayashan Buddika",
+		"written": "si"
+	},
+	{
+		"si": "ග්‍රේෂන් ආනන්ද",
+		"en": "Greshan Ananda"
+	},
+	{
+		"si": "ග්‍රේෂන් ජයමහ",
+		"en": "Greshan Jayamaha"
+	},
+	{
+		"si": "ගාමිණී සෙනෙවිරත්න",
+		"en": "Gamini Senevirathna",
+		"written": "en"
+	},
+	{
+		"si": "ගැලැක්සීස්",
+		"en": "Galaxies",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "ගිහාන් ලියනාරච්චි",
+		"en": "Gihan Liyanarachchi",
+		"written": "en"
+	},
+	{
+		"si": "ගුණදාස කපුගේ",
+		"en": "Gunadasa Kapuge"
+	},
+	{
+		"si": "ගෞරව් දගාඕන්කර්",
+		"en": "Gaurav Dagaonkar",
+		"written": "si"
+	},
+	{
+		"si": "චතුරිකා ප්‍රියදර්ශනී",
+		"en": "Chathurika Priyadarshani",
+		"written": "en"
+	},
+	{
+		"si": "චන්දන එච්",
+		"en": "Chandana H",
+		"written": "si"
+	},
+	{
+		"si": "චන්දන ලියනාරච්චි",
+		"en": "Chandana Liyanarachchi"
+	},
+	{
+		"si": "චන්ද්‍ර කුමාර කන්දනාරච්චි",
+		"en": "Chandrakumara Kandanarachchi",
+		"written": "en"
+	},
+	{
+		"si": "චන්ද්‍රලේකා පෙරේරා",
+		"en": "Chandraleka Perera"
+	},
+	{
+		"si": "චන්ද්‍රසේන හෙට්ටිආරච්චි",
+		"en": "Chandrasena Hettiarachchi"
+	},
+	{
+		"si": "චන්ද්‍රිකා සිරිවර්ධන",
+		"en": "Chandrika Siriwardena",
+		"written": "en"
+	},
+	{
+		"si": "චන්දිමාල් ෆ්රනාන්දු",
+		"en": "Chandimal Fernando"
+	},
+	{
+		"si": "චමත් ප්‍රියංග",
+		"en": "Chamath Priyanga",
+		"written": "en"
+	},
+	{
+		"si": "චමත් සංගීත්",
+		"en": "Chamath Sangeeth",
+		"written": "si"
+	},
+	{
+		"si": "චම්පික වීරසේකර",
+		"en": "Champika Weerasekara",
+		"written": "en"
+	},
+	{
+		"si": "චමෝද් ශිවන්ත",
+		"en": "Chamod Shiwantha",
+		"written": "en"
+	},
+	{
+		"si": "චරිත අත්තලගේ",
+		"en": "Charitha Attalage"
+	},
+	{
+		"si": "චරිත් මදුරංග",
+		"en": "Charith Maduranga",
+		"written": "en"
+	},
+	{
+		"si": "චරිතා ප්‍රියදර්ශනී පීරිස්",
+		"en": "Charitha Priyadarshani Peiris"
+	},
+	{
+		"si": "චලක චමුපති",
+		"en": "Chalaka Chamupathi",
+		"written": "en"
+	},
+	{
+		"si": "චානක වීරසිංහ",
+		"en": "Chanaka Weerasinghe",
+		"written": "en"
+	},
+	{
+		"si": "චාන්දනී හෙට්ටිආරච්චී",
+		"en": "Chandani Hettiarachchi",
+		"written": "en"
+	},
+	{
+		"si": "චානුක තිලකරත්න",
+		"en": "Chanuka Thilakarathna",
+		"written": "en"
+	},
+	{
+		"si": "චානුක මොර",
+		"en": "Chanuka Mora"
+	},
+	{
+		"si": "චාමර කුලතුංග",
+		"en": "Chamara Kulathunga",
+		"written": "en"
+	},
+	{
+		"si": "චාමර දිසානායක",
+		"en": "Chamara Dissanayake",
+		"written": "en"
+	},
+	{
+		"si": "චාමර පියශාන්ත",
+		"en": "Chamara Piyashantha",
+		"written": "en"
+	},
+	{
+		"si": "චාමර රණවක",
+		"en": "Chamara Ranawaka"
+	},
+	{
+		"si": "චාමර වීරසිංහ",
+		"en": "Chamara Weerasinghe"
+	},
+	{
+		"si": "චාමික සිරිමාන්න",
+		"en": "Chamika Sirimanna"
+	},
+	{
+		"si": "චිත්‍රාල් සෝමපාල",
+		"en": "Chitral Somapala"
+	},
+	{
+		"si": "චින්තී",
+		"en": "Chinthy",
+		"written": "si"
+	},
+	{
+		"si": "චිල්ඩ් ඩ්‍රම්",
+		"en": "Child Drum",
+		"written": "si"
+	},
+	{
+		"si": "චිලී තිලංක",
+		"en": "Chillie"
+	},
+	{
+		"si": "ජගත් වික්‍රමසිංහ",
+		"en": "Jagath Wickramasinghe"
+	},
+	{
+		"si": "ජන",
+		"en": "Jana"
+	},
+	{
+		"si": "ජනක වික්‍රමසිංහ",
+		"en": "Janaka Wickramasinghe"
+	},
+	{
+		"si": "ජනක සූරියබණ්ඩාර",
+		"en": "Janaka Sooriyabandara",
+		"written": "en"
+	},
+	{
+		"si": "ජනිත් ඉද්දමල්ගොඩ",
+		"en": "Janith Iddamalgoda",
+		"written": "en"
+	},
+	{
+		"si": "ජය ශ්‍රී",
+		"en": "Jaya Sri"
+	},
+	{
+		"si": "ජයතු සඳරුවන්",
+		"en": "Jayathu Sandaruwan",
+		"written": "en"
+	},
+	{
+		"si": "ජයන්ත දිසානායක",
+		"en": "Jayantha Dissanayake",
+		"written": "en"
+	},
+	{
+		"si": "ජයසිරි අමරසේකර",
+		"en": "Jayasiri Amarasekara",
+		"written": "en"
+	},
+	{
+		"si": "ජැක්සන් ඇන්තනී",
+		"en": "Jackson Anthony"
+	},
+	{
+		"si": "ජිත්මි අබේරත්න",
+		"en": "Jithmi Abeyratne",
+		"written": "si"
+	},
+	{
+		"si": "ජීවන් ප්‍රනාන්දු",
+		"en": "Jeewan Fernando",
+		"written": "en"
+	},
+	{
+		"si": "ජීවන්ත හේවාබන්දු",
+		"en": "Jeewantha Hewabandu"
+	},
+	{
+		"si": "ජූඩ් රොගන්ස්",
+		"en": "Jude Rogans",
+		"written": "en"
+	},
+	{
+		"si": "ජොලි සීයා",
+		"en": "Jolly Seeya",
+		"written": "en"
+	},
+	{
+		"si": "ජෝ. බී. පෙරේරා",
+		"en": "Joe B. Perera",
+		"written": "en"
+	},
+	{
+		"si": "ජෝන් ද සිල්වා",
+		"en": "John De Silva",
+		"written": "en"
+	},
+	{
+		"si": "ටි ජේ ගමගේ",
+		"en": "T. J. Gamage",
+		"written": "en"
+	},
+	{
+		"si": "ටිරාන් අකුරැස්ස",
+		"en": "Tiran Akuressa",
+		"written": "en"
+	},
+	{
+		"si": "ටිරාන් යාපා",
+		"en": "Tiran Yapa"
+	},
+	{
+		"si": "ටිරෝන් මද්දුමගේ",
+		"en": "Tiron Maddumage",
+		"written": "en"
+	},
+	{
+		"si": "ටී. එම්. ජයරත්න",
+		"en": "T. M. Jayarathna"
+	},
+	{
+		"si": "ටීෂා",
+		"en": "Teesha"
+	},
+	{
+		"si": "ටෙහාන් පෙරේරා",
+		"en": "Tehan Perera"
+	},
+	{
+		"si": "ඩබ්ලිව්. ඩී. අමරදේව",
+		"en": "W. D. Amaradeva"
+	},
+	{
+		"si": "ඩබ්ලිව්.ඩී. ආරියසිංහ",
+		"en": "W. D. Ariyasinghe",
+		"written": "en"
+	},
+	{
+		"si": "ඩ්බ්ලිව්.එම්.එම්.බි.බණ්ඩාර",
+		"en": "W. M. M. B. Bandara",
+		"written": "en"
+	},
+	{
+		"si": "ඩැඩී",
+		"en": "Daddy",
+		"kind": "act"
+	},
+	{
+		"si": "ඩිකී බෝයි",
+		"en": "Diky Boy",
+		"written": "si"
+	},
+	{
+		"si": "ඩී ටැප්",
+		"en": "D Tap",
+		"written": "si"
+	},
+	{
+		"si": "ඩීඑන්ඒ",
+		"en": "DNA",
+		"written": "si"
+	},
+	{
+		"si": "ඩීජේ ජේඑන්කේ",
+		"en": "DJ JNK",
+		"written": "si"
+	},
+	{
+		"si": "ඩෙස්මන්ඩ් ද සිල්වා",
+		"en": "Desmond De Silva"
+	},
+	{
+		"si": "තනිදු දිල්ශාන්",
+		"en": "Thanidu Dilshan",
+		"written": "en"
+	},
+	{
+		"si": "තරංග දිල්ෂාන්",
+		"en": "Tharanga Dilshan",
+		"written": "en"
+	},
+	{
+		"si": "තරිඳු",
+		"en": "Tharindu"
+	},
+	{
+		"si": "තරිඳු අර්සකුලරත්න",
+		"en": "Tharindu Arsakularathna",
+		"written": "en"
+	},
+	{
+		"si": "තරිඳු දම්සර",
+		"en": "Tharindu Damsara"
+	},
+	{
+		"si": "තරිඳු නිර්මාණ",
+		"en": "Tharindu Nirmana"
+	},
+	{
+		"si": "තරිඳු මිතිල",
+		"en": "Tharindu N Mithila"
+	},
+	{
+		"si": "තරිඳු රුවන්ත",
+		"en": "Tharindu Ruwantha",
+		"written": "en"
+	},
+	{
+		"si": "තරූ හෙට්ටිආරච්චි",
+		"en": "Tharu Hettiarachchi",
+		"written": "en"
+	},
+	{
+		"si": "තශ්මිල සේනාධිර",
+		"en": "Thashmila Senadhira",
+		"written": "en"
+	},
+	{
+		"si": "තානුර මධුගීත්",
+		"en": "Thanura Madhugeeth",
+		"written": "en"
+	},
+	{
+		"si": "තාරක",
+		"en": "Tharaka"
+	},
+	{
+		"si": "තාරක කුමාරතුංග",
+		"en": "Tharaka Kumarathunga",
+		"written": "si"
+	},
+	{
+		"si": "තාරක ගුණරත්නේ",
+		"en": "Tharaka Gunarathne"
+	},
+	{
+		"si": "තිලංක හේරත්",
+		"en": "Thilanka Herath",
+		"written": "si"
+	},
+	{
+		"si": "තිලකසිරි රත්නායක",
+		"en": "Thilakasiri Rathnayake",
+		"written": "en"
+	},
+	{
+		"si": "තිලින ආර්",
+		"en": "Thilina R"
+	},
+	{
+		"si": "තිලින බොරලෙස්ස",
+		"en": "Thilina Boralessa"
+	},
+	{
+		"si": "තිලින රුහුණගේ",
+		"en": "Thilina Ruhunage"
+	},
+	{
+		"si": "තිවංක දිල්ශාන්",
+		"en": "Thiwanka Dilshan"
+	},
+	{
+		"si": "තිසර චානක",
+		"en": "Thisara Chanaka",
+		"written": "en"
+	},
+	{
+		"si": "තිසර වීරසිංහ",
+		"en": "Thisara Weerasinghe",
+		"written": "en"
+	},
+	{
+		"si": "තිළිණ ලක්ෂාන්",
+		"en": "Thilina Lakshan",
+		"written": "en"
+	},
+	{
+		"si": "තීක්ෂණ අනුරාධ",
+		"en": "Theekshana Anuradha"
+	},
+	{
+		"si": "තුම් කල සේ පෙම් දෙවොලේ",
+		"en": "Thum Kala Se Pem Dewole",
+		"kind": "none",
+		"written": "en"
+	},
+	{
+		"si": "තුෂාර ගල්ලැස්සගේ",
+		"en": "Thushara Gallessage"
+	},
+	{
+		"si": "තුෂාර ජෝශප්",
+		"en": "Thushara Joseph",
+		"written": "en"
+	},
+	{
+		"si": "තුෂාර සදකැලුම්",
+		"en": "Thushara Sadakalum",
+		"written": "en"
+	},
+	{
+		"si": "තුෂාර සුබසිංහ",
+		"en": "Thushara Subhasinghe"
+	},
+	{
+		"si": "ද ජිප්සීස්",
+		"en": "The Gypsies",
+		"kind": "act"
+	},
+	{
+		"si": "දමයන්ති ජයසූරිය",
+		"en": "Damayanthi Jayasuriya"
+	},
+	{
+		"si": "දම්මික එදිරිසිංහ",
+		"en": "Dammika Edirisinghe"
+	},
+	{
+		"si": "දම්මික ඒකනායක",
+		"en": "Dammika Ekanayake",
+		"written": "si"
+	},
+	{
+		"si": "දමිත් අසංක",
+		"en": "Damith Asanka"
+	},
+	{
+		"si": "දයා ද අල්විස්",
+		"en": "Daya De Alwis"
+	},
+	{
+		"si": "දයාන් විතාරණ",
+		"en": "Dayan Witharana"
+	},
+	{
+		"si": "දයාරත්න පෙරේරා",
+		"en": "Dayarathna Perera"
+	},
+	{
+		"si": "දයාරත්න රණතුංග",
+		"en": "Dayarathna Ranathunga"
+	},
+	{
+		"si": "දයාසිරි ජයසේකර",
+		"en": "Dayasiri Jayasekara"
+	},
+	{
+		"si": "දසුන් මදුෂාන්",
+		"en": "Dasun Madushan"
+	},
+	{
+		"si": "දිනුප කෝදාගොඩ",
+		"en": "Dinupa Kodagoda"
+	},
+	{
+		"si": "දිනූශ",
+		"en": "Dinusha",
+		"written": "en"
+	},
+	{
+		"si": "දිනේශ් ගමගේ",
+		"en": "Dinesh Gamage"
+	},
+	{
+		"si": "දිනේෂ් තරංග",
+		"en": "Dinesh Tharanga"
+	},
+	{
+		"si": "දිනේෂ් තරඟ ෆ්රනාන්දු",
+		"en": "Dinesh Tharanga Fernando"
+	},
+	{
+		"si": "දිමංක වෙල්ලාලගේ",
+		"en": "Dimanka Wellalage"
+	},
+	{
+		"si": "දිල්කි උරේෂා",
+		"en": "Dilki Uresha"
+	},
+	{
+		"si": "දිල්රුක්ෂි ජයකොඩි",
+		"en": "Dilrukshi Jayakodi"
+	},
+	{
+		"si": "දිල්රුක්ෂි පෙරේරා",
+		"en": "Dilrukshi Perera"
+	},
+	{
+		"si": "දිල්ෂාන් වීරසිංහ",
+		"en": "Dilshan Weerasinghe"
+	},
+	{
+		"si": "දිලීප සාරංග",
+		"en": "Dileepa Saranga"
+	},
+	{
+		"si": "දිලුම් තේජන",
+		"en": "Dilum Thejana"
+	},
+	{
+		"si": "දීපා දමයන්ති",
+		"en": "Deepa Damayanthi",
+		"written": "en"
+	},
+	{
+		"si": "දීපාල් සිල්වා",
+		"en": "Deepal Silva",
+		"written": "en"
+	},
+	{
+		"si": "දීපිකා ප්‍රියදර්ශනී",
+		"en": "Deepika Priyadarshani"
+	},
+	{
+		"si": "දුමාල් වර්ණකුලසුරිය",
+		"en": "Dumal Warnakulasuriya"
+	},
+	{
+		"si": "දුමින්ද සම්පත්",
+		"en": "Duminda Sampath",
+		"written": "en"
+	},
+	{
+		"si": "දුෂ්යන්ත් වීරමන්",
+		"en": "Dushyanth Weeraman"
+	},
+	{
+		"si": "දුෂාන් ජයතිලක",
+		"en": "Dushan Jayathilaka"
+	},
+	{
+		"si": "දෙනුවන් කෞෂක",
+		"en": "Denuwan Kaushaka",
+		"written": "en"
+	},
+	{
+		"si": "දෙරණ ඩ්‍රීම් ස්ටාර්",
+		"en": "Derana Dream Star",
+		"kind": "none",
+		"written": "si"
+	},
+	{
+		"si": "දෙලෝන්",
+		"en": "Delon"
+	},
+	{
+		"si": "දෙවෙනි ඉණිම ටෙලිනාට්‍යය",
+		"en": "Deweni Inima Teledrama",
+		"kind": "none",
+		"written": "si"
+	},
+	{
+		"si": "දේවශ්‍රී",
+		"en": "Devashrie",
+		"written": "si"
+	},
+	{
+		"si": "ධනපාල උඩවත්ත",
+		"en": "Danapala Udawaththa"
+	},
+	{
+		"si": "ධනිත් ශ්‍රී",
+		"en": "Dhanith Sri"
+	},
+	{
+		"si": "ධම්මික ප්‍රසාද්",
+		"en": "Dhammika Prasad",
+		"written": "en"
+	},
+	{
+		"si": "ධර්මදාස වල්පොල",
+		"en": "Dharmadasa Walpola"
+	},
+	{
+		"si": "ධර්මරත්න බ්‍රදර්ස්",
+		"en": "Dharmarathna Brothers",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "නතාලි රෙබෙකා",
+		"en": "Nathali Rebecca",
+		"written": "si"
+	},
+	{
+		"si": "නතාෂා",
+		"en": "Natasha"
+	},
+	{
+		"si": "නතාෂා පෙරේරා",
+		"en": "Natasha Perera"
+	},
+	{
+		"si": "නදිනි ප්‍රේමදාස",
+		"en": "Nadini Premadasa"
+	},
+	{
+		"si": "නදීක ගුරුගේ",
+		"en": "Nadeeka Guruge"
+	},
+	{
+		"si": "නදීක ජයවර්දන",
+		"en": "Nadeeka Jayawardana"
+	},
+	{
+		"si": "නදීමල් පෙරේරා",
+		"en": "Nadeemal Perera"
+	},
+	{
+		"si": "නදීර කසුන් ගමගේ",
+		"en": "Nadeera Kasun Gamage",
+		"written": "en"
+	},
+	{
+		"si": "නදීර නෝනිස්",
+		"en": "Nadeera Nonis"
+	},
+	{
+		"si": "නදීෂ ඉඳුරංග",
+		"en": "Nadeesha Induranga",
+		"written": "en"
+	},
+	{
+		"si": "නන්දා මාලනී",
+		"en": "Nanda Malani"
+	},
+	{
+		"si": "නලින් පෙරේරා",
+		"en": "Nalin Perera"
+	},
+	{
+		"si": "නලින් ලියනගේ",
+		"en": "Nalin Liyanage",
+		"written": "en"
+	},
+	{
+		"si": "නලින්ද රණසිංහ",
+		"en": "Nalinda Ranasinghe"
+	},
+	{
+		"si": "නාද",
+		"en": "Naada",
+		"written": "en"
+	},
+	{
+		"si": "නාමල් උඩුගම",
+		"en": "Namal Udugama"
+	},
+	{
+		"si": "නාරද දිසාසේකර",
+		"en": "Narada Disasekara"
+	},
+	{
+		"si": "නාලක දමින්ද",
+		"en": "Nalaka Daminda",
+		"written": "en"
+	},
+	{
+		"si": "නිපුන් නයනජිත්",
+		"en": "Nipun Nayanajith",
+		"written": "en"
+	},
+	{
+		"si": "නිමන්ති චමෝදිනී",
+		"en": "Nimanthi Chamodini",
+		"written": "en"
+	},
+	{
+		"si": "නිමල් ගුණසේකර",
+		"en": "Nimal Gunasekara",
+		"written": "en"
+	},
+	{
+		"si": "නිමල් රංජිත්",
+		"en": "Nimal Ranjith",
+		"written": "en"
+	},
+	{
+		"si": "නිමල් වීරසිංහ",
+		"en": "Nimal Weerasinghe",
+		"written": "en"
+	},
+	{
+		"si": "නිමේෂ් කුලසිංහ",
+		"en": "Nimesh Kulasinghe",
+		"written": "si"
+	},
+	{
+		"si": "නිමේෂ් චාමික",
+		"en": "Nimesh Chamika"
+	},
+	{
+		"si": "නිමේෂා ආරියරත්න",
+		"en": "Nimesha Ariyarathna",
+		"written": "en"
+	},
+	{
+		"si": "නිමේෂා ගමගේ",
+		"en": "Nimesha Gamage"
+	},
+	{
+		"si": "නිරංජලා සරෝජිනී",
+		"en": "Niranjala Sarojini"
+	},
+	{
+		"si": "නිර්මලා රණතුංග",
+		"en": "Nirmala Ranathunga"
+	},
+	{
+		"si": "නිරාශ ඒකනායක",
+		"en": "Nirasha Ekanayaka"
+	},
+	{
+		"si": "නිරෝෂන් ඩ්‍රීම්ස්",
+		"en": "Niroshan Dreemz",
+		"written": "si"
+	},
+	{
+		"si": "නිරෝෂා විරාජිනී",
+		"en": "Nirosha Virajini"
+	},
+	{
+		"si": "නිලංග ද සිල්වා",
+		"en": "Nilanga De Silva",
+		"written": "en"
+	},
+	{
+		"si": "නිලාන් ප්‍රනාන්දු",
+		"en": "Nilan Fernando",
+		"written": "en"
+	},
+	{
+		"si": "නිලාන් ශලින්ද",
+		"en": "Nilan Shalinda",
+		"written": "en"
+	},
+	{
+		"si": "නිලාන් හෙට්ටිආරච්චි",
+		"en": "Nilan Hettiarachchi"
+	},
+	{
+		"si": "නිලූක වීරසිංහ",
+		"en": "Niluka Weerasinghe",
+		"written": "en"
+	},
+	{
+		"si": "නිශ්ශංක විජේරත්න",
+		"en": "Nishshanka Wijerathna",
+		"written": "en"
+	},
+	{
+		"si": "නිෂාන්ත ප්‍රදීප්",
+		"en": "Nishantha Pradeep",
+		"written": "en"
+	},
+	{
+		"si": "නිහාල් ජයවර්ධන",
+		"en": "Nihal Jayawardena",
+		"written": "en"
+	},
+	{
+		"si": "නිහාල් නෙල්සන්",
+		"en": "Nihal Nelson"
+	},
+	{
+		"si": "නීරෝ",
+		"en": "Nero",
+		"written": "en"
+	},
+	{
+		"si": "නීල වික්‍රමසිංහ",
+		"en": "Neela Wickramasinghe"
+	},
+	{
+		"si": "නුවන් ගුණවර්ධන",
+		"en": "Nuwan Gunawardane"
+	},
+	{
+		"si": "නුවන් දිනේශ්",
+		"en": "Nuwan Dinesh",
+		"written": "en"
+	},
+	{
+		"si": "නුවන් ෆ්‍රීමන්",
+		"en": "Nuwan Freeman",
+		"written": "en"
+	},
+	{
+		"si": "නෙල්සන් වාස්",
+		"en": "Nelson Vaas",
+		"written": "en"
+	},
+	{
+		"si": "නෙලූ අධිකාරී",
+		"en": "Nelu Adhikari"
+	},
+	{
+		"si": "නොයෙල් රාජ්",
+		"en": "Noel Raj"
+	},
+	{
+		"si": "පවන් මිනෝන්",
+		"en": "Pavan Minon"
+	},
+	{
+		"si": "පසන්",
+		"en": "Pasan",
+		"written": "en"
+	},
+	{
+		"si": "පසන් ලියනගේ",
+		"en": "Pasan Liyanage"
+	},
+	{
+		"si": "ප්රිහන්",
+		"en": "Prihan"
+	},
+	{
+		"si": "ප්‍රගීත් පෙරේරා",
+		"en": "Prageeth Perera"
+	},
+	{
+		"si": "ප්‍රතාප් ඊෂ්",
+		"en": "Prathap Eash",
+		"written": "si"
+	},
+	{
+		"si": "ප්‍රතිභ ප්‍රභා පෙරේරා",
+		"en": "Prathibha Prabha Perera"
+	},
+	{
+		"si": "ප්‍රදීප ධර්මදාස",
+		"en": "Pradeepa Dharmadasa"
+	},
+	{
+		"si": "ප්‍රදීප් දිසානයාක",
+		"en": "Pradeep Dissanayake",
+		"written": "en"
+	},
+	{
+		"si": "ප්‍රදීප් රංගන",
+		"en": "Pradeep Rangana"
+	},
+	{
+		"si": "ප්‍රදීපා ක්‍රිෂානි",
+		"en": "Pradeepa Krishani",
+		"written": "en"
+	},
+	{
+		"si": "ප්‍රබෝධ හපුතන්ත්‍රි",
+		"en": "Prabodha Haputhanthri",
+		"written": "si"
+	},
+	{
+		"si": "ප්‍රමෝද් ගනේඅරච්චි",
+		"en": "Pramod Ganearachchi",
+		"written": "en"
+	},
+	{
+		"si": "ප්‍රමෝධ දිල්ශාන්",
+		"en": "Pramodha Dilshan",
+		"written": "en"
+	},
+	{
+		"si": "ප්‍රසංග තිසේරා",
+		"en": "Prasanga Thisera",
+		"written": "en"
+	},
+	{
+		"si": "ප්‍රින්ස් උදය ප්‍රියන්ත",
+		"en": "Prince Udaya Priyantha"
+	},
+	{
+		"si": "ප්‍රිය පීරිස්",
+		"en": "Priya Peiris"
+	},
+	{
+		"si": "ප්‍රියංකා ගමගේ",
+		"en": "Priyanka Gamage"
+	},
+	{
+		"si": "ප්‍රියන්ත ෆ්රනාන්දු",
+		"en": "Priyantha Fernando"
+	},
+	{
+		"si": "ප්‍රියා සූරියසේන",
+		"en": "Priya Sooriyasena"
+	},
+	{
+		"si": "ප්‍රියානි ජයසිංහ",
+		"en": "Priyani Jayasinghe",
+		"written": "en"
+	},
+	{
+		"si": "ප්‍රිහාන් මඩප්පුලි",
+		"en": "Prihan Madappuli"
+	},
+	{
+		"si": "ප්‍රෙඩී සිල්වා",
+		"en": "Freddie Silva"
+	},
+	{
+		"si": "පියත් රාජපක්ෂ",
+		"en": "Piyath Rajapakse"
+	},
+	{
+		"si": "පියුම් ධනංජය",
+		"en": "Piyum Dhananjaya",
+		"written": "en"
+	},
+	{
+		"si": "පී.ජී. ක්‍රිෂ්ණවේනි",
+		"en": "P. G. Krishnaveni",
+		"written": "en"
+	},
+	{
+		"si": "පුණ්‍ය කත්‍රිආරච්චි",
+		"en": "Punya Kathriarachchi"
+	},
+	{
+		"si": "පුන්සිරි සොයිසා",
+		"en": "Punsiri Soysa"
+	},
+	{
+		"si": "පූර්ණ සචින්ත",
+		"en": "Poorna Sachintha"
+	},
+	{
+		"si": "පෘථිවි ජයසිංහ",
+		"en": "Prithivi Jayasinghe",
+		"written": "en"
+	},
+	{
+		"si": "පේෂල",
+		"en": "Peshala"
+	},
+	{
+		"si": "පේෂල මනෝජ්",
+		"en": "Peshala Manoj",
+		"written": "en"
+	},
+	{
+		"si": "පෝල් ප්‍රනාන්දු",
+		"en": "Paul Fernando"
+	},
+	{
+		"si": "බණ්ඩාර අතාවුද",
+		"en": "Bandara Athauda"
+	},
+	{
+		"si": "බණ්ඩාර ඇහැලියගොඩ",
+		"en": "Bandara Eheliyagoda"
+	},
+	{
+		"si": "බන්දුල විජේවීර",
+		"en": "Bandula Wijeweera"
+	},
+	{
+		"si": "බ්‍රයන් රෝස්",
+		"en": "Bryan Rose",
+		"written": "en"
+	},
+	{
+		"si": "බාචි සුසාන්",
+		"en": "Bachi Susan"
+	},
+	{
+		"si": "බානුක චතුරංග",
+		"en": "Banuka Chathuranga",
+		"written": "en"
+	},
+	{
+		"si": "බාශි මධුභාෂිණි",
+		"en": "Bashi Madhubhashini",
+		"written": "en"
+	},
+	{
+		"si": "බිඟු",
+		"en": "Bingu"
+	},
+	{
+		"si": "බිමෂා ප්‍රනාන්දු",
+		"en": "Bimasha Fernando",
+		"written": "en"
+	},
+	{
+		"si": "බිම්සර වලල්ලාවිට",
+		"en": "Bimsara Walallawita"
+	},
+	{
+		"si": "බිලී ෆ්රනාන්දු",
+		"en": "Billy Fernando"
+	},
+	{
+		"si": "බිහාරා කෝනාර",
+		"en": "Bihara Konara",
+		"written": "si"
+	},
+	{
+		"si": "බුද්දික උෂාන්",
+		"en": "Buddika Ushan"
+	},
+	{
+		"si": "බුද්ධි භාෂණ",
+		"en": "Buddhi Bhashana",
+		"written": "si"
+	},
+	{
+		"si": "බුදිධික මිහිරබණ්ඩාර",
+		"en": "Buddhika Mihirabandara",
+		"written": "en"
+	},
+	{
+		"si": "බෙමින්ද යුරේෂ්",
+		"en": "Beminda Yuresh",
+		"written": "en"
+	},
+	{
+		"si": "භාතිය",
+		"en": "Bathiya"
+	},
+	{
+		"si": "භාතිය සහ සන්තුෂ්",
+		"en": "Bathiya & Santhush",
+		"kind": "act"
+	},
+	{
+		"si": "භාෂි දේවංගා",
+		"en": "Bhashi Dewanga",
+		"written": "si"
+	},
+	{
+		"si": "මංගල ඩෙනෙක්ස්",
+		"en": "Mangala Denex",
+		"written": "en"
+	},
+	{
+		"si": "මංගලිකා තෙන්නකෝන්",
+		"en": "Mangalika Thennakoon",
+		"written": "en"
+	},
+	{
+		"si": "මංජුල දිල්රුක්ෂි",
+		"en": "Manjula Dilrukshi"
+	},
+	{
+		"si": "මංජුල පුෂ්පකුමාර",
+		"en": "Manjula Pushpakumara"
+	},
+	{
+		"si": "මදුශාන් පෙරේරා",
+		"en": "Madushan Perera",
+		"written": "en"
+	},
+	{
+		"si": "මධුමාධව අරවින්ද",
+		"en": "Madumadawa Aravinda"
+	},
+	{
+		"si": "මධුර ලාලක",
+		"en": "Madhura Lalaka",
+		"written": "en"
+	},
+	{
+		"si": "මනක්කල්පිත",
+		"en": "Manakkalpitha"
+	},
+	{
+		"si": "මනීෂ චංචල",
+		"en": "Maneesha Chanchala"
+	},
+	{
+		"si": "මනෙජ් සංජය",
+		"en": "Manoj Sanjaya",
+		"written": "en"
+	},
+	{
+		"si": "මනෝජ් ප්‍රනාන්දු",
+		"en": "Manoj Fernando",
+		"written": "en"
+	},
+	{
+		"si": "මර්වින් පෙරේරා",
+		"en": "Mervin Perera"
+	},
+	{
+		"si": "මර්වින් මිහිදුකුල",
+		"en": "Mervin Mihindukula"
+	},
+	{
+		"si": "මර්සලින් පතිරණ",
+		"en": "Marcelin Pathirana",
+		"written": "en"
+	},
+	{
+		"si": "මර්සි එදිරිසිංහ",
+		"en": "Mercy Edirisinghe",
+		"written": "en"
+	},
+	{
+		"si": "මරියසෙල් ගුණතිලක",
+		"en": "Mariyazelle Gunathilake"
+	},
+	{
+		"si": "මල්කාන්ති නන්දසිරි",
+		"en": "Malkanthi Nandasiri",
+		"written": "en"
+	},
+	{
+		"si": "මල්ලිකා කහවිට",
+		"en": "Mallika Kahawita"
+	},
+	{
+		"si": "මලිත් පෙරේරා",
+		"en": "Malith Perera"
+	},
+	{
+		"si": "මලින්ද ජී",
+		"en": "MalindaG"
+	},
+	{
+		"si": "මලිඳු",
+		"en": "Malindu",
+		"written": "si"
+	},
+	{
+		"si": "මහගම සේකර",
+		"en": "Mahagama Sekara",
+		"written": "en"
+	},
+	{
+		"si": "මාධව ඉදිකැටිය",
+		"en": "Madhawa Idikatiya",
+		"written": "en"
+	},
+	{
+		"si": "මායා දමයන්ති පෙරේරා",
+		"en": "Maya Damayanthi Perera",
+		"written": "en"
+	},
+	{
+		"si": "මාරියෝ ආනන්ද",
+		"en": "Mario Ananda",
+		"written": "en"
+	},
+	{
+		"si": "මාලනී බුලත්සිංහල",
+		"en": "Malani Bulathsinhala"
+	},
+	{
+		"si": "මැක්ස්වෙල් මෙන්ඩිස්",
+		"en": "Maxwell Mendis",
+		"written": "en"
+	},
+	{
+		"si": "මැක්සි ජයවීර",
+		"en": "Maxi Jayaweera",
+		"written": "si"
+	},
+	{
+		"si": "මිනිදු",
+		"en": "Minidu"
+	},
+	{
+		"si": "මිල්ටන් පෙරේරා",
+		"en": "Milton Perera"
+	},
+	{
+		"si": "මිල්ටන් මල්ලවාරච්චි",
+		"en": "Milton Mallawarachchi"
+	},
+	{
+		"si": "මිලින් රූපසිංහ",
+		"en": "Milin Rupasinghe"
+	},
+	{
+		"si": "මිලින්ද මදුසාගර",
+		"en": "Milinda Madusagara",
+		"written": "en"
+	},
+	{
+		"si": "මිලින්ද සඳරුවන්",
+		"en": "Milinda Sandaruwan"
+	},
+	{
+		"si": "මිහිඳු ආරියරත්න",
+		"en": "Mihindu Ariyaratne"
+	},
+	{
+		"si": "මී මැස්සෝ",
+		"en": "Mee Masso",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "මීන ප්‍රසාදිනී",
+		"en": "Meena Prasadini"
+	},
+	{
+		"si": "මුර්ෂාර්ඩ් හුවයිස්",
+		"en": "Murshad Huvais"
+	},
+	{
+		"si": "මෙතුන් එස්.කේ.",
+		"en": "Methun SK",
+		"written": "en"
+	},
+	{
+		"si": "මේකලා ගමගේ",
+		"en": "Mekala Gamage"
+	},
+	{
+		"si": "මේරියන්ස්",
+		"en": "Marians",
+		"kind": "act"
+	},
+	{
+		"si": "මෛත්‍රික සංජිව",
+		"en": "Maithrika Sanjeewa",
+		"written": "en"
+	},
+	{
+		"si": "මොනියෝ",
+		"en": "Moniyo",
+		"written": "si"
+	},
+	{
+		"si": "මොරිස් දහනායක",
+		"en": "Moris Dahanayaka"
+	},
+	{
+		"si": "මොරිස් භානු විජේසිංහ",
+		"en": "Moris Bhanu Wijesinghe",
+		"written": "en"
+	},
+	{
+		"si": "මොහාන් දර්ශන",
+		"en": "Mohan Darshana"
+	},
+	{
+		"si": "මොහිදීන් බෙග්",
+		"en": "Mohideen Beig"
+	},
+	{
+		"si": "යශෝදා ප්රියදර්ශනී",
+		"en": "Yashoda Priyadarshani",
+		"written": "en"
+	},
+	{
+		"si": "යෂාන්",
+		"en": "Yashan"
+	},
+	{
+		"si": "යසන්ත තේනබදු",
+		"en": "Yasantha Thenabadu",
+		"written": "en"
+	},
+	{
+		"si": "යුකී නවරත්න",
+		"en": "Yuki Nawarathna",
+		"written": "en"
+	},
+	{
+		"si": "යොහානි ද සිල්වා",
+		"en": "Yohani De Silva",
+		"written": "en"
+	},
+	{
+		"si": "රංග ඉඳුනිල්",
+		"en": "Ranga Indunil",
+		"written": "en"
+	},
+	{
+		"si": "රංජන් සාලිය පෙරේරා",
+		"en": "Ranjan Saliya Perera",
+		"written": "en"
+	},
+	{
+		"si": "රකිත",
+		"en": "Rakitha"
+	},
+	{
+		"si": "රකිත වෙලන්ගොඩ",
+		"en": "Rakitha Welangoda"
+	},
+	{
+		"si": "රදීෂ් වැන්දබෝනා",
+		"en": "Radeesh Vandebona"
+	},
+	{
+		"si": "රන්ජන් රාමනායක",
+		"en": "Ranjan Ramanayake",
+		"written": "en"
+	},
+	{
+		"si": "රන්ජනී පෙරේරා",
+		"en": "Ranjani Perera"
+	},
+	{
+		"si": "රන්දික ෆ්රනාන්දු",
+		"en": "Randika Fernando"
+	},
+	{
+		"si": "රන්ධීර්",
+		"en": "Randhir"
+	},
+	{
+		"si": "රනිදු ලංකාගේ",
+		"en": "Ranidu Lankage"
+	},
+	{
+		"si": "රනිඳු",
+		"en": "Ranindu"
+	},
+	{
+		"si": "රනිල් මල්ලවාරච්චි",
+		"en": "Ranil Mallawarachchi"
+	},
+	{
+		"si": "රයිනි චාරුකා",
+		"en": "Raini Charuka"
+	},
+	{
+		"si": "රවි ජේ",
+		"en": "Ravi Jey",
+		"written": "si"
+	},
+	{
+		"si": "රවින්ද්‍ර මීගම්ආරච්චි",
+		"en": "Ravindra Meegamarachchi",
+		"written": "en"
+	},
+	{
+		"si": "රවිහන්ස්",
+		"en": "Ravihans"
+	},
+	{
+		"si": "රවීන් කනිෂ්ක",
+		"en": "Raveen Kanishka"
+	},
+	{
+		"si": "රවීන් තරුක",
+		"en": "Raveen Tharuka"
+	},
+	{
+		"si": "රවීන්ද්‍රා ලක්ශානි",
+		"en": "Raveendra Lakshani",
+		"written": "en"
+	},
+	{
+		"si": "රසික ලියනාරච්චි",
+		"en": "Rasika Liyanarachchi",
+		"written": "en"
+	},
+	{
+		"si": "රහල් අල්විස්",
+		"en": "Rahal Alwis"
+	},
+	{
+		"si": "රාජ් ඉලංගසිංහ",
+		"en": "Raj Ilangasinghe",
+		"written": "en"
+	},
+	{
+		"si": "රාජ් කුමාර්",
+		"en": "Raj Kumar"
+	},
+	{
+		"si": "රාජ් තිල්ලියම්පලම්",
+		"en": "Raj Thillaiyampalam"
+	},
+	{
+		"si": "රාජිත මදුසංක",
+		"en": "Rajitha Madusanka"
+	},
+	{
+		"si": "රාජු බණ්ඩාර",
+		"en": "Raju Bandara",
+		"written": "en"
+	},
+	{
+		"si": "රැප්",
+		"en": "Rap",
+		"kind": "none",
+		"written": "si"
+	},
+	{
+		"si": "රිද්ම වීරවර්ධන",
+		"en": "Ridma Weerawardena"
+	},
+	{
+		"si": "රිෂි",
+		"en": "Rishi",
+		"written": "en"
+	},
+	{
+		"si": "රුක්මණී දේවි",
+		"en": "Rukmani Devi",
+		"written": "en"
+	},
+	{
+		"si": "රුක්මන් අසිත",
+		"en": "Rukman Asitha"
+	},
+	{
+		"si": "රුක්ෂාන් මදුෂංක",
+		"en": "Rukshan Madushanka",
+		"written": "en"
+	},
+	{
+		"si": "රුක්ෂාන් මාර්ක්",
+		"en": "Rukshan Mark"
+	},
+	{
+		"si": "රුමේෂ් මදුශංක",
+		"en": "Rumesh Madushanka",
+		"written": "en"
+	},
+	{
+		"si": "රුවන් බණ්ඩාර",
+		"en": "Ruwan Bandara",
+		"written": "en"
+	},
+	{
+		"si": "රුවන් හෙට්ටිආරච්චි",
+		"en": "Ruwan Hettiarachchi"
+	},
+	{
+		"si": "රූකාන්ත ගුණතිලක",
+		"en": "Rookantha Goonatillake"
+	},
+	{
+		"si": "රූණි",
+		"en": "Rooni",
+		"written": "en"
+	},
+	{
+		"si": "රොඩ්නි වර්ණකුල",
+		"en": "Rodney Warnakula",
+		"written": "en"
+	},
+	{
+		"si": "රොමේෂ් සුගතපාල",
+		"en": "Romesh Sugathapala"
+	},
+	{
+		"si": "රොශෙන් සංජු",
+		"en": "Roshen Sanju",
+		"written": "en"
+	},
+	{
+		"si": "රොෂාන් ප්‍රනාන්දු",
+		"en": "Roshan Fernando"
+	},
+	{
+		"si": "රොෂේන් වලිසුන්දර",
+		"en": "Roshen Walisundara",
+		"written": "en"
+	},
+	{
+		"si": "රොහාන් ද සිල්වා",
+		"en": "Rohan De Silva"
+	},
+	{
+		"si": "රොහාන් ශාන්ත බුලේගොඩ",
+		"en": "Rohan Shantha Bulegoda"
+	},
+	{
+		"si": "රෝයි පීරිස්",
+		"en": "Roy Peiris"
+	},
+	{
+		"si": "රෝස් අලගියවන්න",
+		"en": "Rose Alagiyawanna"
+	},
+	{
+		"si": "රෝහණ ධර්මකීර්ති",
+		"en": "Rohana Dharmakeerthi",
+		"written": "en"
+	},
+	{
+		"si": "රෝහණ බැද්දගේ",
+		"en": "Rohana Beddage"
+	},
+	{
+		"si": "රෝහණ බෝගොඩ",
+		"en": "Rohana Bogoda"
+	},
+	{
+		"si": "රෝහණ වීරසිංහ",
+		"en": "Rohana Weerasinghe"
+	},
+	{
+		"si": "රෝහණ සිරිවර්ධන",
+		"en": "Rohana Siriwardena"
+	},
+	{
+		"si": "රෝහිත ජයලත්",
+		"en": "Rohitha Jayalath",
+		"written": "en"
+	},
+	{
+		"si": "රෝහිත රාජපක්ස",
+		"en": "Rohitha Rajapaksa"
+	},
+	{
+		"si": "ලක්ශ්මන් විජේසේකර",
+		"en": "Lakshman Wijesekara"
+	},
+	{
+		"si": "ලක්ශාන්",
+		"en": "Lakshan",
+		"written": "en"
+	},
+	{
+		"si": "ලක්ෂ්මන් හිල්මි",
+		"en": "Lakshman Hilmi"
+	},
+	{
+		"si": "ලක්ෂ්මන් හේවාවිතාරණ",
+		"en": "Lakshman Hewawitharana"
+	},
+	{
+		"si": "ලක්ෂානි අපේක්ෂා",
+		"en": "Lakshani Apeksha",
+		"written": "en"
+	},
+	{
+		"si": "ලතා වල්පොල",
+		"en": "Latha Walpola"
+	},
+	{
+		"si": "ලයනල් රන්වල",
+		"en": "Lionel Ranwala"
+	},
+	{
+		"si": "ලලිත් පොන්නම්පෙරුම",
+		"en": "Lalith Ponnamperuma"
+	},
+	{
+		"si": "ලවන් අබිෂේක",
+		"en": "Lawan Abisheka",
+		"written": "en"
+	},
+	{
+		"si": "ලවන් අභිශේක්",
+		"en": "Lawan Abhishek",
+		"written": "en"
+	},
+	{
+		"si": "ලසන්ත මදුසංක",
+		"en": "Lasantha Madusanka",
+		"written": "en"
+	},
+	{
+		"si": "ලසිත් දස්සනායක",
+		"en": "Lasith Dassanayake",
+		"written": "en"
+	},
+	{
+		"si": "ලහිරු ද කොස්තා",
+		"en": "Lahiru De Costa",
+		"written": "si"
+	},
+	{
+		"si": "ලහිරු ප්‍රබත්",
+		"en": "Lahiru Prabath"
+	},
+	{
+		"si": "ලහිරු පෙරේරා",
+		"en": "Lahiru Perera"
+	},
+	{
+		"si": "ලහිරු ලියනගේ",
+		"en": "Lahiru Liyanage",
+		"written": "si"
+	},
+	{
+		"si": "ලහිරු සඳරුවන්",
+		"en": "Lahiru Sandaruwan",
+		"written": "en"
+	},
+	{
+		"si": "ලා බම්බාස්",
+		"en": "La Bambas",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "ලා සිග්නෝරේ",
+		"en": "La Signore",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "වරුණ මධුසංක",
+		"en": "Waruna Madhusanka",
+		"written": "en"
+	},
+	{
+		"si": "වසන්තා තිලකාංගනී",
+		"en": "Wasantha Thilakangani"
+	},
+	{
+		"si": "වායෝ",
+		"en": "Wayo",
+		"kind": "act"
+	},
+	{
+		"si": "වික්ටර් රත්නායක",
+		"en": "Victor Rathnayake"
+	},
+	{
+		"si": "විජය කුමාරතුංග",
+		"en": "Vijaya Kumarathunga"
+	},
+	{
+		"si": "විජය බණ්ඩාර වැලිතුඩුව",
+		"en": "Wijaya Bandara Walithuduwa"
+	},
+	{
+		"si": "විජේරත්න වරකාගොඩ",
+		"en": "Wijerathna Warakagoda",
+		"written": "en"
+	},
+	{
+		"si": "විදුල රවිශාර",
+		"en": "Vidula Ravishara",
+		"written": "en"
+	},
+	{
+		"si": "විරාජ් පෙරේරා",
+		"en": "Viraj Perera"
+	},
+	{
+		"si": "විරාජ් භාතිය",
+		"en": "Viraj Bhathiya",
+		"written": "si"
+	},
+	{
+		"si": "විල්බට් ඇන්තනි",
+		"en": "Wilbert Anthony",
+		"written": "en"
+	},
+	{
+		"si": "විශ්ව ප්‍රභාත්",
+		"en": "Vishwa Prabhath",
+		"written": "en"
+	},
+	{
+		"si": "වෙර්නොන් පෙරේරා",
+		"en": "Vernon Perera"
+	},
+	{
+		"si": "වේලායුදම් විනෝදරම්",
+		"en": "Velayudam Vinodaram",
+		"written": "en"
+	},
+	{
+		"si": "ශකිලා මධුභාෂිනි",
+		"en": "Shakila Madhubhashini",
+		"written": "en"
+	},
+	{
+		"si": "ශන්කර",
+		"en": "Shankara"
+	},
+	{
+		"si": "ශනුද්‍රි ප්‍රියසාද්",
+		"en": "Shanudri Priyasad",
+		"written": "en"
+	},
+	{
+		"si": "ශම්මි ප්‍රනාන්දු",
+		"en": "Shammi Fernando"
+	},
+	{
+		"si": "ශමීන් ෆ්රනාන්දු",
+		"en": "Shameen Fernando"
+	},
+	{
+		"si": "ශලින්ද ප්‍රනාන්දු",
+		"en": "Shalinda Fernando",
+		"written": "en"
+	},
+	{
+		"si": "ශෂිකා නිසංසලා",
+		"en": "Shashika Nisansala"
+	},
+	{
+		"si": "ශහිල් හිමන්ස",
+		"en": "Shahil Himansa"
+	},
+	{
+		"si": "ශ්යමි ෆොන්සේකා",
+		"en": "Shyami Fonseka"
+	},
+	{
+		"si": "ශ්‍රිහන් චතු",
+		"en": "Srihan Chathu",
+		"written": "en"
+	},
+	{
+		"si": "ශ්‍රී ලංකා යුධ හමුදා තේමාගීතය",
+		"en": "Sri Lanka Army Theme Song",
+		"kind": "none",
+		"written": "en"
+	},
+	{
+		"si": "ශ්‍රීමති තිලකරත්න",
+		"en": "Srimathi Thilakarathna"
+	},
+	{
+		"si": "ශාන් දියගමගේ",
+		"en": "Shan Diyagamage",
+		"written": "en"
+	},
+	{
+		"si": "ශානිකා",
+		"en": "Shanika",
+		"written": "si"
+	},
+	{
+		"si": "ශානිකා මදුමාලි",
+		"en": "Shanika Madumali"
+	},
+	{
+		"si": "ශාමික දිනාල් ද සිල්වා",
+		"en": "Shahmika Dinal De Silva",
+		"written": "si"
+	},
+	{
+		"si": "ශාලිත අබේවික්‍රම",
+		"en": "Shalitha Abeywickrama"
+	},
+	{
+		"si": "ශිරාස්",
+		"en": "Shiraz",
+		"written": "si"
+	},
+	{
+		"si": "ශිහාන් මිහිරංග",
+		"en": "Shihan Mihiranga"
+	},
+	{
+		"si": "ශිහාන් ලාන්ත්‍රා",
+		"en": "Shihan Lanthra",
+		"written": "en"
+	},
+	{
+		"si": "ශෙනූ කල්ප",
+		"en": "Shenu Kalpa",
+		"written": "en"
+	},
+	{
+		"si": "ශෙහාන් හර්ෂ",
+		"en": "Shehan Harsha",
+		"written": "en"
+	},
+	{
+		"si": "ශෙහාර සඳරුවන්",
+		"en": "Shehara Sandaruwan",
+		"written": "si"
+	},
+	{
+		"si": "ශේන් මහේෂ් රත්නායක",
+		"en": "Shane Mahesh Rathnayake",
+		"written": "en"
+	},
+	{
+		"si": "ශේන් සිං",
+		"en": "Shane Zing"
+	},
+	{
+		"si": "ශේන් සිං ලයින් වන් බෑන්ඩ්",
+		"en": "Shane Zing Line One Band",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "ෂර්ලි වෛජයන්ත",
+		"en": "Shirley Waijayantha",
+		"written": "en"
+	},
+	{
+		"si": "ෂාන්",
+		"en": "Shan",
+		"written": "si"
+	},
+	{
+		"si": "ෂාන් හාසිම්",
+		"en": "Shan Hassim",
+		"written": "si"
+	},
+	{
+		"si": "ෂෙල්ටන් පෙරේරා",
+		"en": "Shelton Perera"
+	},
+	{
+		"si": "ෂෙහාන් උදේශ්",
+		"en": "Shehan Udesh",
+		"written": "en"
+	},
+	{
+		"si": "ෂෙහාන් කෞශල්‍ය",
+		"en": "Shehan Kaushalya"
+	},
+	{
+		"si": "ෂෙහාන් කෞශල්‍ය වික්‍රමසිංහ",
+		"en": "Shehan Kaushalya Wickramasinghe"
+	},
+	{
+		"si": "ෂෙහාන් පෙරේරා",
+		"en": "Shehan Perera"
+	},
+	{
+		"si": "ෂෙහාන් මිඳුල",
+		"en": "Shehan Mindula",
+		"written": "si"
+	},
+	{
+		"si": "ෂෙහාන් වීරවර්ණ",
+		"en": "Shehan Weerawarna",
+		"written": "en"
+	},
+	{
+		"si": "ෂේනුක පීරිස්",
+		"en": "Shenuka Pieris",
+		"written": "si"
+	},
+	{
+		"si": "සංක දිනෙත්",
+		"en": "Sanka Dineth"
+	},
+	{
+		"si": "සංඛනී එදිරිසිංහ",
+		"en": "Sankhani Edirisinghe",
+		"written": "en"
+	},
+	{
+		"si": "සංගීත් න් අරෝෂ්",
+		"en": "Sangeeth N Arosh"
+	},
+	{
+		"si": "සංගීත් වික්‍රමසිංහ",
+		"en": "Sangeeth Wickramasinghe"
+	},
+	{
+		"si": "සංගීත් විජේසුරිය",
+		"en": "Sangeeth Wijesuriya"
+	},
+	{
+		"si": "සංගීතේ ටෙලිනාට්‍යය",
+		"en": "Sangeethe Teledrama",
+		"kind": "none",
+		"written": "si"
+	},
+	{
+		"si": "සංජය සේනාරත්න",
+		"en": "Sanjaya Senarathna",
+		"written": "en"
+	},
+	{
+		"si": "සංජිල හිමාල්",
+		"en": "Sanjila Himal",
+		"written": "si"
+	},
+	{
+		"si": "සංජීව් ලොන්ලියස්",
+		"en": "Sanjeew Lonliyes",
+		"written": "si"
+	},
+	{
+		"si": "සංස්කෘති",
+		"en": "Sanskruthi"
+	},
+	{
+		"si": "සචින්",
+		"en": "Sachin"
+	},
+	{
+		"si": "සචින් රකිත එරංග",
+		"en": "Sachin Rakitha Eranga"
+	},
+	{
+		"si": "සචින්ත දේවනාරායන",
+		"en": "Sachintha Dewanarayana",
+		"written": "en"
+	},
+	{
+		"si": "සජනි කවීශා",
+		"en": "Sajani Kaweesha",
+		"written": "en"
+	},
+	{
+		"si": "සජ්ජඩ් හස්සන්",
+		"en": "Sajjad Hassan"
+	},
+	{
+		"si": "සජිත ඇන්තනි",
+		"en": "Sajitha Anthony",
+		"written": "en"
+	},
+	{
+		"si": "සජිත් අකුරස්සගේ",
+		"en": "Sajith Akurassage",
+		"written": "en"
+	},
+	{
+		"si": "සජීව දිසානායක",
+		"en": "Sajeewa Dissanayake"
+	},
+	{
+		"si": "සතිෂ් පෙරේරා",
+		"en": "Sathish Perera"
+	},
+	{
+		"si": "සතීෂාන් රත්නායක",
+		"en": "Satheeshan Rathnayake",
+		"written": "en"
+	},
+	{
+		"si": "සදීප්ත",
+		"en": "Sadeeptha"
+	},
+	{
+		"si": "සනත් නන්දසිරි",
+		"en": "Sanath Nandasiri"
+	},
+	{
+		"si": "සන්දීප් ජයලත්",
+		"en": "Sandeep Jayalath"
+	},
+	{
+		"si": "සන්ෆ්ලවර්",
+		"en": "Sunflower",
+		"kind": "act",
+		"written": "en"
+	},
+	{
+		"si": "සනුක",
+		"en": "Sanuka"
+	},
+	{
+		"si": "සඳුන් පෙරේරා",
+		"en": "Sandun Perera"
+	},
+	{
+		"si": "සමන් ඉන්දික",
+		"en": "Saman Indika",
+		"written": "en"
+	},
+	{
+		"si": "සමන් ජයනාත්",
+		"en": "Saman Jayanath"
+	},
+	{
+		"si": "සමන් ද සිල්වා",
+		"en": "Saman De Silva"
+	},
+	{
+		"si": "සමන් නිශාන්ත",
+		"en": "Saman Nishantha"
+	},
+	{
+		"si": "සමන් ලෙනින්",
+		"en": "Saman Lenin",
+		"written": "en"
+	},
+	{
+		"si": "සමන්ත පෙරේරා",
+		"en": "Samantha Perera"
+	},
+	{
+		"si": "සම්පත් අනුරුද්ධ",
+		"en": "Sampath Anurudhdha"
+	},
+	{
+		"si": "සමිත",
+		"en": "Samitha"
+	},
+	{
+		"si": "සමිත එරන්දතී",
+		"en": "Samitha Erandathi"
+	},
+	{
+		"si": "සමිත නදීශාන්",
+		"en": "Samitha Nadeeshan",
+		"written": "en"
+	},
+	{
+		"si": "සමිත් ගොඩගේ",
+		"en": "Samith Godage",
+		"written": "en"
+	},
+	{
+		"si": "සමිත් ගෝමෙස්",
+		"en": "Samith Gomes"
+	},
+	{
+		"si": "සමිත් සිරිමාන්න",
+		"en": "Samith Sirimanna"
+	},
+	{
+		"si": "සමිත් සෙනරත්",
+		"en": "Samith Senarath",
+		"written": "en"
+	},
+	{
+		"si": "සමිතා මුදුන්කොටුව",
+		"en": "Samitha Mudunkotuwa"
+	},
+	{
+		"si": "සමීර ජනකාන්ත",
+		"en": "Sameera Janakantha",
+		"written": "en"
+	},
+	{
+		"si": "සමීර රාමනායක",
+		"en": "Sameera Ramanayake",
+		"written": "en"
+	},
+	{
+		"si": "සලොමේ",
+		"en": "Salome"
+	},
+	{
+		"si": "සසන්ක රාජසේකර",
+		"en": "Sasanka Rajasekara",
+		"written": "en"
+	},
+	{
+		"si": "සහන චාමිකර",
+		"en": "Sahan Chamikara"
+	},
+	{
+		"si": "සහන් ජයශාන්ත",
+		"en": "Sahan Jayashantha",
+		"written": "en"
+	},
+	{
+		"si": "සහරා ෆ්ලැෂ්",
+		"en": "Sahara Flash"
+	},
+	{
+		"si": "ස්ටෙපනී සන්සනී",
+		"en": "Stephanie Sansoni"
+	},
+	{
+		"si": "ස්මෝකියෝ",
+		"en": "Smokio",
+		"written": "si"
+	},
+	{
+		"si": "ස්වර්ණලතා කවීශ්වර",
+		"en": "Swarnalatha Kaveeshwara",
+		"written": "en"
+	},
+	{
+		"si": "සාදර බණ්ඩාර",
+		"en": "Sadara Bandara",
+		"written": "en"
+	},
+	{
+		"si": "සාරංග",
+		"en": "Saranga",
+		"written": "en"
+	},
+	{
+		"si": "සාරංග දිසාසේකර",
+		"en": "Saranga Disasekara"
+	},
+	{
+		"si": "සාලිය සිල්වා",
+		"en": "Saliya Silva"
+	},
+	{
+		"si": "සිසිර සේනාරත්න",
+		"en": "Sisira Senarathna"
+	},
+	{
+		"si": "සී. ටී. ප්‍රනාන්දු",
+		"en": "C. T. Fernando",
+		"written": "en"
+	},
+	{
+		"si": "සීදුව සකුරා",
+		"en": "Seeduwa Sakura",
+		"written": "en"
+	},
+	{
+		"si": "සුජාතා අත්තනායක",
+		"en": "Sujatha Aththanayaka"
+	},
+	{
+		"si": "සුජාන් ප්‍රනාන්දු",
+		"en": "Sujan Fernando"
+	},
+	{
+		"si": "සුදම් චාමර",
+		"en": "Sudam Chamara",
+		"written": "en"
+	},
+	{
+		"si": "සුනිල් ආරියරත්න",
+		"en": "Sunil Ariyarathna",
+		"written": "en"
+	},
+	{
+		"si": "සුනිල් එදිරිසිංහ",
+		"en": "Sunil Edirisinghe"
+	},
+	{
+		"si": "සුනිල් පෙරේරා",
+		"en": "Sunil Perera"
+	},
+	{
+		"si": "සුනිල් ශාන්ත",
+		"en": "Sunil Santha"
+	},
+	{
+		"si": "සුනීර සුමංග",
+		"en": "Suneera Sumanga",
+		"written": "en"
+	},
+	{
+		"si": "සුපුන් පෙරේරා",
+		"en": "Supun Perera"
+	},
+	{
+		"si": "සුභාණි හර්ෂණී",
+		"en": "Subhani Harshani",
+		"written": "en"
+	},
+	{
+		"si": "සුභානි හර්ශණී මුතුකුමාරණ",
+		"en": "Subhani Harshani Muthukumarana",
+		"written": "en"
+	},
+	{
+		"si": "සුමිත් ජයසුන්දර",
+		"en": "Sumith Jayasundara",
+		"written": "en"
+	},
+	{
+		"si": "සුමිත් මදනායක",
+		"en": "Sumith Madanayake",
+		"written": "en"
+	},
+	{
+		"si": "සුමිත් මන්දනායක",
+		"en": "Sumith Mandanayaka"
+	},
+	{
+		"si": "සුරේන්ද්‍ර පෙරේරා",
+		"en": "Surendra Perera"
+	},
+	{
+		"si": "සුරේනි ද මෙල්",
+		"en": "Surenie De Mel",
+		"written": "si"
+	},
+	{
+		"si": "සුරේෂ් දිල්ෂාන්",
+		"en": "Suresh Dilshan",
+		"written": "en"
+	},
+	{
+		"si": "සුරේෂ් දිශාන්",
+		"en": "Suresh Dishan",
+		"written": "si"
+	},
+	{
+		"si": "සුසාන් හෙට්ටිආරච්චි",
+		"en": "Susan Hettiarachchi",
+		"written": "en"
+	},
+	{
+		"si": "සූර පප්පා",
+		"en": "Soora Pappa",
+		"kind": "none",
+		"written": "en"
+	},
+	{
+		"si": "සූර්ය දයරුවන්",
+		"en": "Soorya Dayaruwan"
+	},
+	{
+		"si": "සෙනඟ දිසානායක",
+		"en": "Senanga Dissanayake"
+	},
+	{
+		"si": "සෙන්ටිග්‍රේඩ්ස්",
+		"en": "Centigradz",
+		"kind": "act"
+	},
+	{
+		"si": "සෙනුරි",
+		"en": "Senuri"
+	},
+	{
+		"si": "සේනක බටගොඩ",
+		"en": "Senaka Batagoda"
+	},
+	{
+		"si": "සේනානායක වෙරලියද්ද",
+		"en": "Senanayaka Weraliyadda"
+	},
+	{
+		"si": "සෝමතිලක ජයමහ",
+		"en": "Somathilaka Jayamaha"
+	},
+	{
+		"si": "සෝමදාස ඇල්විටිගල",
+		"en": "Somadasa Elvitigala",
+		"written": "en"
+	},
+	{
+		"si": "සෝමසිරි ප්‍රනාන්දු",
+		"en": "Somasiri Fernando",
+		"written": "en"
+	},
+	{
+		"si": "සෝමසිරි මැදගෙදර",
+		"en": "Somasiri Medagedara"
+	},
+	{
+		"si": "සෞම්‍ය කුමාර යාපාබණ්ඩාර",
+		"en": "Saumya Kumara Yapabandara",
+		"written": "en"
+	},
+	{
+		"si": "හංසනී විමලසිරි",
+		"en": "Hansani Wimalasiri",
+		"written": "en"
+	},
+	{
+		"si": "හර්ශාඩ් ඊබ්‍රහිම්",
+		"en": "Harshad Ibrahim",
+		"written": "en"
+	},
+	{
+		"si": "හර්ෂ දනොෂ්",
+		"en": "Harsha Dhanosh"
+	},
+	{
+		"si": "හර්ෂ දේව ආරියසිංහ",
+		"en": "Harsha Dewa Ariyasinghe",
+		"written": "en"
+	},
+	{
+		"si": "හර්ෂ විතානගේ",
+		"en": "Harsha Withanage"
+	},
+	{
+		"si": "හර්ෂණ කේ",
+		"en": "Harshana K",
+		"written": "si"
+	},
+	{
+		"si": "හර්ෂණ දිසානායක",
+		"en": "Harshana Dissanayake"
+	},
+	{
+		"si": "හර්ෂි ජයතිස්ස",
+		"en": "Harshi Jayathissa",
+		"written": "en"
+	},
+	{
+		"si": "හරූන් ලන්ත්‍රා",
+		"en": "Haroon Lanthra"
+	},
+	{
+		"si": "හෂාන්",
+		"en": "Hashan"
+	},
+	{
+		"si": "හෂානි වාසනා",
+		"en": "Hashani Wasana",
+		"written": "en"
+	},
+	{
+		"si": "හසන්",
+		"en": "Hasan",
+		"written": "en"
+	},
+	{
+		"si": "හසිත් සාරංග",
+		"en": "Hasith Saranga"
+	},
+	{
+		"si": "හිරාන් තේනුවර",
+		"en": "Hiran Thenuwara"
+	},
+	{
+		"si": "හිරුෂි",
+		"en": "Hirushi",
+		"written": "si"
+	},
+	{
+		"si": "හෙක්ටර් ඩයස්",
+		"en": "Hector Dias"
+	},
+	{
+		"si": "හෙන්රි කල්දේරා",
+		"en": "Henry Kaldera"
+	},
+	{
+		"si": "හෙලන් අත්තනායක",
+		"en": "Helan Aththanayake"
+	},
+	{
+		"si": "හොට් චොකලට්",
+		"en": "Hot Chocolate",
+		"kind": "act",
+		"written": "si"
+	},
+	{
+		"si": "ෆන්කි ඩර්ට්",
+		"en": "Funky Dirt"
+	},
+	{
+		"si": "ෆ්ලෑෂ්බෑක්",
+		"en": "Flashback",
+		"kind": "act",
+		"written": "en"
+	}
+]
