@@ -109,7 +109,7 @@ export function writeReport({ songs, cleaned, lists, source }) {
 		'',
 		'## Merges',
 		'',
-		'Every artist the corpus spelled more than one way. Each spelling in the last two columns is replaced by the chosen spelling, with the number of songs that used it. The Sinhala variants come from `lists/merges.json`; ⚠ marks an artist whose chosen Sinhala spelling is not the most used one: the most used one is broken (a machine transliteration or a typo), written in English letters, or a short or reordered form of the full name.',
+		'Every artist the corpus spelled more than one way. Each spelling in the last two columns is replaced by the chosen spelling, with the number of songs that used it. The Sinhala variants come from `lists/merges.json` and are replaced in the Sinhala field only: a variant in English letters can still be the English name of the same artist. ⚠ marks an artist whose chosen Sinhala spelling is not the most used one: the most used one is broken (a machine transliteration or a typo), written in English letters, or a short or reordered form of the full name.',
 		'',
 		'| Chosen Sinhala | Chosen English | Sinhala spellings in the corpus | English spellings in the corpus |',
 		'| --- | --- | --- | --- |',

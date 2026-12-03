@@ -19,22 +19,23 @@ function readList(name) {
 	return JSON.parse(readFileSync(join(here, 'lists', name), 'utf8'));
 }
 
+const USAGE =
+	'Usage: node scripts/artist-cleanup/cli.js <corpus lyrics.json> <output lyrics.json> [--report <LISTS.md>] [--source <corpus version>]';
 const args = process.argv.slice(2);
+let badArgs = false;
 /** @param {string} flag */
 function option(flag) {
 	const at = args.indexOf(flag);
 	if (at === -1) return undefined;
 	const [, value] = args.splice(at, 2);
-	if (value === undefined) throw new Error(`${flag} needs a value`);
+	if (value === undefined || value.startsWith('--')) badArgs = true;
 	return value;
 }
 const reportPath = option('--report');
 const source = option('--source') ?? 'the corpus';
 const [input, output] = args;
-if (!input || !output || args.length !== 2) {
-	console.error(
-		'Usage: node scripts/artist-cleanup/cli.js <corpus lyrics.json> <output lyrics.json> [--report <LISTS.md>] [--source <corpus version>]'
-	);
+if (badArgs || !input || !output || args.length !== 2) {
+	console.error(USAGE);
 	process.exit(2);
 }
 

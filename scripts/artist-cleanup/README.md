@@ -17,7 +17,7 @@ Every other field and every other line of the file stay as they are; the script 
 ## The lists
 
 - [`lists/artists.json`](lists/artists.json): every artist with its chosen Sinhala (`si`) and English (`en`) spelling. `kind: "act"` marks singers who count as one artist; `kind: "none"` marks a credit that names no artist. `written: "en"` or `"si"` marks a spelling that was written for this cleanup because the corpus had none.
-- [`lists/merges.json`](lists/merges.json): each other spelling found in the corpus → the chosen Sinhala spelling. A value can name several artists (`A සහ B`) when one corpus entry hides two.
+- [`lists/merges.json`](lists/merges.json): each other spelling found in the corpus's Sinhala field → the chosen Sinhala spelling. A value can name several artists (`A සහ B`) when one corpus entry hides two. Some Sinhala fields held the name in English letters (`Funky Dirt`); such an entry is replaced in the Sinhala field, and the same text can still be the artist's English name.
 - [`LISTS.md`](LISTS.md): the acts, the merges, and the written names, as tables to review. It is generated; edit the two lists above instead.
 
 Nothing is merged by guessing: a name that is on neither list stops the run and is named in the error, and so does a list entry that breaks the one-spelling-per-artist rule.
