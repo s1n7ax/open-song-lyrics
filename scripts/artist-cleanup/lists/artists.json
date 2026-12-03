@@ -214,6 +214,10 @@
 		"en": "Aruna Lian"
 	},
 	{
+		"si": "අරෝෂ්",
+		"en": "Arosh"
+	},
+	{
 		"si": "අවන්ත උදේෂ්",
 		"en": "Avantha Udesh",
 		"written": "si"
@@ -1060,10 +1064,6 @@
 	{
 		"si": "තරිඳු නිර්මාණ",
 		"en": "Tharindu Nirmana"
-	},
-	{
-		"si": "තරිඳු මිතිල",
-		"en": "Tharindu N Mithila"
 	},
 	{
 		"si": "තරිඳු රුවන්ත",
@@ -1923,6 +1923,10 @@
 		"written": "si"
 	},
 	{
+		"si": "මිතිල",
+		"en": "Mithila"
+	},
+	{
 		"si": "මිනිදු",
 		"en": "Minidu"
 	},
@@ -2603,8 +2607,8 @@
 		"written": "en"
 	},
 	{
-		"si": "සංගීත් න් අරෝෂ්",
-		"en": "Sangeeth N Arosh"
+		"si": "සංගීත්",
+		"en": "Sangeeth"
 	},
 	{
 		"si": "සංගීත් වික්‍රමසිංහ",

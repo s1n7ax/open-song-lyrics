@@ -28705,10 +28705,11 @@
     "track_rating": null,
     "album_name_en": "",
     "album_name_si": "",
-    "artist_name_en": "Tharindu N Mithila",
-    "artist_name_si": "තරිඳු මිතිල",
+    "artist_name_en": "Tharindu & Mithila",
+    "artist_name_si": "තරිඳු සහ මිතිල",
     "artists": [
-      { "name_si": "තරිඳු මිතිල", "name_en": "Tharindu N Mithila" }
+      { "name_si": "තරිඳු", "name_en": "Tharindu" },
+      { "name_si": "මිතිල", "name_en": "Mithila" }
     ],
     "artist_rating": null,
     "lyrics": [
@@ -115210,11 +115211,12 @@
     "track_rating": "4",
     "album_name_en": "Hithu Manapeta",
     "album_name_si": "හිතු මනාපෙට",
-    "artist_name_en": "Milinda Sandaruwan feat. Sangeeth N Arosh",
-    "artist_name_si": "මිලින්ද සඳරුවන් feat. සංගීත් න් අරෝෂ්",
+    "artist_name_en": "Milinda Sandaruwan feat. Sangeeth & Arosh",
+    "artist_name_si": "මිලින්ද සඳරුවන් feat. සංගීත් සහ අරෝෂ්",
     "artists": [
       { "name_si": "මිලින්ද සඳරුවන්", "name_en": "Milinda Sandaruwan" },
-      { "name_si": "සංගීත් න් අරෝෂ්", "name_en": "Sangeeth N Arosh" }
+      { "name_si": "සංගීත්", "name_en": "Sangeeth" },
+      { "name_si": "අරෝෂ්", "name_en": "Arosh" }
     ],
     "artist_rating": "0",
     "lyrics": [

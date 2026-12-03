@@ -83,6 +83,11 @@ describe('the cleaned lyrics.json', () => {
 			'Ajith Bandara',
 			'Shihan Mihiranga'
 		]);
+		// The corpus wrote these duets as `Tharindu n Mithila` and `Sangeeth n Arosh`.
+		const byTrack = (/** @type {string} */ track) =>
+			songs.find((song) => song.track_name_en === track)?.artists.map((artist) => artist.name_en);
+		expect(byTrack('Oba Danne Na')).toEqual(['Tharindu', 'Mithila']);
+		expect(byTrack('Hithu Manapeta')).toEqual(['Milinda Sandaruwan', 'Sangeeth', 'Arosh']);
 		const act = songs.filter((song) => song.artist_name_si.includes('භාතිය සහ සන්තුෂ්'));
 		expect(act.length).toBeGreaterThan(50);
 		for (const song of act)
