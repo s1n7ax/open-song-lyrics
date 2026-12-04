@@ -2,13 +2,9 @@ import type { SearchableSong } from '$lib/utils/search';
 // Inlined so the service worker's precache, which lists only the app's own
 // chunks, covers it and search works offline right after an app update.
 import SearchWorker from './search.worker?worker&inline';
-import type { LyricsResult, WorkerRequest, WorkerResponse } from './protocol';
+import type { SearchOutcome, WorkerRequest, WorkerResponse } from './protocol';
 
-export interface SearchOutcome {
-	title: number[];
-	lyrics: LyricsResult[];
-	lyricsPending: boolean;
-}
+export type { SearchOutcome };
 
 /**
  * Runs song search in a Web Worker so typing never waits for it. Only the

@@ -21,3 +21,6 @@ export type WorkerResponse =
 			lyricsPending: boolean;
 	  }
 	| { type: 'lyrics-ready' };
+
+/** What one search answers. */
+export type SearchOutcome = Omit<Extract<WorkerResponse, { type: 'results' }>, 'type' | 'id'>;

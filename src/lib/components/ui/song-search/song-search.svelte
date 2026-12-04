@@ -67,6 +67,12 @@
 	let timeoutId: number;
 </script>
 
+{#snippet songLink(song: Song, matchedLine?: string)}
+	<a href="/#" role="button" onclick={(ev) => openSong(ev, song)}>
+		<SongCard {song} {matchedLine}></SongCard>
+	</a>
+{/snippet}
+
 <div class="card card-border bg-base-100 grid h-full min-w-96 grid-rows-[auto_1fr] gap-2 p-5">
 	<div class="grid grid-cols-[1fr_auto] gap-2">
 		<input
@@ -91,17 +97,13 @@
 		<div class="grid gap-1">
 			{#if searchQuery === ''}
 				{#each songs.slice(0, EMPTY_SEARCH_SONGS) as song}
-					<a href="/#" role="button" onclick={(ev) => openSong(ev, song)}>
-						<SongCard {song}></SongCard>
-					</a>
+					{@render songLink(song)}
 				{/each}
 			{:else if outcome}
 				{#if titleResults.length > 0}
 					<h2 class="text-muted-foreground mt-1 text-sm font-semibold">Title results</h2>
 					{#each titleResults.slice(0, titleLimit) as song}
-						<a href="/#" role="button" onclick={(ev) => openSong(ev, song)}>
-							<SongCard {song}></SongCard>
-						</a>
+						{@render songLink(song)}
 					{/each}
 					{#if titleResults.length > titleLimit}
 						<button class="btn btn-outline btn-sm" onclick={() => (titleLimit += PAGE_SIZE)}>
@@ -113,9 +115,7 @@
 				{#if lyricsResults.length > 0}
 					<h2 class="text-muted-foreground mt-3 text-sm font-semibold">Lyrics results</h2>
 					{#each lyricsResults.slice(0, lyricsLimit) as { song, line }}
-						<a href="/#" role="button" onclick={(ev) => openSong(ev, song)}>
-							<SongCard {song} matchedLine={line}></SongCard>
-						</a>
+						{@render songLink(song, line)}
 					{/each}
 					{#if lyricsResults.length > lyricsLimit}
 						<button class="btn btn-outline btn-sm" onclick={() => (lyricsLimit += PAGE_SIZE)}>

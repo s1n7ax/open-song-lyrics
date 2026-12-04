@@ -273,7 +273,7 @@ const compatible = (q: number, t: number) =>
 	q === t || (q === UPPER_E && (t === A || t === I)) || (t === UPPER_E && (q === A || q === I));
 
 /** How many typos a query key forgives: one from 5 letters, two from 10. */
-export const allowedTypos = (queryKey: string): number => {
+const allowedTypos = (queryKey: string): number => {
 	const letters = queryKey.replaceAll(' ', '').length;
 	if (letters >= 10) return 2;
 	if (letters >= 5) return 1;
@@ -436,21 +436,18 @@ export interface SearchResults {
 
 /** Lower is better: typos first, then where in the title the query sits. */
 const titleRank = (keys: TitleKeys, matcher: Matcher): number | null => {
-	let best: number | null = null;
-	const consider = (rank: number) => {
-		if (best === null || rank < best) best = rank;
-	};
+	let best = Infinity;
 	for (const title of keys.titles) {
 		const match = findMatch(title, matcher);
 		if (!match) continue;
 		const place = match.atStart ? 0 : match.atWordStart ? 1 : 2;
-		consider(match.distance * 4 + place);
+		best = Math.min(best, match.distance * 4 + place);
 	}
 	for (const artist of keys.artists) {
 		const match = findMatch(artist, matcher, true);
-		if (match) consider(match.distance * 4 + 3);
+		if (match) best = Math.min(best, match.distance * 4 + 3);
 	}
-	return best;
+	return best === Infinity ? null : best;
 };
 
 const lineOf = (lyricsKey: string, end: number): number => {
