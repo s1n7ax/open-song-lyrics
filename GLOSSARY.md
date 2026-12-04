@@ -28,6 +28,10 @@ _Avoid_: Alias, alternate name
 The whole line naming who sings a song, as written on it, such as `චන්ද්‍රලේකා පෙරේරා සමග රූකාන්ත ගුණතිලක`. It can name several artists.
 _Avoid_: Artist name (for the whole line), artist field
 
+**Lyrics request**:
+A user's ask to add a song that is missing from the corpus. It is a GitHub issue in the corpus repo carrying the `lyrics-request` label.
+_Avoid_: Song request, missing song ticket, suggestion
+
 **Singlish**:
 Sinhala written in English letters, with no fixed spelling: `wisithuru` and `visithuru` are the same word.
 _Avoid_: Romanized Sinhala, transliteration, English (when Singlish is meant)

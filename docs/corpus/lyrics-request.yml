@@ -1,0 +1,35 @@
+# Issue form for lyrics requests sent from the Open Song Lyrics app.
+# Copy this file to `.github/ISSUE_TEMPLATE/lyrics-request.yml` in s1n7ax/sinhala-songs-corpus.
+# The app fills the boxes through the link by their ids (song, artist, lyrics); keep the ids and
+# the file name as they are. See README.md next to this file.
+name: Lyrics request
+description: Ask for a song that is missing from the corpus.
+title: 'Lyrics request: '
+labels:
+  - lyrics-request
+body:
+  - type: input
+    id: song
+    attributes:
+      label: Song
+      description: The name of the missing song.
+    validations:
+      required: true
+  - type: input
+    id: artist
+    attributes:
+      label: Artist
+      description: Who sings it, if you know.
+    validations:
+      required: false
+  - type: textarea
+    id: lyrics
+    attributes:
+      label: Lyrics
+      description: The lyrics, if you have them.
+      render: text
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: Sent from Open Song Lyrics.
