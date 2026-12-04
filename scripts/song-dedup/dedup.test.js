@@ -147,6 +147,24 @@ describe('findDuplicates', () => {
 		expect(unusedPicks).toEqual([]);
 	});
 
+	it('decides each set of a match with its own pick', () => {
+		const verse = (/** @type {string} */ line) => [VERSE_1[0], VERSE_1[1], line];
+		const a1 = song({ track_id: 10, lyrics: [verse('සිලි සිලිය පවා සුළඟින්')] });
+		const a2 = song({ track_id: 11, lyrics: [verse('තනි මැකුවෙ ඔබේ සුවඳින්')] });
+		const mother = OTHER_SONG[0];
+		const b1 = song({ track_id: 12, lyrics: [[...mother, VERSE_2[0]]] });
+		const b2 = song({ track_id: 13, lyrics: [[...mother, VERSE_2[1]]] });
+		const pick = (/** @type {import('./dedup.js').Song} */ keep) => ({
+			title: 'ගීතය',
+			artists: ['ගායකයා'],
+			keep: songId(keep),
+			reason: `Keep ${keep.track_id}.`
+		});
+		const { sets, different } = findDuplicates([a1, a2, b1, b2, ...known], [pick(b2), pick(a1)]);
+		expect(different).toHaveLength(1);
+		expect(sets.map((set) => set.kept.song)).toEqual([a1, b2]);
+	});
+
 	it('stops on a pick that names no copy of its set', () => {
 		const a = song({ track_id: 10, lyrics: [VERSE_1, VERSE_2, VERSE_3] });
 		const b = song({ track_id: 11, lyrics: [VERSE_1] });

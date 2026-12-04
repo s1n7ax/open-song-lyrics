@@ -112,7 +112,7 @@ describe('the de-duplicated lyrics.json', () => {
 
 	it('keeps the two different Amma songs by Sangeeth Wijesuriya', () => {
 		const amma = after.filter(
-			(song) => song.track_id === 630 || (song.track_id === 1328 && song.track_name_en === 'Amma')
+			(song) => song.track_name_en === 'Amma' && (song.track_id === 630 || song.track_id === 1328)
 		);
 		expect(amma).toHaveLength(2);
 	});

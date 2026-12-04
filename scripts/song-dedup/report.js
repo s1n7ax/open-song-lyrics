@@ -77,13 +77,13 @@ export function writeReport({ sets, different, songs, source }) {
 		'',
 		'These songs share a title and artists, but share too few words to be the same song (less than 40% of the smaller copy’s real words), so every copy stays.',
 		'',
-		'| Title | Artists | Songs | Words shared |',
-		'| ----- | ------- | ----- | ------------ |'
+		'| Title | Artists | Songs | Words shared | Why |',
+		'| ----- | ------- | ----- | ------------ | --- |'
 	);
 	for (const match of different) {
 		const [first] = match.groups[0];
 		lines.push(
-			`| ${cell(first.song.track_name_si)} | ${cell(first.song.artist_name_si)} | ${match.groups.map((group) => group.map(songName).join(' = ')).join('<br>')} | ${percent(match.overlap)} |`
+			`| ${cell(first.song.track_name_si)} | ${cell(first.song.artist_name_si)} | ${match.groups.map((group) => group.map(songName).join(' = ')).join('<br>')} | ${percent(match.overlap)} | The lyrics share ${percent(match.overlap)} of their real words at most, so they are different songs. |`
 		);
 	}
 	return `${lines.join('\n')}\n`;

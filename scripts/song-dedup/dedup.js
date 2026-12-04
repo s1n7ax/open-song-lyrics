@@ -178,8 +178,8 @@ export function findDuplicates(songs, picks) {
 		if (key !== undefined) matches.set(key, [...(matches.get(key) ?? []), i]);
 	});
 
-	/** @type {Map<string, Pick>} */
-	const pickByKey = new Map();
+	/** @type {Map<string, Pick[]>} */
+	const picksByKey = new Map();
 	/** @type {string[]} */
 	const problems = [];
 	for (const pick of picks) {
@@ -189,9 +189,8 @@ export function findDuplicates(songs, picks) {
 				artists: pick.artists.map((name_si) => ({ name_si, name_en: '' }))
 			})
 		);
-		if (key === undefined || pickByKey.has(key))
-			problems.push(`the pick for "${pick.title}" names no artist or is listed twice`);
-		else pickByKey.set(key, pick);
+		if (key === undefined) problems.push(`the pick for "${pick.title}" names no artist`);
+		else picksByKey.set(key, [...(picksByKey.get(key) ?? []), pick]);
 	}
 	/** @type {Set<Pick>} */
 	const usedPicks = new Set();
@@ -226,8 +225,15 @@ export function findDuplicates(songs, picks) {
 		}
 		for (const group of groups) {
 			if (group.length < 2) continue;
-			const set = decideSet(key, group, songs, songWords, isKnown, pickByKey.get(key), problems);
-			if (set.how === 'pick') usedPicks.add(/** @type {Pick} */ (pickByKey.get(key)));
+			// A match can hold several sets; a pick decides the set that holds the copy it names.
+			const candidates = picksByKey.get(key) ?? [];
+			const ids = new Set(group.map((index) => songId(songs[index])));
+			const inSet = candidates.filter((pick) => ids.has(pick.keep));
+			if (inSet.length > 1)
+				problems.push(`"${songs[group[0]].track_name_si}" has ${inSet.length} picks for one set`);
+			const pick = inSet[0] ?? (groups.length === 1 ? candidates[0] : undefined);
+			const set = decideSet(key, group, songs, songWords, isKnown, pick, problems);
+			if (pick) usedPicks.add(pick);
 			sets.push(set);
 		}
 	}
@@ -293,9 +299,9 @@ function decideSet(key, indexes, songs, songWords, isKnown, pick, problems) {
 			best.filled > second.filled
 				? 'Same lyrics; this copy has the most fields filled in.'
 				: 'Same lyrics; this copy comes first in the file.';
-	} else if (best.score - second.score >= CLEAR_LEAD) {
+	} else if (points(best.score) - points(second.score) >= points(CLEAR_LEAD)) {
 		how = 'clear';
-		reason = `Has ${points(best.score)}% of the set's lyrics, ${points(best.score - second.score)} points more than any other copy.`;
+		reason = `Has ${points(best.score)}% of the set's lyrics, ${Math.round((points(best.score) - points(second.score)) * 10) / 10} points more than any other copy.`;
 	} else {
 		problems.push(
 			`${name} has no clearly most complete copy (${ranked.map((copy) => `${copy.id} ${points(copy.score)}%`).join(', ')}); add a pick`
