@@ -24,6 +24,26 @@ _Avoid_: Collaboration, feat. song
 Another way of writing an artist's name. It is merged into the artist's one chosen spelling.
 _Avoid_: Alias, alternate name
 
+**Singlish**:
+Sinhala written in English letters, with no fixed spelling: `wisithuru` and `visithuru` are the same word.
+_Avoid_: Romanized Sinhala, transliteration, English (when Singlish is meant)
+
+**English title**:
+A song's title as written in the corpus in Singlish (`track_name_en`). Often a shortened or different line from the Sinhala title.
+_Avoid_: Title (when it is unclear which one), Latin title
+
+**Sinhala title**:
+A song's title in Sinhala script (`track_name_si`).
+_Avoid_: Real title, original title
+
+**Title results**:
+Songs a search matches by their English title, Sinhala title or artist. Listed first.
+_Avoid_: Main results, top results
+
+**Lyrics results**:
+Songs a search matches only by their lyrics. Listed in their own section below the title results.
+_Avoid_: Full-text results, secondary results
+
 **Duplicate**:
 A song that is in the corpus more than once: same Sinhala title (ignoring spacing and punctuation), same artists, and lyrics of the same song. One copy stays and the others are removed.
 _Avoid_: Copy (for the whole set), double, repeat
