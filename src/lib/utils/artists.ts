@@ -52,8 +52,7 @@ export const filterArtists = (artists: Artist[], query: string) => {
 		return artists;
 	}
 	return artists.filter(
-		(artist) =>
-			artist.name_si.toLowerCase().includes(q) || artist.name_en.toLowerCase().includes(q)
+		(artist) => artist.name_si.toLowerCase().includes(q) || artist.name_en.toLowerCase().includes(q)
 	);
 };
 
