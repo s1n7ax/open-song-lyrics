@@ -2,7 +2,7 @@
 
 Cleans the artist names in the corpus's `lyrics.json` ([s1n7ax/sinhala-songs-corpus](https://github.com/s1n7ax/sinhala-songs-corpus)), so each artist has one Sinhala and one English spelling and each singer of a duet is listed separately. See [ADR 0001](../../docs/adr/0001-fix-artist-names-in-the-corpus.md) for why the corpus is fixed at the source.
 
-`out/lyrics.json` is the cleaned file, made from corpus commit `4be7d27555dcdd0ae839d732a672b82ac83884d0`. It is meant to be copied into the corpus repo as `lyrics.json`.
+`out/lyrics.json` is the cleaned file, made from corpus commit `4be7d27555dcdd0ae839d732a672b82ac83884d0`. The [song dedup](../song-dedup/README.md) then removes duplicate songs from it; its `out/lyrics.json` is the file to copy into the corpus repo as `lyrics.json`.
 
 ## What changes
 
