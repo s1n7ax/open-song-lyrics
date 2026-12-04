@@ -1,14 +1,34 @@
 <script lang="ts">
 	import SongDownloader from '$lib/components/ui/song-downloader/song-downloader.svelte';
 	import SongSearch from '$lib/components/ui/song-search/song-search.svelte';
+	import ArtistList from '$lib/components/ui/artist-list/artist-list.svelte';
+	import ArtistSongs from '$lib/components/ui/artist-songs/artist-songs.svelte';
 	import { songState } from '../state/songs.svelte';
 	import { page } from '$app/stores';
+	import { ARTISTS_HASH, groupArtists, hasArtistLists, parseArtistHash } from '$lib/utils/artists';
+
 	let songs = $derived(songState.songs);
+	let hash = $derived($page.url.hash);
+	let artistName = $derived(parseArtistHash(hash));
+	let isArtistPage = $derived(hash === ARTISTS_HASH || artistName !== null);
+	let artists = $derived(songs && isArtistPage ? groupArtists(songs) : []);
 </script>
 
 <main class="overflow-hidden">
-	{#if !songs || $page.url.hash === '#download'}
+	{#if !songs || hash === '#download'}
 		<SongDownloader />
+	{:else if isArtistPage && !hasArtistLists(songs)}
+		<div class="card card-border bg-base-100 grid min-w-96 gap-3 p-5">
+			<a href="/" class="link link-hover">← Search</a>
+			<p>
+				Your downloaded songs don't have the artist list yet. Refresh songs to browse by artist.
+			</p>
+			<a href="#download" class="btn btn-outline">Refresh Songs</a>
+		</div>
+	{:else if artistName !== null}
+		<ArtistSongs artist={artists.find((a) => a.name_si === artistName)} />
+	{:else if isArtistPage}
+		<ArtistList {artists} />
 	{:else}
 		<SongSearch {songs} />
 	{/if}
