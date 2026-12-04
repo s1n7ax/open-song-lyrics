@@ -27,7 +27,7 @@ export interface RequestLink {
 	lyricsLeftOut: boolean;
 }
 
-export const requestTitle = (song: string, artist: string): string =>
+const requestTitle = (song: string, artist: string): string =>
 	artist ? `Lyrics request: ${song} — ${artist}` : `Lyrics request: ${song}`;
 
 const buildUrl = (song: string, artist: string, lyrics: string): string => {
