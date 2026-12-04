@@ -23,3 +23,7 @@ _Avoid_: Collaboration, feat. song
 **Spelling variant**:
 Another way of writing an artist's name. It is merged into the artist's one chosen spelling.
 _Avoid_: Alias, alternate name
+
+**Lyrics request**:
+A user's ask to add a song that is missing from the corpus. It is a GitHub issue in the corpus repo carrying the `lyrics-request` label.
+_Avoid_: Song request, missing song ticket, suggestion
