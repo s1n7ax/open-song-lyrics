@@ -9,7 +9,7 @@ export interface Artist {
 const ARTIST_HASH_PREFIX = '#artist=';
 export const ARTISTS_HASH = '#artists';
 
-const bySinhala = (a: string, b: string) => a.localeCompare(b, 'si');
+const bySinhala = new Intl.Collator('si').compare;
 
 /**
  * Whether the songs carry the per-song `artists` list. Songs downloaded before
