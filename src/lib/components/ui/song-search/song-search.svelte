@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Input } from '$lib/components/ui/input';
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import SongCard from '$lib/components/ui/song-card/song-card.svelte';
 	import type { Song } from '../../../../state/songs.svelte';
 	import SongPopup from '../song-popup/song-popup.svelte';
+	import LyricsRequestDialog from '../lyrics-request/lyrics-request-dialog.svelte';
 	import { searchSongs } from '$lib/utils/search';
 	import { X } from '@lucide/svelte';
 
@@ -11,6 +11,7 @@
 	let inputValue = $state<string>('');
 	let searchQuery = $state<string>('');
 	let isDrawerOpened = $state<boolean>(false);
+	let isRequestOpened = $state<boolean>(false);
 	let selectedSong: Song = $state(songs[0]);
 	let inputRef: HTMLInputElement;
 
@@ -64,8 +65,19 @@
 					<SongCard {song}></SongCard>
 				</a>
 			{/each}
+			{#if filteredSongs.length === 0}
+				<p class="py-4 text-center text-lg text-slate-500">No songs found.</p>
+			{/if}
+			<button class="btn btn-link justify-self-center" onclick={() => (isRequestOpened = true)}>
+				Can't find your song? Request it
+			</button>
 		</div>
 	</ScrollArea>
 
 	<SongPopup song={selectedSong} open={isDrawerOpened} {onClose} />
+	<LyricsRequestDialog
+		open={isRequestOpened}
+		searchText={inputValue}
+		onClose={() => (isRequestOpened = false)}
+	/>
 </div>
