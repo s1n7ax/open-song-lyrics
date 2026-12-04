@@ -43,3 +43,11 @@ _Avoid_: Main results, top results
 **Lyrics results**:
 Songs a search matches only by their lyrics. Listed in their own section below the title results.
 _Avoid_: Full-text results, secondary results
+
+**Duplicate**:
+A song that is in the corpus more than once: same Sinhala title (ignoring spacing and punctuation), same artists, and lyrics of the same song. One copy stays and the others are removed.
+_Avoid_: Copy (for the whole set), double, repeat
+
+**Repeat mark**:
+`//` at the end of a lyric line or section, meaning it is sung again. A section written out again instead counts as no extra lyrics.
+_Avoid_: Repeat sign, chorus marker

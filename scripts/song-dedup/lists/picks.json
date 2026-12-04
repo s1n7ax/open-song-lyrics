@@ -1,0 +1,578 @@
+[
+	{
+		"title": "මල් පිට මල්",
+		"artists": ["අමල් පෙරේරා"],
+		"keep": "2706f331",
+		"reason": "Same verses; #11 keeps \"ඉගි නළුවට වශී වී\" as its own line, where #933 drops \"වී\"."
+	},
+	{
+		"title": "මින්දද හීසර",
+		"artists": ["ඩබ්ලිව්. ඩී. අමරදේව"],
+		"keep": "c328e6b4",
+		"reason": "Same verses written once; #981 writes the chorus out four times and runs two lines together."
+	},
+	{
+		"title": "සඳ හොරෙන් හොරෙන්",
+		"artists": ["ඩබ්ලිව්. ඩී. අමරදේව"],
+		"keep": "d79a49c2",
+		"reason": "Same verses with repeat marks; the copies differ in one word (\"මහත්\" / \"ම හද\")."
+	},
+	{
+		"title": "විකසිත පෙම්",
+		"artists": ["ඩබ්ලිව්. ඩී. අමරදේව"],
+		"keep": "67a44c8f",
+		"reason": "Same verses with clean line breaks; #3046 runs pairs of lines together and writes the chorus out three times."
+	},
+	{
+		"title": "මගේ පුංචි රෝසමලේ",
+		"artists": ["අමරසිරි පීරිස්"],
+		"keep": "b9d5d314",
+		"reason": "Same verses with repeat marks; the copies differ only in spelling."
+	},
+	{
+		"title": "ගීතයක් සේ",
+		"artists": ["අසංක ප්‍රියමන්ත"],
+		"keep": "3f08ac82",
+		"reason": "Same verses with repeat marks; #1190 adds \"Music\" lines and puts the whole song in one section."
+	},
+	{
+		"title": "පෙනෙන නොපෙනෙන",
+		"artists": ["ආත්මා ලියනගේ"],
+		"keep": "dc2e4c47",
+		"reason": "Same verses written once in clean lines; #1350 runs lines together and writes the chorus out."
+	},
+	{
+		"title": "සිතුවිලි සිරවී",
+		"artists": ["බණ්ඩාර අතාවුද"],
+		"keep": "6e245647",
+		"reason": "Same verses with repeat marks; the copies differ in one word (\"සමුගන්නට\" / \"තනිවන්නට\")."
+	},
+	{
+		"title": "හීන අතරින්",
+		"artists": ["සෙන්ටිග්‍රේඩ්ස්"],
+		"keep": "75c95f53",
+		"reason": "Has two lines #1205 lacks (\"සාමදා මා ඒ හීනයේ රැඳෙන්නම්\", \"හාදු වැස්සක් දී වටේ නම්\")."
+	},
+	{
+		"title": "වෙන් වී දැන්",
+		"artists": ["චාමික සිරිමාන්න"],
+		"keep": "c228bbe8",
+		"reason": "Has the line \"කීරි ගැහෙයි හඬන සුසුම් ඉවසුම් නෑ මේ පපුවට දැන්\", which #169 lacks."
+	},
+	{
+		"title": "සුමුදු වලාවක",
+		"artists": ["චන්දන ලියනාරච්චි"],
+		"keep": "f027bd7d",
+		"reason": "Same verses with repeat marks; #888 writes the chorus out five times and runs lines together."
+	},
+	{
+		"title": "කිරි අම්මාවරු",
+		"artists": ["චන්ද්‍රලේකා පෙරේරා"],
+		"keep": "b22ac7ce",
+		"reason": "Same lyrics written once; #1613 writes verses out again and #1455 drops words."
+	},
+	{
+		"title": "සෙනෙහස විඳිනට",
+		"artists": ["චන්ද්‍රලේකා පෙරේරා"],
+		"keep": "ca9e7185",
+		"reason": "Full lyrics; #1608 is the same text and #191 drops a word."
+	},
+	{
+		"title": "මුතු කඳුලින්",
+		"artists": ["චන්ද්‍රසේන හෙට්ටිආරච්චි"],
+		"keep": "0399dd9d",
+		"reason": "Same verses with repeat marks; #1165 runs lines together and writes the chorus out."
+	},
+	{
+		"title": "සිහින ලොවක්",
+		"artists": ["ක්ලැරන්ස් විජේවර්ධන"],
+		"keep": "fd76eabd",
+		"reason": "Same verses; #1822 adds \"ආ... හා හා\" vocalise lines and runs two lines together."
+	},
+	{
+		"title": "පින්න මලේ",
+		"artists": ["එඩ්වඩ් ජයකොඩි"],
+		"keep": "0ae649a5",
+		"reason": "Has the line \"ගං ගොඩ වෙල් එළි පාළු වෙතේ\"; #1738 writes the chorus out five times instead."
+	},
+	{
+		"title": "අද අපේ තාත්තා",
+		"artists": ["ෆන්කි ඩර්ට්"],
+		"keep": "d8e052b6",
+		"reason": "Has every line of #2041 and two more, with repeat marks."
+	},
+	{
+		"title": "දවසක්‌ පැල නැති හේනේ",
+		"artists": ["ගුණදාස කපුගේ"],
+		"keep": "304400d5",
+		"reason": "Same verses; #285 reads \"යෝද ඇළේ බැම්මේ\" (the Yoda Ela embankment), where #1 has \"යෝධ ඇලේ නැම්මේ\"."
+	},
+	{
+		"title": "නාඹර ගොයමට",
+		"artists": ["ගුණදාස කපුගේ"],
+		"keep": "2188b857",
+		"reason": "Has the line \"දෑසේ පෙම්බර රහස ලියාලා - නාරිලතා මා අමතනවා\", which #2064 lacks."
+	},
+	{
+		"title": "පසක් කොට ඇති",
+		"artists": ["ගුණදාස කපුගේ"],
+		"keep": "dd7476b0",
+		"reason": "Has the line \"බවුන් වඩවා බුදු වූ ලොව්තුරු\", and reads \"ගෙවා ඇත\" where #2085 has \"එවා ඇත\"."
+	},
+	{
+		"title": "සිංහල සින්දු කියන",
+		"artists": ["ගුණදාස කපුගේ"],
+		"keep": "32dc7e31",
+		"reason": "Same verses written once; #2079 writes the verses out again."
+	},
+	{
+		"title": "උන්මාද සිතුවම්",
+		"artists": ["ගුණදාස කපුගේ"],
+		"keep": "43ea461e",
+		"reason": "Has the line \"පාළු හුදකලා සුළග පමනි උරුමේ\", which #305 lacks."
+	},
+	{
+		"title": "සඟවන්න එපා හසරැල්",
+		"artists": ["කරුණාරත්න දිවුල්ගනේ"],
+		"keep": "e6fe9516",
+		"reason": "Every verse written once with the best spelling; #2138 and #2264 write the chorus out five times and run two lines together."
+	},
+	{
+		"title": "සඳ මිතුරි",
+		"artists": ["කසුන් කල්හාර"],
+		"keep": "a454c4a7",
+		"reason": "Has the line \"සිහිනෙ සරනා..සිහිනෙන් දැවෙනා..\"; #1299 writes the chorus out four times instead."
+	},
+	{
+		"title": "අහසින් තරුවක්",
+		"artists": ["මාලනී බුලත්සිංහල"],
+		"keep": "ec4eec24",
+		"reason": "Has two lines #821 lacks (\"පෑ හීමක් නෑ නොකෙරෙන දීගේ\", \"හිත හොඳ වැඩි කමලූ\"); #821 runs two lines together."
+	},
+	{
+		"title": "සෙනෙහස ඉල්ලා",
+		"artists": ["මාලනී බුලත්සිංහල"],
+		"keep": "e9e7f405",
+		"reason": "Has the lines \"වැහි කළුවර ඇති හැන්දෑ සමයක\" and \"යෞවනයේ සිත් විෂ කළ ප්‍රේමය\", which #478 lacks."
+	},
+	{
+		"title": "මා නිසා ඔබ",
+		"artists": ["මිල්ටන් මල්ලවාරච්චි"],
+		"keep": "d3d74894",
+		"reason": "Same verses with a repeat mark; #1714 adds \"INSTRUMENTAL\" lines and writes the chorus out."
+	},
+	{
+		"title": "සයුරෙහි පාවී",
+		"artists": ["මිල්ටන් මල්ලවාරච්චි"],
+		"keep": "1671cfbf",
+		"reason": "Has the line \"දවස ගෙවී යයි දියඹ සරා මා\", which #1681 lacks."
+	},
+	{
+		"title": "සුන්දරත්වයෙන් පිරි",
+		"artists": ["මිල්ටන් මල්ලවාරච්චි"],
+		"keep": "97b502d7",
+		"reason": "Same verses with repeat marks; #1680 adds \"Instrumental\" lines and writes the chorus out."
+	},
+	{
+		"title": "සුවදේ",
+		"artists": ["මොහිදීන් බෙග්"],
+		"keep": "7e91c202",
+		"reason": "The fullest lyrics; #2459 has the same text and #520 drops lines."
+	},
+	{
+		"title": "හදවත ඉල්ලා",
+		"artists": ["ප්‍රියා සූරියසේන"],
+		"keep": "2d96fd42",
+		"reason": "Same verses written once; #2638 writes the chorus out three times."
+	},
+	{
+		"title": "මගේ සැමරුම් පොතේ",
+		"artists": ["ප්‍රියා සූරියසේන"],
+		"keep": "a8cefaf2",
+		"reason": "Same verses with a repeat mark; #2615 writes the chorus out five times."
+	},
+	{
+		"title": "රටකින් එහා ඉගිලී",
+		"artists": ["ප්‍රියා සූරියසේන"],
+		"keep": "483d88c8",
+		"reason": "Same verses; reads \"සැකයක් නැතේ\" where #593 has the typo \"නැනේ\"."
+	},
+	{
+		"title": "හැමදාම හඬන සිත",
+		"artists": ["රොමේෂ් සුගතපාල"],
+		"keep": "91ae39ad",
+		"reason": "Same verses in whole lines; #2228 breaks words apart (\"එන් නැහැ නේ\")."
+	},
+	{
+		"title": "නන්නාදුනන සිහිනය",
+		"artists": ["රොමේෂ් සුගතපාල"],
+		"keep": "02413951",
+		"reason": "Same verses with a repeat mark; #2243 writes the chorus out and runs two lines together."
+	},
+	{
+		"title": "දැනෙන දුක් වේදනා",
+		"artists": ["රොෂාන් ප්‍රනාන්දු"],
+		"keep": "1c596710",
+		"reason": "Has the line \"ඔබ මගෙන් වෙන් වෙලා අද දුරට වී ගිහින්\"; #1314 adds credit lines instead."
+	},
+	{
+		"title": "සීත මාරුතේ",
+		"artists": ["රුවන් හෙට්ටිආරච්චි"],
+		"keep": "0e7954b1",
+		"reason": "Same verses with repeat marks; #1961 adds \"Instrumental\" lines and writes the chorus out."
+	},
+	{
+		"title": "නවදැලි හේනක",
+		"artists": ["සෝමතිලක ජයමහ"],
+		"keep": "6c09cb29",
+		"reason": "Has the line \"සුරඟන රූසිරු දුටිමි හැදින්නෙමි\" and uses repeat marks; #2915 writes the chorus out."
+	},
+	{
+		"title": "ඔබ මලක් වෙලා",
+		"artists": ["සෝමතිලක ජයමහ"],
+		"keep": "a67d1d57",
+		"reason": "Has the line \"පුර හද නිළඹර සමඟයි\", which #2903 lacks."
+	},
+	{
+		"title": "අවපස අහසක",
+		"artists": ["සුනිල් එදිරිසිංහ"],
+		"keep": "315666ad",
+		"reason": "Has the line \"දෙනෙතේ සිත ලියැවෙනවා\" and uses repeat marks."
+	},
+	{
+		"title": "හිඳීවි කොතැනක හෝ...",
+		"artists": ["සුනිල් එදිරිසිංහ"],
+		"keep": "a8b0c2ca",
+		"reason": "Has the line \"හිමි කාරයා උපන් නුඹේ නමින්\" and uses repeat marks; #1528 puts the song in one section."
+	},
+	{
+		"title": "පාරු පාලමෙන්",
+		"artists": ["සුනිල් එදිරිසිංහ"],
+		"keep": "7e6b3d9e",
+		"reason": "Same verses with the better spelling; #1533 runs words together (\"උනාගෑස් පහට ලංවෙනකොටඅපි\")."
+	},
+	{
+		"title": "සන්තාප මාවතේ",
+		"artists": ["සුනිල් එදිරිසිංහ"],
+		"keep": "7b219981",
+		"reason": "Same verses; ends the line \"සංවේගයෙන් දන්වා සිටිම් වෙන්වීම මා ඇගෙන්\", which #731 cuts short."
+	},
+	{
+		"title": "ශිල්ප සොඳින්",
+		"artists": ["සුනිල් එදිරිසිංහ"],
+		"keep": "5d127424",
+		"reason": "Has the line \"ඉන්න නොවේ මියැදෙන්න හිතයි මට\", which #1524 lacks."
+	},
+	{
+		"title": "වෙරළු ගෙඩිය",
+		"artists": ["සුනිල් එදිරිසිංහ"],
+		"keep": "83a3df05",
+		"reason": "Same verses with the right words (\"අටකට\", \"නිදි සුවය\", \"මළගම්\"); #1498 runs two lines together."
+	},
+	{
+		"title": "ආදරයේ උල්පත වූ අම්මා..",
+		"artists": ["වික්ටර් රත්නායක"],
+		"keep": "701a3228",
+		"reason": "Same verses written once; #2533 writes them out again and runs lines together."
+	},
+	{
+		"title": "අඳුර බිඳින්නට",
+		"artists": ["වික්ටර් රත්නායක"],
+		"keep": "24486d56",
+		"reason": "Same verses written once with the better spelling; #2564 writes the chorus out and runs two lines together."
+	},
+	{
+		"title": "දෙව්රම් වෙහෙරේ",
+		"artists": ["වික්ටර් රත්නායක"],
+		"keep": "3146e8cc",
+		"reason": "Same verses; #2527 adds a singer credit line."
+	},
+	{
+		"title": "මියුරු කල්පනා",
+		"artists": ["වික්ටර් රත්නායක"],
+		"keep": "a54b4351",
+		"reason": "Same verses written once; #2541 writes the chorus out three times."
+	},
+	{
+		"title": "මං නෙති ද",
+		"artists": ["නෙලූ අධිකාරී"],
+		"keep": "d3e751fd",
+		"reason": "Same verses; #914 adds a \"Log In\" line."
+	},
+	{
+		"title": "සයුරේ රල සේ",
+		"artists": ["නෙලූ අධිකාරී"],
+		"keep": "964c5799",
+		"reason": "Same verses; #1038 adds \"Instrumental\" lines."
+	},
+	{
+		"title": "රන් දහදිය",
+		"artists": ["ඩබ්ලිව්. ඩී. අමරදේව"],
+		"keep": "b3d215d6",
+		"reason": "Same verses; #3026 adds a credit line (\"යසිත් මදුෂංක\")."
+	},
+	{
+		"title": "කඳුළු කතාවේ",
+		"artists": ["ඩබ්ලිව්. ඩී. අමරදේව"],
+		"keep": "0895123a",
+		"reason": "Has the line \"සිහින ලතාවේ මලක් පිපුණ දා\", which #3049 lacks."
+	},
+	{
+		"title": "මීදුම් වසන්තේ",
+		"artists": ["අමිල නදීෂානි", "සුරේන්ද්‍ර පෙරේරා"],
+		"keep": "ad5f9ad6",
+		"reason": "Same verses in whole lines; #1051 runs \"වසන්තයේ\" and \"මගෙ පෙම් කුමරී\" together."
+	},
+	{
+		"title": "උඩරට නිළිය",
+		"artists": ["ඇන්ස්ලී මාලේවන"],
+		"keep": "f11a8842",
+		"reason": "Has the lines \"සිංහල ජාතියට ගරු සරා\" and \"බෙර පද තාලයට පා තබා\", which #1132 lacks."
+	},
+	{
+		"title": "හොඉය හොඉය",
+		"artists": ["භාතිය සහ සන්තුෂ්"],
+		"keep": "65b0944d",
+		"reason": "Same verses with repeat marks; #1273 writes the song out over 62 lines."
+	},
+	{
+		"title": "හිරු හිනේහෙන",
+		"artists": ["බණ්ඩාර අතාවුද"],
+		"keep": "8b791d41",
+		"reason": "Has the line \"තරුවකි මා සඳ එලියෙහි නොපෙනෙන\", which #1462 lacks."
+	},
+	{
+		"title": "කඳුළු පිසදලන",
+		"artists": ["බණ්ඩාර අතාවුද"],
+		"keep": "97796d89",
+		"reason": "Has the line \"රැයේ සෙනේ මල්\", which #1432 lacks."
+	},
+	{
+		"title": "ආශාවේ මල්",
+		"artists": ["බණ්ඩාර අතාවුද"],
+		"keep": "be2f5712",
+		"reason": "Same verses; #1464 has the typo \"මොහෝතේ\"."
+	},
+	{
+		"title": "කුසුමට ලංවී",
+		"artists": ["චන්ද්‍රලේකා පෙරේරා"],
+		"keep": "e6379b97",
+		"reason": "Same verses with the better spelling; #1620 has typos (\"හිරැ කිරනින්\")."
+	},
+	{
+		"title": "මල් සුගන්දේ",
+		"artists": ["මොහිදීන් බෙග්"],
+		"keep": "bff3351a",
+		"reason": "Has the line \"ධීර වීරයි පූජනීයයි\", which #1776 lacks."
+	},
+	{
+		"title": "පියඹා යනවා",
+		"artists": ["ක්ලැරන්ස් විජේවර්ධන"],
+		"keep": "ce6b0f98",
+		"reason": "Same verses in sections with a repeat mark; #1794 puts the song in one section and runs lines together."
+	},
+	{
+		"title": "ශාන්තිනි",
+		"artists": ["කරුණාරත්න දිවුල්ගනේ"],
+		"keep": "8d454f03",
+		"reason": "Has the verses \"කඳුළු උඩට තිරුවංගල්…\" and \"සියල් සිරිත් දෑ කුළගොත්…\", which #1929 lacks."
+	},
+	{
+		"title": "නිදුකින් ඉනුමන",
+		"artists": ["කපිලන් කුගවෙල්", "දිමංක වෙල්ලාලගේ"],
+		"keep": "af703900",
+		"reason": "Has the line \"සතුටින් ඉනු මැන මගෙ සතුට ගෙන\", which #2003 lacks."
+	},
+	{
+		"title": "මල ගිරවියේ",
+		"artists": ["කරුණාරත්න දිවුල්ගනේ"],
+		"keep": "51ad3db6",
+		"reason": "Has the line \"මේ සේද ඇඳුම් ඉල්ලාගත්තේ කාගෙන්දැයි අසාවී\", which #2126 lacks; #2126 writes the chorus out."
+	},
+	{
+		"title": "සාගර තරඟ",
+		"artists": ["ජගත් වික්‍රමසිංහ"],
+		"keep": "2edd7ed3",
+		"reason": "Same verses written once; #2173 writes the chorus out after every verse."
+	},
+	{
+		"title": "රන් තාරකාවන්",
+		"artists": ["ජගත් වික්‍රමසිංහ"],
+		"keep": "67a4ebff",
+		"reason": "Has the line \"ඔබෙ සුවඳ ඒ යැයි සිතා\" and uses repeat marks."
+	},
+	{
+		"title": "සමුගෙන යන්නෙමි",
+		"artists": ["ඉන්ද්‍රානි පෙරේරා", "වෙර්නොන් පෙරේරා"],
+		"keep": "4ba2c186",
+		"reason": "Has the line \"ප්‍රිය සුහදානනි මා සිර වූයේ\", which #2976 lacks."
+	},
+	{
+		"title": "උන්මාද වූ ප්රෙමදරේ",
+		"artists": ["කමල් අද්දරආරච්චි", "දමයන්ති ජයසූරිය"],
+		"keep": "d9dbefc7",
+		"reason": "Same verses in sections; #2257 puts the song in one section and runs lines together."
+	},
+	{
+		"title": "මදහස් පාලම (චල්ලෙන්ගේස්)",
+		"artists": ["තිලින රුහුණගේ", "කුෂානි සඳරේඛා"],
+		"keep": "8ad8fa1f",
+		"reason": "Has every line of #2317 and more, in sections."
+	},
+	{
+		"title": "තරු අත් අකුරින්",
+		"artists": ["වික්ටර් රත්නායක"],
+		"keep": "3065161a",
+		"reason": "Same verses; #2522 adds \"Music\" lines and puts the song in one section."
+	},
+	{
+		"title": "ලන්දේ මුලාවී",
+		"artists": ["රූකාන්ත ගුණතිලක"],
+		"keep": "87117729",
+		"reason": "Same verses with the better spelling; #2714 writes \"මැනිකේ … දැන්නේ නැහැ\"."
+	},
+	{
+		"title": "කඳුළු බිඳක්",
+		"artists": ["රූකාන්ත ගුණතිලක"],
+		"keep": "083101aa",
+		"reason": "Has the line \"ආදරයේ අනුකම්පා අයදින්නට එපා මගෙන්\"; #2722 adds a singer credit line instead."
+	},
+	{
+		"title": "මනලොලි මනමලියේ",
+		"artists": ["රූකාන්ත ගුණතිලක"],
+		"keep": "5a029cb5",
+		"reason": "Same verses in whole lines; #2735 runs a verse into one line and adds a credit line."
+	},
+	{
+		"title": "එස් දෙක පියන",
+		"artists": ["රූකාන්ත ගුණතිලක"],
+		"keep": "9b9489b8",
+		"reason": "Has the line \"අනිත් අයට එය ඇහෙන නිසා\", which #2751 lacks."
+	},
+	{
+		"title": "මම ඇහැව්වා",
+		"artists": ["රූකාන්ත ගුණතිලක"],
+		"keep": "aef90581",
+		"reason": "Same lyrics (one word differs, \"දෙය\" / \"දේ\"); this copy comes first in the file."
+	},
+	{
+		"title": "කම්පා නොවන මහමාය",
+		"artists": ["චරිත අත්තලගේ", "සුපුන් පෙරේරා"],
+		"keep": "65f498cf",
+		"reason": "Same verses in sections; #2943 adds a \"(වාදනය)\" line and has \"මෙනි\" for \"මෙහී\"."
+	},
+	{
+		"title": "යයට පායන",
+		"artists": ["ප්රිහන්", "නතාෂා"],
+		"keep": "f621a7db",
+		"reason": "Has the line \"නුඹ පතා මං එක සිතින් පිදූ ජීවිතේ මැරුණා\", which #3060 lacks."
+	},
+	{
+		"title": "ඔබට මා ආදරය කල බව මෙතරම්",
+		"artists": ["මාලනී බුලත්සිංහල"],
+		"keep": "47281073",
+		"reason": "Same verses with repeat marks, and shows where the chorus comes back."
+	},
+	{
+		"title": "සීරුනු හදවත පෙලා",
+		"artists": ["අනුෂ්ක උදාන"],
+		"keep": "3fc8e012",
+		"reason": "Same verses with the chorus written once in full; the other copy cuts it to \"මැරුණු හිතේ ...\"."
+	},
+	{
+		"title": "ආදරේ බිඳුණා මුළු සංසාරේ ට ම පතපු",
+		"artists": ["නාලක දමින්ද"],
+		"keep": "50452f99",
+		"reason": "Has every line of the other copy, which drops a word of the title line."
+	},
+	{
+		"title": "අවසානයක් නැති වෙලාවේ",
+		"artists": ["නිලාන් හෙට්ටිආරච්චි"],
+		"keep": "53fb9d3d",
+		"reason": "Same verses with the better spelling (\"පරිච්ඡේදය\", \"මං වාගේ හඬනවා\")."
+	},
+	{
+		"title": "පුරුද්දට වගේ තරහා වෙලා",
+		"artists": ["සුජාන් ප්‍රනාන්දු"],
+		"keep": "32b9d8a9",
+		"reason": "Has the lines \"සැක කරලා නම් නැහැ දිනුමක්\" and \"වෙන්නට බැරිනම් පෙම්වතුන් යලිත්\", which the other copy lacks."
+	},
+	{
+		"title": "හිත මුලා කරලා ඔබ ගියදා",
+		"artists": ["විරාජ් පෙරේරා"],
+		"keep": "5689eb4b",
+		"reason": "Same verses with repeat marks; the other copy writes the chorus out."
+	},
+	{
+		"title": "තනිවෙන්නෙපා මෙසේ සදාකල් ඔයා",
+		"artists": ["සඳුන් පෙරේරා"],
+		"keep": "552e53e0",
+		"reason": "Has the line \"ඔබ හැරුනොත් වෙන කවුරුවත්ම එපා\"; the other copy runs two lines into garbled text (\"සොයාෙනතක්\")."
+	},
+	{
+		"title": "ආදරය කෙරුවාට පණ ඇරගෙන",
+		"artists": ["ශාන් දියගමගේ"],
+		"keep": "3f21b85d",
+		"reason": "Has the line \"හැම සතුටක අගට තියෙනව දුක\", which the other copy lacks."
+	},
+	{
+		"title": "ඔබ හීනයක් හීනයක් වී හිදින්න",
+		"artists": ["සංක දිනෙත්"],
+		"keep": "c29e75f9",
+		"reason": "Same verses with repeat marks and the better spelling (\"රෑ අහසේ\", \"ඇවිදින්\")."
+	},
+	{
+		"title": "පොඩ්ඩියේ අම්මා අම්මාමයි තාම",
+		"artists": ["සාදර බණ්ඩාර"],
+		"keep": "ce5b1b0a",
+		"reason": "Same verses with the better spelling (\"කොවුල් බිත්තර\", \"පඬි පුර\")."
+	},
+	{
+		"title": "පන්දම රැගෙන යන්න එන්න මා හදවතට",
+		"artists": ["ධනිත් ශ්‍රී"],
+		"keep": "a3adfd2d",
+		"reason": "Has the line \"පන්දම දැවෙනවා හද ගිනි ලවා ගෙන\", which the other copy lacks."
+	},
+	{
+		"title": "සඳේ ඔබ ඇයිද මේ යාමේ",
+		"artists": ["රූකාන්ත ගුණතිලක"],
+		"keep": "539e16d8",
+		"reason": "Has every line of the other copy and \"මෙතෙකැයි කියන බෑ\"."
+	},
+	{
+		"title": "ඇසි පිය ගසන හැම තැනම ඔබ ඉන්නවා",
+		"artists": ["දිමංක වෙල්ලාලගේ"],
+		"keep": "36a40a5a",
+		"reason": "Same verses with line breaks at the end of each phrase; the other copy breaks lines mid-phrase."
+	},
+	{
+		"title": "අඳුරේ ගිලී තනි වීලා මෙසේ",
+		"artists": ["නදීමල් පෙරේරා"],
+		"keep": "b631d3b5",
+		"reason": "Has the lines \"හද මන්දිරේ සරසලා\" and \"සැඩ මාරුතේ රැළි හමා\", which the other copy lacks."
+	},
+	{
+		"title": "හැම හුස්ම ගානෙම හිත රිද්දනා",
+		"artists": ["රුක්ෂාන් මදුෂංක"],
+		"keep": "b02d2baa",
+		"reason": "Same verses; reads \"පැතුමමත් මගේ / ගියමුත් දමා\", which fits the song, where the other copy has \"නැතුවමත් මගෙන් / හමා\"."
+	},
+	{
+		"title": "හිරු මල් කිනිත්තක් දරා",
+		"artists": ["රුවන් හෙට්ටිආරච්චි", "උමාරියා සිංහවංශ"],
+		"keep": "9ee55de8",
+		"reason": "Has the opening lines (\"හිරු මල් කිනිත්තක් දරා\", \"මතකෙන් බිඳක් ඉල්ලලා\"), which the other copy lacks."
+	},
+	{
+		"title": "තරහක් නෑ අදත් තුන් හිතේ වත් මගේ",
+		"artists": ["හර්ෂ දනොෂ්"],
+		"keep": "10ae326b",
+		"reason": "Has the lines \"මා හෙට මලත් මෙහෙමයි ආදරේ\" and \"මේ තරම් වත් නුඹයි මාව ජීවිත් කරේ\", which the other copies lack."
+	},
+	{
+		"title": "සඳ තරු මල් මට දන් දුන්",
+		"artists": ["අතුල අධිකාරී"],
+		"keep": "08cb51bb",
+		"reason": "Has the line \"දායාද එයයි මගෙ දෝනිට - අප දෙන්නාගේ\" and writes \"නුඹ\" where the other copy has \"නුඔ\"."
+	}
+]
