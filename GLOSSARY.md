@@ -24,6 +24,10 @@ _Avoid_: Collaboration, feat. song
 Another way of writing an artist's name. It is merged into the artist's one chosen spelling.
 _Avoid_: Alias, alternate name
 
+**Credit**:
+The whole line naming who sings a song, as written on it, such as `චන්ද්‍රලේකා පෙරේරා සමග රූකාන්ත ගුණතිලක`. It can name several artists.
+_Avoid_: Artist name (for the whole line), artist field
+
 **Lyrics request**:
 A user's ask to add a song that is missing from the corpus. It is a GitHub issue in the corpus repo carrying the `lyrics-request` label.
 _Avoid_: Song request, missing song ticket, suggestion

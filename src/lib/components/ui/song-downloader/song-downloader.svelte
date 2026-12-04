@@ -31,7 +31,10 @@
 		const songsBlob = res.data;
 		await songDao.save(songsBlob);
 		songState.songs = JSON.parse(await songsBlob.text());
-		goto('/');
+		// Refresh Songs returns to search; a first download stays on the page that was asked for.
+		if (location.hash === '#download') {
+			goto('/');
+		}
 	};
 </script>
 
