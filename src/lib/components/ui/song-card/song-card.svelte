@@ -1,10 +1,12 @@
 <script lang="ts">
 	import type { Song } from '../../../../state/songs.svelte';
 	import { Card } from '../card';
-	import { Separator } from '../separator';
 
-	const { song }: { song: Song } = $props();
-	const topLines = $derived(song.lyrics[0].slice(0, 5));
+	/** `matchedLine`: the lyric line a lyrics result matched, shown instead of the first lines. */
+	const { song, matchedLine }: { song: Song; matchedLine?: string } = $props();
+	const topLines = $derived(
+		matchedLine === undefined ? (song.lyrics[0]?.slice(0, 5) ?? []) : [matchedLine]
+	);
 </script>
 
 <Card class="w-full p-2 hover:bg-slate-200">
@@ -17,7 +19,7 @@
 		</div>
 	</div>
 
-	<Separator />
+	<div role="separator" class="bg-border h-px w-full shrink-0"></div>
 
 	{#each topLines as line}
 		<p class="text-sm">{line}</p>

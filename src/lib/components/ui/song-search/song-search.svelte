@@ -4,8 +4,13 @@
 	import type { Song } from '../../../../state/songs.svelte';
 	import SongPopup from '../song-popup/song-popup.svelte';
 	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
-	import { searchSongs } from '$lib/utils/search';
+	import { SongSearcher, type SearchOutcome } from '$lib/search/song-searcher';
 	import { X } from '@lucide/svelte';
+
+	/** Songs shown for an empty search. */
+	const EMPTY_SEARCH_SONGS = 10;
+	/** Songs shown per section before "Show more". */
+	const PAGE_SIZE = 50;
 
 	const { songs }: { songs: Song[] } = $props();
 	let inputValue = $state<string>('');
@@ -14,6 +19,31 @@
 	let isRequestOpened = $state<boolean>(false);
 	let selectedSong: Song = $state(songs[0]);
 	let inputRef: HTMLInputElement;
+
+	let outcome = $state<SearchOutcome | null>(null);
+	let titleLimit = $state(PAGE_SIZE);
+	let lyricsLimit = $state(PAGE_SIZE);
+
+	let searcher: SongSearcher | null = null;
+
+	$effect(() => {
+		const instance = new SongSearcher(songs, (next) => {
+			outcome = next;
+		});
+		searcher = instance;
+		return () => {
+			instance.destroy();
+			searcher = null;
+		};
+	});
+
+	$effect(() => {
+		const query = searchQuery;
+		titleLimit = PAGE_SIZE;
+		lyricsLimit = PAGE_SIZE;
+		outcome = null;
+		if (query !== '') searcher?.search(query);
+	});
 
 	const onClose = () => {
 		isDrawerOpened = false;
@@ -25,17 +55,32 @@
 		inputRef?.focus();
 	};
 
-	let filteredSongs = $derived(searchSongs(searchQuery, songs));
+	const openSong = (ev: MouseEvent, song: Song) => {
+		ev.preventDefault();
+		selectedSong = song;
+		isDrawerOpened = true;
+	};
+
+	let titleResults = $derived(outcome ? outcome.title.map((i) => songs[i]) : []);
+	let lyricsResults = $derived(
+		outcome ? outcome.lyrics.map(({ index, line }) => ({ song: songs[index], line })) : []
+	);
 
 	let timeoutId: number;
 </script>
+
+{#snippet songLink(song: Song, matchedLine?: string)}
+	<a href="/#" role="button" onclick={(ev) => openSong(ev, song)}>
+		<SongCard {song} {matchedLine}></SongCard>
+	</a>
+{/snippet}
 
 <div class="card card-border bg-base-100 grid h-full min-w-96 grid-rows-[auto_1fr] gap-2 p-5">
 	<div class="grid grid-cols-[1fr_auto] gap-2">
 		<input
 			bind:value={inputValue}
 			bind:this={inputRef}
-			class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex h-10 w-full rounded-md border px-3 py-2 text-xl sm:text-2xl md:text-3xl file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+			class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex h-10 w-full rounded-md border px-3 py-2 text-xl file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-2xl md:text-3xl"
 			oninput={(ev) => {
 				const value = ev.currentTarget.value.trim().toLowerCase();
 				clearTimeout(timeoutId);
@@ -52,21 +97,40 @@
 	</div>
 	<ScrollArea>
 		<div class="grid gap-1">
-			{#each filteredSongs as song}
-				<a
-					href="/#"
-					role="button"
-					onclick={(ev) => {
-						ev.preventDefault();
-						selectedSong = song;
-						isDrawerOpened = true;
-					}}
-				>
-					<SongCard {song}></SongCard>
-				</a>
-			{/each}
-			{#if filteredSongs.length === 0}
-				<p class="py-4 text-center text-lg text-slate-500">No songs found.</p>
+			{#if searchQuery === ''}
+				{#each songs.slice(0, EMPTY_SEARCH_SONGS) as song}
+					{@render songLink(song)}
+				{/each}
+			{:else if outcome}
+				{#if titleResults.length > 0}
+					<h2 class="text-muted-foreground mt-1 text-sm font-semibold">Title results</h2>
+					{#each titleResults.slice(0, titleLimit) as song}
+						{@render songLink(song)}
+					{/each}
+					{#if titleResults.length > titleLimit}
+						<button class="btn btn-outline btn-sm" onclick={() => (titleLimit += PAGE_SIZE)}>
+							Show more
+						</button>
+					{/if}
+				{/if}
+
+				{#if lyricsResults.length > 0}
+					<h2 class="text-muted-foreground mt-3 text-sm font-semibold">Lyrics results</h2>
+					{#each lyricsResults.slice(0, lyricsLimit) as { song, line }}
+						{@render songLink(song, line)}
+					{/each}
+					{#if lyricsResults.length > lyricsLimit}
+						<button class="btn btn-outline btn-sm" onclick={() => (lyricsLimit += PAGE_SIZE)}>
+							Show more
+						</button>
+					{/if}
+				{:else if outcome.lyricsPending}
+					<p class="text-muted-foreground mt-3 text-sm">Searching lyrics…</p>
+				{/if}
+
+				{#if titleResults.length === 0 && lyricsResults.length === 0 && !outcome.lyricsPending}
+					<p class="text-muted-foreground mt-1 text-sm">No songs found</p>
+				{/if}
 			{/if}
 			<button class="btn btn-link justify-self-center" onclick={() => (isRequestOpened = true)}>
 				Can't find your song? Request it

@@ -11,17 +11,14 @@ export interface Song {
 	lyrics: string[][];
 }
 
-type SongState =
-	| {
-			isLoadingSongs: true;
-			songs: null;
-	  }
-	| {
-			isLoadingSongs: false;
-			songs: Song[];
-	  };
+class SongState {
+	isLoadingSongs = $state(true);
+	/**
+	 * Raw, not deeply reactive: the corpus is never mutated in place, and deep
+	 * proxies over ~5,000 songs made copying it for the search worker take seconds.
+	 * Replace the whole array to update it.
+	 */
+	songs = $state.raw<Song[] | null>(null);
+}
 
-export const songState = $state<SongState>({
-	isLoadingSongs: true,
-	songs: null
-});
+export const songState = new SongState();
