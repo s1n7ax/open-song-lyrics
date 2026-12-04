@@ -3,7 +3,7 @@
 	import SongCard from '$lib/components/ui/song-card/song-card.svelte';
 	import type { Song } from '../../../../state/songs.svelte';
 	import SongPopup from '../song-popup/song-popup.svelte';
-	import LyricsRequestDialog from '../lyrics-request/lyrics-request-dialog.svelte';
+	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
 	import { searchSongs } from '$lib/utils/search';
 	import { X } from '@lucide/svelte';
 

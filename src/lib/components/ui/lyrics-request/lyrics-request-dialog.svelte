@@ -43,15 +43,20 @@
 			status = 'offline';
 			return;
 		}
-		if (!link.lyricsLeftOut) {
-			status = 'sent';
-			return;
-		}
 		status = 'sent';
-		navigator.clipboard.writeText(lyrics.trim()).then(
-			() => (status = 'sent-lyrics-copied'),
-			() => (status = 'sent-lyrics-not-copied')
-		);
+		if (!link.lyricsLeftOut) return;
+		// `navigator.clipboard` is missing outside secure contexts; treat that as a failed copy.
+		Promise.resolve()
+			.then(() => navigator.clipboard.writeText(lyrics.trim()))
+			.then(
+				() => (status = 'sent-lyrics-copied'),
+				() => (status = 'sent-lyrics-not-copied')
+			);
+	};
+
+	/** Middle-clicks open the link too, but fire `auxclick` instead of `click`. */
+	const onAuxSend = (ev: MouseEvent) => {
+		if (ev.button === 1) onSend(ev);
 	};
 </script>
 
@@ -117,7 +122,14 @@
 
 		<AlertDialog.Footer class="gap-2">
 			{#if canSend}
-				<a class="btn btn-primary" href={link.url} target="_blank" rel="noopener" onclick={onSend}>
+				<a
+					class="btn btn-primary"
+					href={link.url}
+					target="_blank"
+					rel="noopener"
+					onclick={onSend}
+					onauxclick={onAuxSend}
+				>
 					<ExternalLink class="mr-2 h-4 w-4" />
 					Send on GitHub
 				</a>
