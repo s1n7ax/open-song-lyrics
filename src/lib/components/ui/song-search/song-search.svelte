@@ -25,7 +25,7 @@
 	let searcher: SongSearcher | null = null;
 
 	$effect(() => {
-		const instance = new SongSearcher($state.snapshot(songs) as Song[], (next) => {
+		const instance = new SongSearcher(songs, (next) => {
 			outcome = next;
 		});
 		searcher = instance;

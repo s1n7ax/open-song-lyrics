@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Song } from '../../../../state/songs.svelte';
 	import { Card } from '../card';
-	import { Separator } from '../separator';
 
 	/** `matchedLine`: the lyric line a lyrics result matched, shown instead of the first lines. */
 	const { song, matchedLine }: { song: Song; matchedLine?: string } = $props();
@@ -20,7 +19,7 @@
 		</div>
 	</div>
 
-	<Separator />
+	<div role="separator" class="bg-border h-px w-full shrink-0"></div>
 
 	{#each topLines as line}
 		<p class="text-sm">{line}</p>
