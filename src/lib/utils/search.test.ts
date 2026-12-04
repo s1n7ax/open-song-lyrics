@@ -85,11 +85,21 @@ describe('spelling pairs', () => {
 	});
 });
 
-/** Optimal-string-alignment distance of `p` to the best substring of `t`. */
-const bruteForce = (p: string, t: string, same: (a: string, b: string) => boolean) => {
+/**
+ * Optimal-string-alignment distance of `p` to the best substring of `t`, or
+ * to the best prefix of `t` when `anchored`.
+ */
+const bruteForce = (
+	p: string,
+	t: string,
+	same: (a: string, b: string) => boolean,
+	anchored = false
+) => {
 	const m = p.length;
 	const n = t.length;
-	const d = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, () => i));
+	const d = Array.from({ length: m + 1 }, (_, i) =>
+		Array.from({ length: n + 1 }, (_, j) => (anchored ? i + j : i))
+	);
 	for (let i = 1; i <= m; i++) {
 		for (let j = 1; j <= n; j++) {
 			const cost = same(p[i - 1], t[j - 1]) ? 0 : 1;
@@ -123,6 +133,10 @@ describe('findMatch', () => {
 			const match = findMatch(t, matcher);
 			if (expected <= matcher.typos) {
 				expect(match?.distance, `${p} in ${t}`).toBe(expected);
+				const startsAt = (start: number) => bruteForce(p, t.slice(start), same, true) <= expected;
+				const wordStarts = [...t].flatMap((_, i) => (i === 0 || t[i - 1] === ' ' ? [i] : []));
+				expect(match?.atStart, `${p} at the start of ${t}`).toBe(startsAt(0));
+				expect(match?.atWordStart, `${p} at a word start of ${t}`).toBe(wordStarts.some(startsAt));
 			} else {
 				expect(match, `${p} in ${t}`).toBeNull();
 			}
@@ -171,6 +185,16 @@ describe('ranking', () => {
 		const songs = [song('Kasandaa'), song('Hanthaanata Paayana Sanda'), song('Sandaa Ahasee')];
 		// starts the title, then starts a word of it, then only inside a word
 		expect(searchSongs('sandaa', songs).title).toEqual([2, 1, 0]);
+	});
+
+	it('lists a title starting with the search first among typo matches too', () => {
+		const songs = [
+			song('Kasihinayak'),
+			song('Athithaya Sihinayak Pamanai'),
+			song('Sihinayaki Oba')
+		];
+		// starts the title, then starts a word of it, then only inside a word
+		expect(searchSongs('sihnaya', songs).title).toEqual([2, 1, 0]);
 	});
 
 	it('lists title matches above artist-only matches', () => {
@@ -268,6 +292,15 @@ describe('acceptance criteria on the corpus', () => {
 
 	it('sihnaya lists Sihinayaki Oba', () => {
 		expect(search('sihnaya').title).toContain(titled('Sihinayaki Oba'));
+	});
+
+	it('sihnaya lists Sihinayaki Oba above titles that only contain it', () => {
+		const { title } = search('sihnaya');
+		const first = title.indexOf(titled('Sihinayaki Oba'));
+		expect(first).not.toBe(-1);
+		for (const en of ['Atheethaya Sihinayak Pamanai', 'Nannaadunana Sihinaya']) {
+			expect(title.indexOf(titled(en)), en).toBeGreaterThan(first);
+		}
 	});
 
 	it('sandaa lists Sandaa Ahasee above Hanthaanata Paayana Sanda', () => {

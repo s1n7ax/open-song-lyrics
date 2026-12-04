@@ -314,14 +314,50 @@ export interface Match {
 	distance: number;
 	/** Index in the text of the last character of the first best match. */
 	end: number;
-	/** Whether some exact match starts at the start of the text. */
+	/** Whether some best match starts at the start of the text. */
 	atStart: boolean;
-	/** Whether some exact match starts at the start of a word. */
+	/** Whether some best match starts at the start of a word. */
 	atWordStart: boolean;
 }
 
 const isWordStart = (text: string, start: number) =>
 	start === 0 || text.charCodeAt(start - 1) === SPACE || text.charCodeAt(start - 1) === NEWLINE;
+
+/**
+ * Whether the query key matches text starting exactly at `start` (and ending
+ * anywhere before the next newline) with at most `limit` edits, counted as in
+ * {@link findMatch}.
+ */
+const matchesFrom = (text: string, start: number, query: string, limit: number): boolean => {
+	const m = query.length;
+	// rows[i] is the distance between the first i query characters and the text read so far.
+	let before = new Int32Array(m + 1);
+	let prev = Int32Array.from({ length: m + 1 }, (_, i) => i);
+	let row = new Int32Array(m + 1);
+	if (prev[m] <= limit) return true;
+	const end = Math.min(text.length, start + m + limit);
+	for (let j = start; j < end; j++) {
+		const t = text.charCodeAt(j);
+		if (t === NEWLINE) break;
+		row[0] = j - start + 1;
+		for (let i = 1; i <= m; i++) {
+			const q = query.charCodeAt(i - 1);
+			let d = Math.min(prev[i] + 1, row[i - 1] + 1, prev[i - 1] + (compatible(q, t) ? 0 : 1));
+			if (
+				i > 1 &&
+				j > start &&
+				compatible(q, text.charCodeAt(j - 1)) &&
+				compatible(query.charCodeAt(i - 2), t)
+			) {
+				d = Math.min(d, before[i - 2] + 1);
+			}
+			row[i] = d;
+		}
+		if (row[m] <= limit) return true;
+		[before, prev, row] = [prev, row, before];
+	}
+	return false;
+};
 
 const exactLong = (text: string, matcher: Matcher, stopOnExact: boolean): Match | null => {
 	const q = matcher.key;
@@ -348,7 +384,8 @@ const exactLong = (text: string, matcher: Matcher, stopOnExact: boolean): Match 
  * distance, run in search mode.
  *
  * @param stopOnExact return at the first exact match instead of looking for
- *   one at the start of a word.
+ *   one at the start of a word, and leave `atStart` and `atWordStart` unset
+ *   for a match that needs typos.
  */
 export const findMatch = (text: string, matcher: Matcher, stopOnExact = false): Match | null => {
 	const m = matcher.key.length;
@@ -399,7 +436,21 @@ export const findMatch = (text: string, matcher: Matcher, stopOnExact = false): 
 			if (stopOnExact || result.atWordStart) break;
 		}
 	}
+	if (result && result.distance > 0 && !stopOnExact) placeTypoMatch(text, matcher.key, result);
 	return result;
+};
+
+/**
+ * Sets where a match that needs typos can start: the search above only sees
+ * where a match ends, and with typos that does not tell where it starts.
+ */
+const placeTypoMatch = (text: string, query: string, match: Match) => {
+	for (let start = 0; start < text.length; start++) {
+		if (!isWordStart(text, start) || !matchesFrom(text, start, query, match.distance)) continue;
+		match.atWordStart = true;
+		if (start === 0) match.atStart = true;
+		return;
+	}
 };
 
 /** The keys of the fields a title result can match. */
