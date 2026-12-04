@@ -5,7 +5,7 @@ When the corpus holds the same song more than once, one copy stays. The copies a
 ## Considered Options
 
 - **The copy with the most lines or characters wins.** Rejected: a copy that writes the chorus out three times, or has a garbled verse, would beat a complete copy that uses repeat marks.
-- **Same title and same artists is enough to remove a copy.** Rejected: a few such matches are different songs (two *Amma* songs by the same singer), and their lyrics would be lost.
+- **Same title and same artists is enough to remove a copy.** Rejected: a few such matches are different songs (two _Amma_ songs by the same singer), and their lyrics would be lost.
 
 ## Consequences
 
