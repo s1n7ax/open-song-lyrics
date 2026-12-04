@@ -195,6 +195,20 @@ export function findDuplicates(songs, picks) {
 	/** @type {Set<Pick>} */
 	const usedPicks = new Set();
 
+	const ids = songs.map(songId);
+	/**
+	 * @param {number} index
+	 * @returns {Copy} the song as a copy in a match, before it is scored
+	 */
+	const copyOf = (index) => ({
+		index,
+		song: songs[index],
+		id: ids[index],
+		words: songWords[index],
+		score: 0,
+		filled: filledFields(songs[index])
+	});
+
 	/** @type {DuplicateSet[]} */
 	const sets = [];
 	/** @type {DifferentMatch[]} */
@@ -208,31 +222,18 @@ export function findDuplicates(songs, picks) {
 			for (let a = 0; a < known.length; a++)
 				for (let b = a + 1; b < known.length; b++)
 					most = Math.max(most, overlap(known[a], known[b]));
-			different.push({
-				key,
-				groups: groups.map((group) =>
-					group.map((index) => ({
-						index,
-						song: songs[index],
-						id: songId(songs[index]),
-						words: songWords[index],
-						score: 0,
-						filled: filledFields(songs[index])
-					}))
-				),
-				overlap: most
-			});
+			different.push({ key, groups: groups.map((group) => group.map(copyOf)), overlap: most });
 		}
 		for (const group of groups) {
 			if (group.length < 2) continue;
 			// A match can hold several sets; a pick decides the set that holds the copy it names.
+			const copies = group.map(copyOf);
 			const candidates = picksByKey.get(key) ?? [];
-			const ids = new Set(group.map((index) => songId(songs[index])));
-			const inSet = candidates.filter((pick) => ids.has(pick.keep));
+			const inSet = candidates.filter((pick) => copies.some((copy) => copy.id === pick.keep));
 			if (inSet.length > 1)
-				problems.push(`"${songs[group[0]].track_name_si}" has ${inSet.length} picks for one set`);
+				problems.push(`"${copies[0].song.track_name_si}" has ${inSet.length} picks for one set`);
 			const pick = inSet[0] ?? (groups.length === 1 ? candidates[0] : undefined);
-			const set = decideSet(key, group, songs, songWords, isKnown, pick, problems);
+			const set = decideSet(key, copies, isKnown, pick, problems);
 			if (pick) usedPicks.add(pick);
 			sets.push(set);
 		}
@@ -245,34 +246,30 @@ export function findDuplicates(songs, picks) {
  * Scores the copies of one set, picks the one that stays and the fields it takes.
  *
  * @param {string} key
- * @param {number[]} indexes the copies' positions in the file
- * @param {Song[]} songs
- * @param {Set<string>[]} songWords
+ * @param {Copy[]} unscored the set's copies, with all their words
  * @param {(word: string) => boolean} isKnown
  * @param {Pick | undefined} pick
  * @param {string[]} problems collects picks that do not fit
  * @returns {DuplicateSet}
  */
-function decideSet(key, indexes, songs, songWords, isKnown, pick, problems) {
+function decideSet(key, unscored, isKnown, pick, problems) {
 	// A word counts when it is real Sinhala, or when another copy has it too: garbled text that
 	// only one copy has adds nothing.
-	const counted = indexes.map(
-		(i) =>
+	const counted = unscored.map(
+		(copy) =>
 			new Set(
-				[...songWords[i]].filter(
-					(word) => isKnown(word) || indexes.some((j) => j !== i && songWords[j].has(word))
+				[...copy.words].filter(
+					(word) =>
+						isKnown(word) || unscored.some((other) => other !== copy && other.words.has(word))
 				)
 			)
 	);
 	const all = new Set(counted.flatMap((set) => [...set]));
 	/** @type {Copy[]} */
-	const copies = indexes.map((index, i) => ({
-		index,
-		song: songs[index],
-		id: songId(songs[index]),
+	const copies = unscored.map((copy, i) => ({
+		...copy,
 		words: counted[i],
-		score: all.size === 0 ? 1 : counted[i].size / all.size,
-		filled: filledFields(songs[index])
+		score: all.size === 0 ? 1 : counted[i].size / all.size
 	}));
 	const ranked = [...copies].sort(
 		(a, b) => b.score - a.score || b.filled - a.filled || a.index - b.index
@@ -280,6 +277,7 @@ function decideSet(key, indexes, songs, songWords, isKnown, pick, problems) {
 	const [best, second] = ranked;
 	const same = copies.every((copy) => copy.words.size === all.size);
 	const name = `"${best.song.track_name_si}" (${best.song.artist_name_si})`;
+	const lead = Math.round((points(best.score) - points(second.score)) * 10) / 10;
 
 	/** @type {Copy} */
 	let kept = best;
@@ -299,9 +297,9 @@ function decideSet(key, indexes, songs, songWords, isKnown, pick, problems) {
 			best.filled > second.filled
 				? 'Same lyrics; this copy has the most fields filled in.'
 				: 'Same lyrics; this copy comes first in the file.';
-	} else if (points(best.score) - points(second.score) >= points(CLEAR_LEAD)) {
+	} else if (lead >= points(CLEAR_LEAD)) {
 		how = 'clear';
-		reason = `Has ${points(best.score)}% of the set's lyrics, ${Math.round((points(best.score) - points(second.score)) * 10) / 10} points more than any other copy.`;
+		reason = `Has ${points(best.score)}% of the set's lyrics, ${lead} points more than any other copy.`;
 	} else {
 		problems.push(
 			`${name} has no clearly most complete copy (${ranked.map((copy) => `${copy.id} ${points(copy.score)}%`).join(', ')}); add a pick`
