@@ -3,6 +3,7 @@
 	import { songState } from '../../../../state/songs.svelte';
 	import { goto } from '$app/navigation';
 	import { SongDao } from '$lib/dao/song-dao';
+	import { CORPUS_URL } from '$lib/corpus-url';
 
 	let isDownloading = $state(false);
 	let downloadProgres = $state({
@@ -15,7 +16,7 @@
 		isDownloading = true;
 		const res = await axios.request({
 			method: 'GET',
-			url: 'https://raw.githubusercontent.com/s1n7ax/sinhala-songs-corpus/refs/heads/master/lyrics.json',
+			url: CORPUS_URL,
 			responseType: 'blob',
 			onDownloadProgress: (ev) => {
 				if (ev.progress) {
