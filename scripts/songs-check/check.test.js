@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { checkCorpus, formatResult } from './check.js';
+import { checkSongs, formatResult } from './check.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -30,25 +30,25 @@ const without = (field) => {
 	return copy;
 };
 
-describe('checkCorpus', () => {
+describe('checkSongs', () => {
 	it('passes good songs', () => {
-		expect(checkCorpus([song(), song({ artists: [] })])).toEqual({ songs: 2, problems: [] });
+		expect(checkSongs([song(), song({ artists: [] })])).toEqual({ songs: 2, problems: [] });
 	});
 
 	it('accepts null where the app falls back to an empty string', () => {
-		const result = checkCorpus([
+		const result = checkSongs([
 			song({ track_name_en: null, artist_name_en: null, artist_name_si: null })
 		]);
 		expect(result.problems).toEqual([]);
 	});
 
 	it('ignores fields the app never reads', () => {
-		const result = checkCorpus([song({ track_id: undefined, album_name_si: 3, track_rating: {} })]);
+		const result = checkSongs([song({ track_id: undefined, album_name_si: 3, track_rating: {} })]);
 		expect(result.problems).toEqual([]);
 	});
 
 	it('counts the songs with no artists list and names the first', () => {
-		const result = checkCorpus([
+		const result = checkSongs([
 			song(),
 			without('artists'),
 			{ ...without('artists'), track_name_si: 'දෙවැන්න' }
@@ -67,7 +67,7 @@ describe('checkCorpus', () => {
 		['lyrics', 'missing'],
 		['artists', 'missing']
 	])('fails a song without %s', (field, what) => {
-		expect(checkCorpus([song(), without(field)]).problems).toMatchObject([
+		expect(checkSongs([song(), without(field)]).problems).toMatchObject([
 			{ field, what, count: 1, index: 1 }
 		]);
 	});
@@ -89,57 +89,60 @@ describe('checkCorpus', () => {
 		[{ lyrics: ['පේළිය'] }, 'lyrics[]', 'a section that is not a list of lines'],
 		[{ lyrics: [['පේළිය', 3]] }, 'lyrics[][]', 'a line that is not a string']
 	])('fails a song with %o', (fields, field, what) => {
-		expect(checkCorpus([song(fields)]).problems).toMatchObject([{ field, what, count: 1 }]);
+		expect(checkSongs([song(fields)]).problems).toMatchObject([{ field, what, count: 1 }]);
 	});
 
 	it('counts a song once per problem, however many of its artists have it', () => {
 		const artists = [{ name_si: 'අ' }, { name_si: 'ආ' }];
-		expect(checkCorpus([song({ artists })]).problems).toMatchObject([
+		expect(checkSongs([song({ artists })]).problems).toMatchObject([
 			{ field: 'artists[].name_en', count: 1 }
 		]);
 	});
 
 	it('fails a song that is not an object', () => {
-		expect(checkCorpus([song(), null]).problems).toEqual([
+		expect(checkSongs([song(), null]).problems).toEqual([
 			{ field: '(song)', what: 'null, not an object', count: 1, index: 1, title: '(no title)' }
 		]);
 	});
 
-	it('fails a corpus that is not a list, or is empty', () => {
-		expect(checkCorpus({ songs: [] }).problems).toMatchObject([
+	it('fails a file that is not a list, or is empty', () => {
+		expect(checkSongs({ songs: [] }).problems).toMatchObject([
 			{ field: '(top level)', what: 'object, not a list of songs' }
 		]);
-		expect(checkCorpus([]).problems).toMatchObject([{ field: '(top level)', what: 'no songs' }]);
+		expect(checkSongs([]).problems).toMatchObject([{ field: '(top level)', what: 'no songs' }]);
 	});
 
-	it('passes the cleaned file that goes into the corpus', () => {
-		const corpus = JSON.parse(readFileSync(join(here, '../song-dedup/out/lyrics.json'), 'utf8'));
-		const result = checkCorpus(corpus);
-		expect(result.problems).toEqual([]);
+	it('passes the songs file the app serves', () => {
+		const songs = JSON.parse(readFileSync(join(here, '../../static/lyrics.json'), 'utf8'));
+		const result = checkSongs(songs);
+		// The formatted result names the field and an example song when a new song is broken.
+		expect(formatResult(result, 'static/lyrics.json')).toBe(
+			`static/lyrics.json: ${result.songs} songs, every field the app reads is good`
+		);
 		expect(result.songs).toBeGreaterThan(5000);
 	});
 });
 
 describe('formatResult', () => {
 	it('names the field, how many songs, and an example song', () => {
-		const corpus = [without('artists'), without('artists')];
-		expect(formatResult(checkCorpus(corpus), 'lyrics.json')).toBe(
+		const songs = [without('artists'), without('artists')];
+		expect(formatResult(checkSongs(songs), 'lyrics.json')).toBe(
 			[
-				'lyrics.json: the corpus is missing what the app needs',
+				'lyrics.json: songs are missing what the app needs',
 				'- artists: missing in 2 of 2 songs (0 of 2 have it right), e.g. song #0 "බඹරෙකු ඇඬුවා"'
 			].join('\n')
 		);
 	});
 
-	it('says when the corpus is good', () => {
-		expect(formatResult(checkCorpus([song()]), 'lyrics.json')).toBe(
+	it('says when the file is good', () => {
+		expect(formatResult(checkSongs([song()]), 'lyrics.json')).toBe(
 			'lyrics.json: 1 songs, every field the app reads is good'
 		);
 	});
 
 	it('shows a top-level problem without counts', () => {
-		expect(formatResult(checkCorpus([]), 'lyrics.json')).toBe(
-			'lyrics.json: the corpus is missing what the app needs\n- (top level): no songs'
+		expect(formatResult(checkSongs([]), 'lyrics.json')).toBe(
+			'lyrics.json: songs are missing what the app needs\n- (top level): no songs'
 		);
 	});
 });

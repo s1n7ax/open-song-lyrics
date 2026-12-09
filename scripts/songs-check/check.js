@@ -1,6 +1,7 @@
 /**
- * Checks that a corpus `lyrics.json` has every field the app reads, with a type the app handles
- * (ADR 0004). Fields the app never reads (`track_id`, ratings, albums) are not checked.
+ * Checks that the songs file (`static/lyrics.json`, ADR 0004) has every field the app reads, with
+ * a type the app handles, so a hand-edited song cannot break the app. Fields the app never reads
+ * (`track_id`, ratings, albums) are not checked.
  */
 
 /**
@@ -14,8 +15,8 @@
 
 /**
  * @typedef {object} Result
- * @property {number} songs how many songs the corpus has; 0 when it is not a list
- * @property {Problem[]} problems empty when the corpus is good
+ * @property {number} songs how many songs the file has; 0 when it is not a list
+ * @property {Problem[]} problems empty when the file is good
  */
 
 /**
@@ -99,23 +100,23 @@ function songProblems(song) {
 }
 
 /**
- * Checks parsed corpus JSON.
+ * Checks a parsed songs file.
  *
- * @param {unknown} corpus
+ * @param {unknown} songs
  * @returns {Result}
  */
-export function checkCorpus(corpus) {
+export function checkSongs(songs) {
 	/** @param {string} what */
 	const unusable = (what) => ({
 		songs: 0,
 		problems: [{ field: '(top level)', what, count: 0, index: -1, title: '' }]
 	});
-	if (!Array.isArray(corpus)) return unusable(`${kind(corpus)}, not a list of songs`);
-	if (corpus.length === 0) return unusable('no songs');
+	if (!Array.isArray(songs)) return unusable(`${kind(songs)}, not a list of songs`);
+	if (songs.length === 0) return unusable('no songs');
 
 	/** @type {Map<string, Problem>} */
 	const problems = new Map();
-	corpus.forEach((song, index) => {
+	songs.forEach((song, index) => {
 		for (const [field, what] of songProblems(song)) {
 			const key = `${field}\0${what}`;
 			const problem = problems.get(key);
@@ -132,14 +133,14 @@ export function checkCorpus(corpus) {
 			}
 		}
 	});
-	return { songs: corpus.length, problems: [...problems.values()] };
+	return { songs: songs.length, problems: [...problems.values()] };
 }
 
 /**
- * The check's output: one line per problem, or the line saying the corpus is good.
+ * The check's output: one line per problem, or the line saying the file is good.
  *
  * @param {Result} result
- * @param {string} source what was checked: a URL or a path
+ * @param {string} source what was checked: a path
  */
 export function formatResult({ songs, problems }, source) {
 	if (problems.length === 0) return `${source}: ${songs} songs, every field the app reads is good`;
@@ -148,5 +149,5 @@ export function formatResult({ songs, problems }, source) {
 			? `- ${field}: ${what}`
 			: `- ${field}: ${what} in ${count} of ${songs} songs (${songs - count} of ${songs} have it right), e.g. song #${index} "${title}"`
 	);
-	return [`${source}: the corpus is missing what the app needs`, ...lines].join('\n');
+	return [`${source}: songs are missing what the app needs`, ...lines].join('\n');
 }

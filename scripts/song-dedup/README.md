@@ -2,7 +2,7 @@
 
 Removes duplicate songs from the artist-cleaned corpus, so each song is in `lyrics.json` once. It runs after the [artist cleanup](../artist-cleanup/README.md) and reads its output, because duplicates are matched by the cleaned `artists` list. See [ADR 0001](../../docs/adr/0001-fix-artist-names-in-the-corpus.md) for why the corpus is fixed at the source, and [ADR 0003](../../docs/adr/0003-the-most-complete-duplicate-is-judged-by-its-distinct-lyrics.md) for how the copy that stays is chosen.
 
-`out/lyrics.json` is the de-duplicated file, made from `scripts/artist-cleanup/out/lyrics.json`. **This is the file to copy into the corpus repo as `lyrics.json`.**
+`out/lyrics.json` is the de-duplicated file, made from `scripts/artist-cleanup/out/lyrics.json`. It became the app's songs file, `static/lyrics.json`, which now grows on its own ([ADR 0004](../../docs/adr/0004-the-songs-live-in-this-repo.md)).
 
 ## What changes
 

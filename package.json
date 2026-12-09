@@ -17,8 +17,7 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"artists:clean": "node scripts/artist-cleanup/cli.js",
-		"songs:dedup": "node scripts/song-dedup/cli.js",
-		"corpus:check": "node scripts/corpus-check/cli.js"
+		"songs:dedup": "node scripts/song-dedup/cli.js"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.22.0",

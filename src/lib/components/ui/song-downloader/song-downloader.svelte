@@ -3,7 +3,10 @@
 	import { songState } from '../../../../state/songs.svelte';
 	import { goto } from '$app/navigation';
 	import { SongDao } from '$lib/dao/song-dao';
-	import { CORPUS_URL } from '$lib/corpus-url';
+	import { base } from '$app/paths';
+
+	/** The songs live in this repo and ship with the app (ADR 0004). */
+	const SONGS_URL = `${base}/lyrics.json`;
 
 	let isDownloading = $state(false);
 	let downloadProgres = $state({
@@ -16,7 +19,7 @@
 		isDownloading = true;
 		const res = await axios.request({
 			method: 'GET',
-			url: CORPUS_URL,
+			url: SONGS_URL,
 			responseType: 'blob',
 			onDownloadProgress: (ev) => {
 				if (ev.progress) {
