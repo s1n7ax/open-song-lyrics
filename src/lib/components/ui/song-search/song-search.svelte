@@ -3,6 +3,7 @@
 	import SongCard from '$lib/components/ui/song-card/song-card.svelte';
 	import type { Song } from '../../../../state/songs.svelte';
 	import SongPopup from '../song-popup/song-popup.svelte';
+	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
 	import { SongSearcher, type SearchOutcome } from '$lib/search/song-searcher';
 	import { X } from '@lucide/svelte';
 
@@ -15,6 +16,7 @@
 	let inputValue = $state<string>('');
 	let searchQuery = $state<string>('');
 	let isDrawerOpened = $state<boolean>(false);
+	let isRequestOpened = $state<boolean>(false);
 	let selectedSong: Song = $state(songs[0]);
 	let inputRef: HTMLInputElement;
 
@@ -130,8 +132,16 @@
 					<p class="text-muted-foreground mt-1 text-sm">No songs found</p>
 				{/if}
 			{/if}
+			<button class="btn btn-link justify-self-center" onclick={() => (isRequestOpened = true)}>
+				Can't find your song? Request it
+			</button>
 		</div>
 	</ScrollArea>
 
 	<SongPopup song={selectedSong} open={isDrawerOpened} {onClose} />
+	<LyricsRequestDialog
+		open={isRequestOpened}
+		searchText={inputValue}
+		onClose={() => (isRequestOpened = false)}
+	/>
 </div>
