@@ -3,6 +3,10 @@
 	import { songState } from '../../../../state/songs.svelte';
 	import { goto } from '$app/navigation';
 	import { SongDao } from '$lib/dao/song-dao';
+	import { base } from '$app/paths';
+
+	/** The songs live in this repo and ship with the app (ADR 0004). */
+	const SONGS_URL = `${base}/lyrics.json`;
 
 	let isDownloading = $state(false);
 	let downloadProgres = $state({
@@ -15,7 +19,7 @@
 		isDownloading = true;
 		const res = await axios.request({
 			method: 'GET',
-			url: 'https://raw.githubusercontent.com/s1n7ax/sinhala-songs-corpus/refs/heads/master/lyrics.json',
+			url: SONGS_URL,
 			responseType: 'blob',
 			onDownloadProgress: (ev) => {
 				if (ev.progress) {

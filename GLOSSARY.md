@@ -5,7 +5,7 @@ A searchable, offline collection of Sinhala song lyrics. These are the words the
 ## Language
 
 **Corpus**:
-The song dataset the app downloads: `lyrics.json` in s1n7ax/sinhala-songs-corpus.
+The song dataset the app downloads: `static/lyrics.json` in this repo, served by the app as `/lyrics.json` (ADR 0004). It started from `lyrics.json` in s1n7ax/sinhala-songs-corpus.
 _Avoid_: Database, song list, dump
 
 **Artist**:

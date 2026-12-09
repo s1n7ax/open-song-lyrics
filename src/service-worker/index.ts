@@ -4,9 +4,13 @@ import { build, files, version } from '$service-worker';
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
 
+// The songs file is large and kept in IndexedDB once downloaded, so it is not precached on every
+// deploy; Refresh Songs fetches it from the network (falling back to the cache when offline).
+const SONGS_FILE = '/lyrics.json';
+
 const ASSETS = [
 	...build, // the app itself
-	...files // everything in `static`
+	...files.filter((file) => !file.endsWith(SONGS_FILE)) // everything else in `static`
 ];
 
 self.addEventListener('install', (event) => {
