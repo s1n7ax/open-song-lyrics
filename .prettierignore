@@ -11,5 +11,5 @@ scripts/artist-cleanup/LISTS.md
 scripts/song-dedup/out/
 scripts/song-dedup/DUPLICATES.md
 
-# The songs file: minified on purpose (ADR 0004)
+# The songs file: data, kept in the layout the cleanup scripts wrote (ADR 0004)
 static/lyrics.json
