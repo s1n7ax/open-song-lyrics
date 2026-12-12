@@ -24,6 +24,14 @@ _Avoid_: Collaboration, feat. song
 Another way of writing an artist's name. It is merged into the artist's one chosen spelling.
 _Avoid_: Alias, alternate name
 
+**Artist picture**:
+A freely licensed photo of an artist (for an act, of the act) from Wikimedia Commons, shown next to the artist's name. An artist without one shows their initials instead.
+_Avoid_: Avatar, profile photo, image (when the artist's photo is meant)
+
+**Picture attribution**:
+The author and licence of an artist picture, with a link to its source page, as the licence requires.
+_Avoid_: Credit, photo credit (a credit is who sings a song)
+
 **Credit**:
 The whole line naming who sings a song, as written on it, such as `චන්ද්‍රලේකා පෙරේරා සමග රූකාන්ත ගුණතිලක`. It can name several artists.
 _Avoid_: Artist name (for the whole line), artist field
