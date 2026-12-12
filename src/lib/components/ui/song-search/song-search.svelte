@@ -5,7 +5,7 @@
 	import SongPopup from '../song-popup/song-popup.svelte';
 	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
 	import { SongSearcher, type SearchOutcome } from '$lib/search/song-searcher';
-	import { X } from '@lucide/svelte';
+	import { Search, X } from '@lucide/svelte';
 
 	/** Songs shown for an empty search. */
 	const EMPTY_SEARCH_SONGS = 10;
@@ -75,12 +75,15 @@
 	</a>
 {/snippet}
 
-<div class="card card-border bg-base-100 grid h-full min-w-96 grid-rows-[auto_1fr] gap-2 p-5">
-	<div class="grid grid-cols-[1fr_auto] gap-2">
+<div class="grid h-full min-w-0 grid-rows-[auto_1fr] gap-3">
+	<label
+		class="flex items-center gap-2 rounded-2xl border border-orange-100 bg-white px-4 py-2 shadow-sm focus-within:ring-2 focus-within:ring-orange-300"
+	>
+		<Search class="h-5 w-5 shrink-0 text-orange-500" />
 		<input
 			bind:value={inputValue}
 			bind:this={inputRef}
-			class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex h-10 w-full rounded-md border px-3 py-2 text-xl file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-2xl md:text-3xl"
+			class="h-9 w-full min-w-0 bg-transparent text-lg outline-none placeholder:text-stone-400"
 			oninput={(ev) => {
 				const value = ev.currentTarget.value.trim().toLowerCase();
 				clearTimeout(timeoutId);
@@ -89,38 +92,50 @@
 				}, 700) as unknown as number;
 			}}
 			type="text"
-			placeholder="Search"
+			placeholder="Search songs, artists or lyrics"
 		/>
-		<button onclick={clearSearch} class="btn btn-outline btn-circle">
-			<X class="h-5 w-5" />
-		</button>
-	</div>
+		{#if inputValue}
+			<button onclick={clearSearch} class="btn btn-ghost btn-circle btn-sm" aria-label="Clear">
+				<X class="h-4 w-4" />
+			</button>
+		{/if}
+	</label>
 	<ScrollArea>
-		<div class="grid gap-1">
+		<div class="grid grid-cols-1 gap-3 pb-6">
 			{#if searchQuery === ''}
 				{#each songs.slice(0, EMPTY_SEARCH_SONGS) as song}
 					{@render songLink(song)}
 				{/each}
 			{:else if outcome}
 				{#if titleResults.length > 0}
-					<h2 class="text-muted-foreground mt-1 text-sm font-semibold">Title results</h2>
+					<h2 class="mt-1 px-1 text-xs font-semibold tracking-widest text-orange-700 uppercase">
+						Title results
+					</h2>
 					{#each titleResults.slice(0, titleLimit) as song}
 						{@render songLink(song)}
 					{/each}
 					{#if titleResults.length > titleLimit}
-						<button class="btn btn-outline btn-sm" onclick={() => (titleLimit += PAGE_SIZE)}>
+						<button
+							class="btn btn-sm rounded-full border-orange-200 bg-white text-orange-800"
+							onclick={() => (titleLimit += PAGE_SIZE)}
+						>
 							Show more
 						</button>
 					{/if}
 				{/if}
 
 				{#if lyricsResults.length > 0}
-					<h2 class="text-muted-foreground mt-3 text-sm font-semibold">Lyrics results</h2>
+					<h2 class="mt-3 px-1 text-xs font-semibold tracking-widest text-orange-700 uppercase">
+						Lyrics results
+					</h2>
 					{#each lyricsResults.slice(0, lyricsLimit) as { song, line }}
 						{@render songLink(song, line)}
 					{/each}
 					{#if lyricsResults.length > lyricsLimit}
-						<button class="btn btn-outline btn-sm" onclick={() => (lyricsLimit += PAGE_SIZE)}>
+						<button
+							class="btn btn-sm rounded-full border-orange-200 bg-white text-orange-800"
+							onclick={() => (lyricsLimit += PAGE_SIZE)}
+						>
 							Show more
 						</button>
 					{/if}
@@ -132,7 +147,10 @@
 					<p class="text-muted-foreground mt-1 text-sm">No songs found</p>
 				{/if}
 			{/if}
-			<button class="btn btn-link justify-self-center" onclick={() => (isRequestOpened = true)}>
+			<button
+				class="btn btn-ghost btn-sm justify-self-center rounded-full text-orange-700"
+				onclick={() => (isRequestOpened = true)}
+			>
 				Can't find your song? Request it
 			</button>
 		</div>

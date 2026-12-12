@@ -1,3 +1,44 @@
 @import 'tailwindcss';
-@plugin "daisyui";
+@plugin "daisyui" {
+	themes: false;
+}
+@plugin "daisyui/theme" {
+	name: 'light';
+	default: true;
+	color-scheme: light;
+	--color-base-100: #ffffff;
+	--color-base-200: #fbf7f4;
+	--color-base-300: #f1e9e3;
+	--color-base-content: #2b2320;
+	--color-primary: #c2410c;
+	--color-primary-content: #ffffff;
+	--color-secondary: #be185d;
+	--color-secondary-content: #ffffff;
+	--color-accent: #f59e0b;
+	--color-accent-content: #2b2320;
+	--color-neutral: #2b2320;
+	--color-neutral-content: #ffffff;
+	--color-info: #0ea5e9;
+	--color-info-content: #ffffff;
+	--color-success: #16a34a;
+	--color-success-content: #ffffff;
+	--color-warning: #f59e0b;
+	--color-warning-content: #2b2320;
+	--color-error: #dc2626;
+	--color-error-content: #ffffff;
+	--radius-selector: 1rem;
+	--radius-field: 0.75rem;
+	--radius-box: 1.25rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 1;
+	--noise: 0;
+}
 
+body {
+	font-family: 'Sinhala', ui-sans-serif, system-ui, sans-serif;
+	background: radial-gradient(circle at top, #fff1e6 0%, #fbf7f4 45%, #f6efe9 100%) fixed;
+	color: #2b2320;
+	line-height: 1.6;
+}

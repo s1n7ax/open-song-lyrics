@@ -18,7 +18,7 @@
 	{#if !songs || hash === '#download'}
 		<SongDownloader />
 	{:else if isArtistPage && !hasArtistLists(songs)}
-		<div class="card card-border bg-base-100 grid min-w-96 gap-3 p-5">
+		<div class="grid gap-3 rounded-3xl border border-orange-100 bg-white p-5 shadow-sm">
 			<a href="/" class="link link-hover">← Search</a>
 			<p>
 				Your downloaded songs don't have the artist list yet. Refresh songs to browse by artist.

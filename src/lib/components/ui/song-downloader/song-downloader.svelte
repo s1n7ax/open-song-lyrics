@@ -43,13 +43,15 @@
 </script>
 
 <div class="grid h-full w-full place-content-center place-items-start">
-	<div class="card card-border bg-base-100 min-w-96">
+	<div
+		class="card w-[min(24rem,calc(100vw-1.5rem))] rounded-3xl border border-orange-100 bg-white shadow-md"
+	>
 		<div class="card-body m-5 p-0">
 			<h2 class="card-title">Download Songs</h2>
 			<p>Click the button to download/update songs</p>
 			<div class="card-actions mt-3 justify-center gap-4">
 				<button
-					class="btn btn-neutral btn-outline hover:bg-gradient-to-r hover:from-slate-700 hover:to-slate-900"
+					class="btn btn-primary rounded-full px-6"
 					disabled={isDownloading}
 					onclick={downloadSongs}
 				>
@@ -59,7 +61,7 @@
 					{isDownloading ? 'Downloading' : 'Download'}
 				</button>
 
-				<progress class="progress progress-neutral h-4" value={downloadProgres.progress} max="100"
+				<progress class="progress progress-primary h-3" value={downloadProgres.progress} max="100"
 				></progress>
 				<p>{downloadProgres.estimated !== '' ? 'Estimation: ' + downloadProgres.estimated : ''}</p>
 			</div>

@@ -5,12 +5,14 @@
 	const { artist }: { artist: Artist | undefined } = $props();
 </script>
 
-<div class="card card-border bg-base-100 grid h-full min-w-96 grid-rows-[auto_1fr] gap-2 p-5">
-	<div class="grid gap-1">
-		<a href={ARTISTS_HASH} class="link link-hover">← Artists</a>
+<div class="grid h-full min-w-0 grid-rows-[auto_1fr] gap-3">
+	<div
+		class="grid gap-1 rounded-3xl bg-gradient-to-br from-orange-400 to-rose-500 p-5 text-white shadow-md"
+	>
+		<a href={ARTISTS_HASH} class="text-sm text-white/80 hover:text-white">← Artists</a>
 		{#if artist}
-			<h2 class="text-2xl">{artist.name_si}</h2>
-			<p class="text-sm opacity-70">{artist.name_en} · {artist.songs.length} songs</p>
+			<h2 class="text-2xl leading-snug font-bold break-words">{artist.name_si}</h2>
+			<p class="text-sm text-white/85">{artist.name_en} · {artist.songs.length} songs</p>
 		{/if}
 	</div>
 	{#if artist}

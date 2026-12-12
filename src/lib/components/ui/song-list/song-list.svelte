@@ -15,7 +15,7 @@
 </script>
 
 <ScrollArea>
-	<div class="grid gap-1">
+	<div class="grid grid-cols-1 gap-3 pb-6">
 		{#each songs as song}
 			<a
 				href="/#"
