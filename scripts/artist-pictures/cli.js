@@ -10,7 +10,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chunks, isMatch, songArtists, toPicture } from './lookup.js';
+import { chunks, isMatch, isPhoto, songArtists, toPicture } from './lookup.js';
+
+/** @typedef {import('./lookup.js').Candidate} Candidate */
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -203,8 +205,9 @@ for (const artist of artists) {
 	const page = pages[artist.name_si];
 	if (page) {
 		const candidate = (page.startsWith('en:') ? english : sinhala).get(page.slice(3));
-		if (candidate?.image) chosen.push({ artist, candidate });
-		else console.warn(`lists/pages.json: ${page} for ${artist.name_si} has no free lead image`);
+		if (isPhoto(candidate?.image))
+			chosen.push({ artist, candidate: /** @type {Candidate} */ (candidate) });
+		else console.warn(`lists/pages.json: ${page} for ${artist.name_si} has no free lead photo`);
 		continue;
 	}
 	const candidates = [english.get(artist.name_en), sinhala.get(artist.name_si)];
@@ -214,7 +217,7 @@ for (const artist of artists) {
 		continue;
 	}
 	for (const candidate of candidates) {
-		if (candidate?.image) {
+		if (isPhoto(candidate?.image)) {
 			rejected.push(
 				`${artist.name_si} (${artist.name_en}) → ${candidate.wiki}:${candidate.title}: ${candidate.description ?? 'no description'}${candidate.disambiguation ? ', disambiguation' : ''}`
 			);
@@ -237,7 +240,7 @@ writeFileSync(output, JSON.stringify(pictures, null, '\t') + '\n');
 console.log(`${pictures.length} of ${artists.length} artists have a picture; wrote ${output}`);
 if (rejected.length > 0) {
 	console.log(
-		`\nArticles with a free image that do not pass the musician check (add the right ones to lists/pages.json):`
+		`\nArticles with a free photo that do not pass the musician check (add the right ones to lists/pages.json):`
 	);
 	for (const line of rejected) console.log(`  ${line}`);
 }

@@ -3,6 +3,7 @@ import {
 	articleUrl,
 	chunks,
 	isMatch,
+	isPhoto,
 	isSriLankanMusician,
 	plainText,
 	songArtists,
@@ -48,6 +49,23 @@ describe('isSriLankanMusician', () => {
 	});
 });
 
+describe('isPhoto', () => {
+	it.each(['Nanda_Malini.jpg', 'Ranidu_Lankage.png', 'A.JPEG'])('accepts %s', (file) => {
+		expect(isPhoto(file)).toBe(true);
+	});
+
+	it.each([
+		'Signature_of_H._R._Jothipala.svg',
+		'Signature_of_X.png',
+		'Band_logo.jpg',
+		'X.svg',
+		'X.ogg',
+		undefined
+	])('rejects %s', (file) => {
+		expect(isPhoto(file)).toBe(false);
+	});
+});
+
 describe('isMatch', () => {
 	it('accepts a musician article with a free image', () => {
 		expect(isMatch(candidate())).toBe(true);
@@ -55,6 +73,10 @@ describe('isMatch', () => {
 
 	it('rejects an article without a free image', () => {
 		expect(isMatch(candidate({ image: undefined }))).toBe(false);
+	});
+
+	it('rejects an article that leads with a signature', () => {
+		expect(isMatch(candidate({ image: 'Signature_of_Milton_Mallawarachchi.svg' }))).toBe(false);
 	});
 
 	it('rejects a disambiguation page', () => {

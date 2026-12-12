@@ -48,13 +48,24 @@ export const isSriLankanMusician = (description) =>
 	description !== undefined && /\bSri Lankan?\b/i.test(description) && MUSICIAN.test(description);
 
 /**
- * Whether an article found by the artist's name may give the artist's picture: it has a free lead
- * image, is not a disambiguation page, and describes a Sri Lankan musician.
+ * Whether a Commons file is a photo. Some articles lead with the artist's signature, drawn as SVG
+ * (`Signature_of_H._R._Jothipala.svg`), which is no picture of the artist.
+ *
+ * @param {string | undefined} file
+ */
+export const isPhoto = (file) =>
+	file !== undefined &&
+	/\.(jpe?g|png|webp|tiff?)$/i.test(file) &&
+	!/signature|autograph|logo/i.test(file);
+
+/**
+ * Whether an article found by the artist's name may give the artist's picture: its free lead image
+ * is a photo, it is not a disambiguation page, and it describes a Sri Lankan musician.
  *
  * @param {Candidate} candidate
  */
 export const isMatch = (candidate) =>
-	candidate.image !== undefined &&
+	isPhoto(candidate.image) &&
 	!candidate.disambiguation &&
 	isSriLankanMusician(candidate.description);
 

@@ -90,6 +90,11 @@ describe('the picture list', () => {
 			);
 			expect(picture.author.trim(), picture.name_si).not.toBe('');
 			expect(picture.licence.trim(), picture.name_si).not.toBe('');
+			// A photo, not a signature or a drawing.
+			expect(decodeURIComponent(picture.source), picture.source).toMatch(
+				/\.(jpe?g|png|webp|tiff?)$/i
+			);
+			expect(picture.source, picture.source).not.toMatch(/signature|autograph|logo/i);
 		}
 	});
 });

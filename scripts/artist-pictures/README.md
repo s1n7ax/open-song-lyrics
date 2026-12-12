@@ -9,7 +9,7 @@ Only freely licensed photos from Wikimedia Commons, as the lead image of the art
 1. **English Wikipedia**, the article titled with the artist's English name.
 2. **Sinhala Wikipedia**, the article titled with the artist's Sinhala name.
 
-An article found by name counts only when its short description (on Sinhala Wikipedia, its Wikidata description) names a Sri Lankan musician, singer, band, composer and the like, and it is not a disambiguation page. Matching by name alone found the wrong subject for about 30% of names: `Galaxies` got a galaxy and `Nero` the Roman emperor.
+The lead image must be a photo: some articles lead with the artist's signature, drawn as SVG, and those are skipped. An article found by name counts only when its short description (on Sinhala Wikipedia, its Wikidata description) names a Sri Lankan musician, singer, band, composer and the like, and it is not a disambiguation page. Matching by name alone found the wrong subject for about 30% of names: `Galaxies` got a galaxy and `Nero` the Roman emperor.
 
 The list keeps, per artist, the two thumbnail addresses (~120 px and ~330 px), the Commons file page, the author and the licence, and the article it was found on so a reviewer can check the match. The pictures load from Wikimedia's servers; the service worker keeps each one seen for offline use.
 
