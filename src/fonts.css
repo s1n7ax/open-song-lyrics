@@ -1,0 +1,10 @@
+/* Sinhala glyphs only: Latin text keeps the system font. Bundled so lyrics look the same everywhere, offline too. */
+@font-face {
+	font-family: 'Sinhala';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('@fontsource-variable/noto-sans-sinhala/files/noto-sans-sinhala-sinhala-wght-normal.woff2')
+		format('woff2-variations');
+	unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}

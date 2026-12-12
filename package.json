@@ -21,6 +21,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.22.0",
+		"@fontsource-variable/noto-sans-sinhala": "^5.3.1",
 		"@lucide/svelte": "^0.482.0",
 		"@sveltejs/adapter-auto": "^3.0.0",
 		"@sveltejs/adapter-static": "^3.0.6",
