@@ -17,6 +17,7 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"artists:clean": "node scripts/artist-cleanup/cli.js",
+		"artists:pictures": "node scripts/artist-pictures/cli.js",
 		"songs:dedup": "node scripts/song-dedup/cli.js"
 	},
 	"devDependencies": {
