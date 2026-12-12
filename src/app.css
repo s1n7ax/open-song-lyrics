@@ -48,16 +48,19 @@
 	--color-margin: #d9454f;
 }
 
-body {
-	font-family: ui-sans-serif, system-ui, sans-serif;
-	background: var(--color-paper);
-	color: var(--color-ink);
-	line-height: 1.5;
-}
+@layer base {
+	body {
+		/* Sinhala inside UI text falls back to the bundled Sinhala face, not to boxes. */
+		font-family: ui-sans-serif, system-ui, 'Abhaya Libre Sinhala', sans-serif;
+		background: var(--color-paper);
+		color: var(--color-ink);
+		line-height: 1.5;
+	}
 
-:focus-visible {
-	outline: 2px solid var(--color-violet);
-	outline-offset: 2px;
+	:focus-visible {
+		outline: 2px solid var(--color-violet);
+		outline-offset: 2px;
+	}
 }
 
 /* An exercise-book page: the red double margin line down the left. */

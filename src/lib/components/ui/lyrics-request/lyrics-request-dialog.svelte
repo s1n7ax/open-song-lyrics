@@ -68,7 +68,7 @@
 	closeOnOutsideClick={true}
 >
 	<AlertDialog.Content class="max-h-svh overflow-y-auto">
-		<AlertDialog.Header>
+		<AlertDialog.Header class="text-left">
 			<AlertDialog.Title class="font-book text-3xl font-bold">Request a song</AlertDialog.Title>
 			<AlertDialog.Description>
 				Tell us which song is missing. Sending opens GitHub with your request filled in; press
