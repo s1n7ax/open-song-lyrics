@@ -4,7 +4,8 @@
 	import SongPopup from '$lib/components/ui/song-popup/song-popup.svelte';
 	import type { Song } from '../../../../state/songs.svelte';
 
-	const { songs }: { songs: Song[] } = $props();
+	/** `exceptArtist`: the artist whose page this is; their name is left off the cards. */
+	const { songs, exceptArtist }: { songs: Song[]; exceptArtist?: string } = $props();
 	let isDrawerOpened = $state<boolean>(false);
 	let selectedSong = $state<Song | null>(null);
 
@@ -25,7 +26,7 @@
 					isDrawerOpened = true;
 				}}
 			>
-				<SongCard {song}></SongCard>
+				<SongCard {song} {exceptArtist}></SongCard>
 			</a>
 		{/each}
 	</div>

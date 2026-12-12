@@ -15,7 +15,7 @@
 	</div>
 	{#if artist}
 		{#key artist.name_si}
-			<SongList songs={artist.songs} />
+			<SongList songs={artist.songs} exceptArtist={artist.name_si} />
 		{/key}
 	{:else}
 		<p class="p-2">No artist with this name in the downloaded songs.</p>
