@@ -25,6 +25,13 @@ export default ts.config(
 			parserOptions: {
 				parser: ts.parser
 			}
+		},
+		rules: {
+			// shadcn-svelte components declare `$$Props` / `$$Events` for svelte-check, not to use them.
+			'@typescript-eslint/no-unused-vars': [
+				'error',
+				{ varsIgnorePattern: '^\\$\\$(Props|Events|Slots)$' }
+			]
 		}
 	},
 	{
