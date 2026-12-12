@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
+	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
 	import { artistHash, filterArtists, type Artist } from '$lib/utils/artists';
 	import { X } from '@lucide/svelte';
 
@@ -43,9 +44,12 @@
 							href={artistHash(artist.name_si)}
 							class="card card-border flex flex-row items-center justify-between gap-2 p-2 hover:bg-slate-200"
 						>
-							<span class="grid">
-								<span class="text-xl">{artist.name_si}</span>
-								<span class="text-sm opacity-70">{artist.name_en}</span>
+							<span class="flex items-center gap-3">
+								<ArtistPicture {artist} />
+								<span class="grid">
+									<span class="text-xl">{artist.name_si}</span>
+									<span class="text-sm opacity-70">{artist.name_en}</span>
+								</span>
 							</span>
 							<span class="badge badge-outline">{artist.songs.length}</span>
 						</a>
