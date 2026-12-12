@@ -56,6 +56,18 @@ _Avoid_: Full-text results, secondary results
 A song that is in the corpus more than once: same Sinhala title (ignoring spacing and punctuation), same artists, and lyrics of the same song. One copy stays and the others are removed.
 _Avoid_: Copy (for the whole set), double, repeat
 
+**Song card**:
+The tile that stands for one song wherever songs are listed: its Sinhala title, English title, artists and a lyrics preview. Tapping it opens the song's lyrics.
+_Avoid_: Song row, result item, tile
+
+**Lyrics preview**:
+The lyric lines a song card shows: the first 2 lines after any credit lines, or the matched line for a lyrics result.
+_Avoid_: Snippet, excerpt, top lines
+
+**Credit lines**:
+Lines at the start of a song's lyrics that name its singer, composer or lyricist, such as `ගායනය: …`, `තනුව: …`, `ගී පද: …`. They are part of the lyrics but not sung.
+_Avoid_: Credits (when the credit is meant), header lines
+
 **Repeat mark**:
 `//` at the end of a lyric line or section, meaning it is sung again. A section written out again instead counts as no extra lyrics.
 _Avoid_: Repeat sign, chorus marker
