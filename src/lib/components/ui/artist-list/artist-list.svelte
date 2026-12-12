@@ -2,27 +2,23 @@
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import { artistHash, filterArtists, type Artist } from '$lib/utils/artists';
 	import { X } from '@lucide/svelte';
+	import { searchText } from '../../../../state/search-text.svelte';
 
 	const { artists }: { artists: Artist[] } = $props();
-	let query = $state<string>('');
 	let inputRef: HTMLInputElement;
 
 	const clearFilter = () => {
-		query = '';
+		searchText.value = '';
 		inputRef?.focus();
 	};
 
-	let filteredArtists = $derived(filterArtists(artists, query));
+	let filteredArtists = $derived(filterArtists(artists, searchText.value));
 </script>
 
-<div class="card card-border bg-base-100 grid h-full min-w-96 grid-rows-[auto_auto_1fr] gap-2 p-5">
-	<div class="flex items-center justify-between gap-2">
-		<a href="/" class="link link-hover">← Search</a>
-		<h2 class="text-2xl">Artists</h2>
-	</div>
+<div class="card card-border bg-base-100 grid h-full min-w-96 grid-rows-[auto_1fr] gap-2 p-5">
 	<div class="grid grid-cols-[1fr_auto] gap-2">
 		<input
-			bind:value={query}
+			bind:value={searchText.value}
 			bind:this={inputRef}
 			class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex h-10 w-full rounded-md border px-3 py-2 text-xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-2xl"
 			type="text"

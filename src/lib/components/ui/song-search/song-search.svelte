@@ -6,6 +6,7 @@
 	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
 	import { SongSearcher, type SearchOutcome } from '$lib/search/song-searcher';
 	import { X } from '@lucide/svelte';
+	import { searchText } from '../../../../state/search-text.svelte';
 
 	/** Songs shown for an empty search. */
 	const EMPTY_SEARCH_SONGS = 10;
@@ -13,8 +14,7 @@
 	const PAGE_SIZE = 50;
 
 	const { songs }: { songs: Song[] } = $props();
-	let inputValue = $state<string>('');
-	let searchQuery = $state<string>('');
+	let searchQuery = $state<string>(searchText.value.trim().toLowerCase());
 	let isDrawerOpened = $state<boolean>(false);
 	let isRequestOpened = $state<boolean>(false);
 	let selectedSong: Song = $state(songs[0]);
@@ -50,7 +50,7 @@
 	};
 
 	const clearSearch = () => {
-		inputValue = '';
+		searchText.value = '';
 		searchQuery = '';
 		inputRef?.focus();
 	};
@@ -78,7 +78,7 @@
 <div class="card card-border bg-base-100 grid h-full min-w-96 grid-rows-[auto_1fr] gap-2 p-5">
 	<div class="grid grid-cols-[1fr_auto] gap-2">
 		<input
-			bind:value={inputValue}
+			bind:value={searchText.value}
 			bind:this={inputRef}
 			class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex h-10 w-full rounded-md border px-3 py-2 text-xl file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-2xl md:text-3xl"
 			oninput={(ev) => {
@@ -141,7 +141,7 @@
 	<SongPopup song={selectedSong} open={isDrawerOpened} {onClose} />
 	<LyricsRequestDialog
 		open={isRequestOpened}
-		searchText={inputValue}
+		searchText={searchText.value}
 		onClose={() => (isRequestOpened = false)}
 	/>
 </div>

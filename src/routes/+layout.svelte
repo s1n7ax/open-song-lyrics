@@ -5,8 +5,7 @@
 	import { songState } from '../state/songs.svelte';
 	import Spinner from '$lib/components/ui/spinner/spinner.svelte';
 	import { SongDao } from '$lib/dao/song-dao';
-	import { RefreshCcw, MoreVertical, Users } from '@lucide/svelte';
-	import { ARTISTS_HASH } from '$lib/utils/artists';
+	import { RefreshCcw, MoreVertical } from '@lucide/svelte';
 
 	let { children } = $props();
 
@@ -35,12 +34,6 @@
 						<MoreVertical class="h-5 w-5" />
 					</div>
 					<ul class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
-						<li>
-							<a href={ARTISTS_HASH} class="flex items-center gap-2" onclick={closeMenu}>
-								<Users class="h-4 w-4" />
-								Artists
-							</a>
-						</li>
 						<li>
 							<a href="#download" class="flex items-center gap-2" onclick={closeMenu}>
 								<RefreshCcw class="h-4 w-4" />
