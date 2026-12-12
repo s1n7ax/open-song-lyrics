@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
-	import { artistHash, filterArtists, type Artist } from '$lib/utils/artists';
+	import { artistHash, filterArtists, songCount, type Artist } from '$lib/utils/artists';
 	import { Search, X } from '@lucide/svelte';
 	import { searchText } from '../../../../state/search-text.svelte';
 
@@ -58,8 +58,7 @@
 								<span class="text-muted truncate text-sm">{artist.name_en}</span>
 							</span>
 							<span class="text-muted shrink-0 text-sm tabular-nums">
-								{artist.songs.length}
-								{artist.songs.length === 1 ? 'song' : 'songs'}
+								{songCount(artist)}
 							</span>
 						</a>
 					</li>

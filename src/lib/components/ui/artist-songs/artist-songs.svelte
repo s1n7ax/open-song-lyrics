@@ -1,7 +1,7 @@
 <script lang="ts">
 	import SongList from '$lib/components/ui/song-list/song-list.svelte';
 	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
-	import { ARTISTS_HASH, type Artist } from '$lib/utils/artists';
+	import { ARTISTS_HASH, songCount, type Artist } from '$lib/utils/artists';
 	import { pictureFor } from '$lib/utils/artist-pictures';
 	import { ChevronLeft } from '@lucide/svelte';
 
@@ -24,8 +24,7 @@
 				<div class="grid min-w-0 gap-0.5">
 					<h2 class="font-book text-3xl leading-tight font-bold break-words">{artist.name_si}</h2>
 					<p class="text-muted text-sm">
-						{artist.name_en}, {artist.songs.length}
-						{artist.songs.length === 1 ? 'song' : 'songs'}
+						{artist.name_en}, {songCount(artist)}
 					</p>
 					{#if picture && pictureShown}
 						<p class="text-muted text-xs">
