@@ -1,14 +1,20 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { artistHash } from '$lib/utils/artists';
+	import { cardArtists, lyricsPreview } from '$lib/utils/song-card';
 	import type { Song } from '../../../../state/songs.svelte';
-	import { Card } from '../card';
 
-	/** `matchedLine`: the lyric line a lyrics result matched, shown instead of the first lines. */
-	const { song, matchedLine }: { song: Song; matchedLine?: string } = $props();
-	const topLines = $derived(
-		matchedLine === undefined ? (song.lyrics[0]?.slice(0, 5) ?? []) : [matchedLine]
-	);
+	/**
+	 * `matchedLine`: the lyric line a lyrics result matched, shown instead of the preview.
+	 * `exceptArtist`: the artist whose page lists the song; left out of the credit.
+	 */
+	const {
+		song,
+		matchedLine,
+		exceptArtist
+	}: { song: Song; matchedLine?: string; exceptArtist?: string } = $props();
+	const lines = $derived(matchedLine === undefined ? lyricsPreview(song) : [matchedLine]);
+	const artists = $derived(cardArtists(song, exceptArtist));
 
 	const openArtist = (ev: MouseEvent, nameSi: string) => {
 		// The card sits inside the link that opens the lyrics; open the artist instead.
@@ -18,26 +24,34 @@
 	};
 </script>
 
-<Card class="w-full p-2 hover:bg-slate-200">
-	<div class="grid">
-		<div class="grid grid-flow-col items-end justify-start gap-1">
-			<h3 class="text-xl">
-				{song.track_name_si}
-			</h3>
-			<h3 class="text-base">
-				({#if song.artists?.length}{#each song.artists as artist, i}{#if i > 0},
-						{/if}<button
-							type="button"
-							class="link link-hover"
-							onclick={(ev) => openArtist(ev, artist.name_si)}>{artist.name_si}</button
-						>{/each}{:else}{song.artist_name_si}{/if})
-			</h3>
-		</div>
+<article
+	class="border-hairline hover:border-violet/50 grid grid-cols-1 gap-1 rounded-xl border bg-white px-4 pt-3 pb-3.5 transition-colors"
+>
+	<div class="min-w-0">
+		<h3 class="font-book text-ink text-xl leading-snug font-bold break-words">
+			{song.track_name_si}
+		</h3>
+		{#if song.track_name_en}
+			<p class="text-muted truncate text-sm leading-6">{song.track_name_en}</p>
+		{/if}
 	</div>
-
-	<div role="separator" class="bg-border h-px w-full shrink-0"></div>
-
-	{#each topLines as line}
-		<p class="text-sm">{line}</p>
-	{/each}
-</Card>
+	{#if artists.length}
+		<p class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm">
+			{#if exceptArtist}<span class="text-muted">with</span>{/if}
+			{#each artists as artist}
+				<button
+					type="button"
+					class="font-book text-violet decoration-violet/30 hover:decoration-violet text-base font-bold underline underline-offset-4"
+					onclick={(ev) => openArtist(ev, artist.name_si)}>{artist.name_si}</button
+				>
+			{/each}
+		</p>
+	{/if}
+	{#if lines.length}
+		<div class="border-margin font-book text-ink/80 mt-1.5 border-l-2 pl-3 text-[1.0625rem]">
+			{#each lines as line}
+				<p class="truncate leading-[1.75]">{line}</p>
+			{/each}
+		</div>
+	{/if}
+</article>

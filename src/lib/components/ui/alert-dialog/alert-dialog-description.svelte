@@ -8,9 +8,6 @@
 	export { className as class };
 </script>
 
-<AlertDialogPrimitive.Description
-	class={cn('text-muted-foreground text-sm', className)}
-	{...$$restProps}
->
+<AlertDialogPrimitive.Description class={cn('text-muted text-sm', className)} {...$$restProps}>
 	<slot />
 </AlertDialogPrimitive.Description>

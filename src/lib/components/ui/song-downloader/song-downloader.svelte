@@ -42,27 +42,28 @@
 	};
 </script>
 
-<div class="grid h-full w-full place-content-center place-items-start">
-	<div class="card card-border bg-base-100 min-w-96">
-		<div class="card-body m-5 p-0">
-			<h2 class="card-title">Download Songs</h2>
-			<p>Click the button to download/update songs</p>
-			<div class="card-actions mt-3 justify-center gap-4">
-				<button
-					class="btn btn-neutral btn-outline hover:bg-gradient-to-r hover:from-slate-700 hover:to-slate-900"
-					disabled={isDownloading}
-					onclick={downloadSongs}
-				>
-					{#if isDownloading}
-						<span class="loading loading-dots loading-lg"></span>
-					{/if}
-					{isDownloading ? 'Downloading' : 'Download'}
-				</button>
-
-				<progress class="progress progress-neutral h-4" value={downloadProgres.progress} max="100"
-				></progress>
-				<p>{downloadProgres.estimated !== '' ? 'Estimation: ' + downloadProgres.estimated : ''}</p>
-			</div>
-		</div>
+<div class="grid h-full w-full place-content-center">
+	<div
+		class="notebook-margin border-hairline grid w-[min(26rem,calc(100vw-2rem))] gap-3 rounded-xl border py-6 pr-6"
+	>
+		<h2 class="font-book text-3xl leading-tight font-bold">Download songs</h2>
+		<p class="text-muted">
+			Downloads every song to this device, so search and lyrics work offline.
+		</p>
+		<button
+			class="btn btn-primary mt-2 justify-self-start"
+			disabled={isDownloading}
+			onclick={downloadSongs}
+		>
+			{#if isDownloading}
+				<span class="loading loading-spinner loading-sm"></span>
+			{/if}
+			{isDownloading ? 'Downloading' : 'Download'}
+		</button>
+		<progress class="progress progress-primary h-2" value={downloadProgres.progress} max="100"
+		></progress>
+		<p class="text-muted text-sm">
+			{downloadProgres.estimated !== '' ? 'Estimation: ' + downloadProgres.estimated : ''}
+		</p>
 	</div>
 </div>

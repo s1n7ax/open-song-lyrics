@@ -1,2 +1,101 @@
 @import 'tailwindcss';
-@plugin "daisyui";
+@plugin "daisyui" {
+	themes: false;
+}
+/* The songbook theme: violet duplicator ink on cool exercise-book paper. */
+@plugin "daisyui/theme" {
+	name: 'light';
+	default: true;
+	color-scheme: light;
+	--color-base-100: #ffffff;
+	--color-base-200: #f5f6fa;
+	--color-base-300: #e3e6f0;
+	--color-base-content: #25214f;
+	--color-primary: #5b3cc4;
+	--color-primary-content: #ffffff;
+	--color-secondary: #d9454f;
+	--color-secondary-content: #ffffff;
+	--color-accent: #5b3cc4;
+	--color-accent-content: #ffffff;
+	--color-neutral: #25214f;
+	--color-neutral-content: #ffffff;
+	--color-info: #3b6fd1;
+	--color-info-content: #ffffff;
+	--color-success: #23825a;
+	--color-success-content: #ffffff;
+	--color-warning: #b7791f;
+	--color-warning-content: #ffffff;
+	--color-error: #c8323d;
+	--color-error-content: #ffffff;
+	--radius-selector: 0.5rem;
+	--radius-field: 0.5rem;
+	--radius-box: 0.75rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+@theme {
+	--font-book: 'Abhaya Libre', 'Noto Serif Sinhala', 'Iskoola Pota', serif;
+	--color-paper: #f5f6fa;
+	--color-ink: #25214f;
+	--color-violet: #5b3cc4;
+	--color-muted: #6c6a85;
+	--color-rule: #cbd5ea;
+	--color-hairline: #e3e6f0;
+	--color-margin: #d9454f;
+}
+
+@layer base {
+	body {
+		/* Sinhala inside UI text falls back to the bundled Sinhala face, not to boxes. */
+		font-family: ui-sans-serif, system-ui, 'Abhaya Libre Sinhala', sans-serif;
+		background: var(--color-paper);
+		color: var(--color-ink);
+		line-height: 1.5;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-violet);
+		outline-offset: 2px;
+	}
+}
+
+/* An exercise-book page: the red double margin line down the left. */
+.notebook-margin {
+	--margin: 2.5rem;
+	padding-left: calc(var(--margin) + 1rem);
+	background-color: #fff;
+	background-image: linear-gradient(
+		to right,
+		transparent calc(var(--margin) - 4px),
+		var(--color-margin) calc(var(--margin) - 4px),
+		var(--color-margin) calc(var(--margin) - 3px),
+		transparent calc(var(--margin) - 3px),
+		transparent var(--margin),
+		var(--color-margin) var(--margin),
+		var(--color-margin) calc(var(--margin) + 1px),
+		transparent calc(var(--margin) + 1px)
+	);
+}
+
+@media (min-width: 640px) {
+	.notebook-margin {
+		--margin: 4rem;
+	}
+}
+
+/* Blue rules every `--rule`; text set with `line-height: var(--rule)` sits on them. */
+.notebook-rules {
+	--rule: 2.25rem;
+	line-height: var(--rule);
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0,
+		transparent calc(var(--rule) - 1px),
+		var(--color-rule) calc(var(--rule) - 1px),
+		var(--color-rule) var(--rule)
+	);
+}

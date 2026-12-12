@@ -16,6 +16,6 @@
 <AlertDialogPrimitive.Overlay
 	{transition}
 	{transitionConfig}
-	class={cn('fixed inset-0 z-50 bg-stone-50', className)}
+	class={cn('bg-ink/40 fixed inset-0 z-50', className)}
 	{...$$restProps}
 />

@@ -1,6 +1,7 @@
 <script lang="ts">
 	export const prerender = true;
 	import { onMount } from 'svelte';
+	import '../fonts.css';
 	import '../app.css';
 	import { songState } from '../state/songs.svelte';
 	import Spinner from '$lib/components/ui/spinner/spinner.svelte';
@@ -22,28 +23,32 @@
 	});
 </script>
 
-<div class="grid h-full w-full grid-cols-1 grid-rows-1 justify-items-center p-0 sm:p-3">
+<div class="grid h-full w-full grid-cols-1 grid-rows-1 justify-items-center">
 	<div
-		class="grid w-full grid-rows-[auto_1fr] gap-3 overflow-hidden rounded-md p-3 sm:w-11/12 md:w-8/12 lg:w-7/12"
+		class="grid w-full max-w-2xl grid-rows-[auto_1fr] gap-4 overflow-hidden px-4 pt-3 sm:px-6 sm:pt-6"
 	>
-		<div class="flex items-center justify-between">
-			<h1 class="flex-1 text-center text-3xl md:text-4xl lg:text-5xl">Open සිංහල Lyrics</h1>
+		<header class="border-ink flex items-center gap-3 border-b-2 pb-2">
+			<a href="/" class="font-book text-ink flex-1 text-2xl leading-tight font-bold sm:text-3xl">
+				Open සිංහල Lyrics
+			</a>
 			{#if !songState.isLoadingSongs && songState.songs}
 				<div class="dropdown dropdown-end">
-					<div tabindex="0" role="button" class="btn btn-outline btn-circle">
+					<div tabindex="0" role="button" class="btn btn-ghost btn-circle btn-sm" aria-label="Menu">
 						<MoreVertical class="h-5 w-5" />
 					</div>
-					<ul class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
+					<ul
+						class="dropdown-content menu rounded-box border-hairline z-[1] mt-1 w-52 border bg-white p-1.5 shadow-[0_8px_24px_rgba(37,33,79,0.12)]"
+					>
 						<li>
 							<a href="#download" class="flex items-center gap-2" onclick={closeMenu}>
-								<RefreshCcw class="h-4 w-4" />
+								<RefreshCcw class="text-violet h-4 w-4" />
 								Refresh Songs
 							</a>
 						</li>
 					</ul>
 				</div>
 			{/if}
-		</div>
+		</header>
 		{#if songState.isLoadingSongs}
 			<div class="grid h-full w-full place-content-center content-center items-center">
 				<Spinner />

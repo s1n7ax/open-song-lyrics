@@ -20,7 +20,9 @@
 	$effect(() => {
 		shown = showImage;
 	});
-	const box = $derived(size === 'large' ? 'h-32 w-32 text-4xl' : 'h-10 w-10 text-base');
+	const box = $derived(
+		size === 'large' ? 'h-24 w-24 rounded-xl text-3xl' : 'h-10 w-10 rounded-full text-base'
+	);
 </script>
 
 {#if showImage}
@@ -30,13 +32,13 @@
 		alt={artist.name_en}
 		crossorigin="anonymous"
 		loading="lazy"
-		class={cn('shrink-0 rounded-full bg-slate-200 object-cover object-top', box)}
+		class={cn('bg-hairline shrink-0 object-cover object-top', box)}
 		onerror={() => (failedSrc = src ?? null)}
 	/>
 {:else}
 	<span
 		class={cn(
-			'grid shrink-0 place-items-center rounded-full bg-slate-200 font-semibold text-slate-600 select-none',
+			'bg-hairline font-book text-violet grid shrink-0 place-items-center font-bold select-none',
 			box
 		)}
 		aria-hidden="true">{initials(artist.name_en, artist.name_si)}</span
