@@ -3,6 +3,7 @@
 	import SongSearch from '$lib/components/ui/song-search/song-search.svelte';
 	import ArtistList from '$lib/components/ui/artist-list/artist-list.svelte';
 	import ArtistSongs from '$lib/components/ui/artist-songs/artist-songs.svelte';
+	import SearchSwitch from '$lib/components/ui/search-switch/search-switch.svelte';
 	import { songState } from '../state/songs.svelte';
 	import { page } from '$app/stores';
 	import { ARTISTS_HASH, groupArtists, hasArtistLists, parseArtistHash } from '$lib/utils/artists';
@@ -14,22 +15,24 @@
 	let artists = $derived(songs && isArtistPage ? groupArtists(songs) : []);
 </script>
 
-<main class="overflow-hidden">
+<main class="grid grid-rows-[auto_1fr] gap-2 overflow-hidden">
 	{#if !songs || hash === '#download'}
 		<SongDownloader />
-	{:else if isArtistPage && !hasArtistLists(songs)}
-		<div class="card card-border bg-base-100 grid min-w-96 gap-3 p-5">
-			<a href="/" class="link link-hover">← Search</a>
-			<p>
-				Your downloaded songs don't have the artist list yet. Refresh songs to browse by artist.
-			</p>
-			<a href="#download" class="btn btn-outline">Refresh Songs</a>
-		</div>
-	{:else if artistName !== null}
-		<ArtistSongs artist={artists.find((a) => a.name_si === artistName)} />
-	{:else if isArtistPage}
-		<ArtistList {artists} />
 	{:else}
-		<SongSearch {songs} />
+		<SearchSwitch current={isArtistPage ? 'artists' : 'songs'} />
+		{#if isArtistPage && !hasArtistLists(songs)}
+			<div class="card card-border bg-base-100 grid min-w-96 gap-3 p-5">
+				<p>
+					Your downloaded songs don't have the artist list yet. Refresh songs to browse by artist.
+				</p>
+				<a href="#download" class="btn btn-outline">Refresh Songs</a>
+			</div>
+		{:else if artistName !== null}
+			<ArtistSongs artist={artists.find((a) => a.name_si === artistName)} />
+		{:else if isArtistPage}
+			<ArtistList {artists} />
+		{:else}
+			<SongSearch {songs} />
+		{/if}
 	{/if}
 </main>
