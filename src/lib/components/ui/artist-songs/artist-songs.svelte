@@ -13,9 +13,7 @@
 		<a href={ARTISTS_HASH} class="link link-hover">← Artists</a>
 		{#if artist}
 			<div class="flex items-center gap-4">
-				{#key artist.name_si}
-					<ArtistPicture {artist} size="large" />
-				{/key}
+				<ArtistPicture {artist} size="large" />
 				<div class="grid gap-1">
 					<h2 class="text-2xl">{artist.name_si}</h2>
 					<p class="text-sm opacity-70">{artist.name_en} · {artist.songs.length} songs</p>
