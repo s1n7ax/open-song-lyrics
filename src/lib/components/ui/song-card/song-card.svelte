@@ -17,6 +17,7 @@
 	const artists = $derived(cardArtists(song, exceptArtist));
 
 	const openArtist = (ev: MouseEvent, nameSi: string) => {
+		// The card sits inside the link that opens the lyrics; open the artist instead.
 		ev.preventDefault();
 		ev.stopPropagation();
 		goto(artistHash(nameSi));
@@ -31,7 +32,7 @@
 			{song.track_name_si}
 		</h3>
 		{#if song.track_name_en}
-			<p class="text-muted truncate text-sm">{song.track_name_en}</p>
+			<p class="text-muted truncate text-sm leading-6">{song.track_name_en}</p>
 		{/if}
 	</div>
 	{#if artists.length}
