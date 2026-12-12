@@ -59,3 +59,15 @@ _Avoid_: Copy (for the whole set), double, repeat
 **Repeat mark**:
 `//` at the end of a lyric line or section, meaning it is sung again. A section written out again instead counts as no extra lyrics.
 _Avoid_: Repeat sign, chorus marker
+
+**Song search**:
+The home screen: one box that finds songs by title, artist or lyrics.
+_Avoid_: Search page, main page
+
+**Artist search**:
+The screen listing every artist, narrowed by a name filter, from which an artist's songs open.
+_Avoid_: Artist page (for the list), artists menu
+
+**Search switch**:
+The control at the top of song search and artist search that flips between them in one tap, carrying the typed text across.
+_Avoid_: Tabs, mode toggle
