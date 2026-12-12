@@ -3,13 +3,23 @@
 	import { initials, pictureFor } from '$lib/utils/artist-pictures';
 	import { cn } from '$lib/utils';
 
-	/** `large` for the artist page header, `small` next to a name. */
-	const { artist, size = 'small' }: { artist: SongArtist; size?: 'small' | 'large' } = $props();
+	/**
+	 * `large` for the artist page header, `small` next to a name. `shown` tells whether the photo
+	 * (not the placeholder) is on screen, so its picture attribution can follow it.
+	 */
+	let {
+		artist,
+		size = 'small',
+		shown = $bindable(false)
+	}: { artist: SongArtist; size?: 'small' | 'large'; shown?: boolean } = $props();
 
 	const picture = $derived(pictureFor(artist.name_si));
 	let failedSrc = $state<string | null>(null);
 	const src = $derived(picture && (size === 'large' ? picture.large : picture.small));
 	const showImage = $derived(src !== undefined && failedSrc !== src);
+	$effect(() => {
+		shown = showImage;
+	});
 	const box = $derived(size === 'large' ? 'h-32 w-32 text-4xl' : 'h-10 w-10 text-base');
 </script>
 
