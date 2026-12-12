@@ -69,7 +69,7 @@
 >
 	<AlertDialog.Content class="max-h-svh overflow-y-auto">
 		<AlertDialog.Header>
-			<AlertDialog.Title class="text-2xl">Request a song</AlertDialog.Title>
+			<AlertDialog.Title class="font-book text-3xl font-bold">Request a song</AlertDialog.Title>
 			<AlertDialog.Description>
 				Tell us which song is missing. Sending opens GitHub with your request filled in; press
 				<b>Submit new issue</b> there to finish. You need a GitHub account to submit.
@@ -78,9 +78,9 @@
 
 		<form class="grid gap-3" onsubmit={(ev) => ev.preventDefault()}>
 			<label class="grid gap-1">
-				<span>Song name</span>
+				<span class="text-sm font-medium">Song name</span>
 				<input
-					class="input w-full"
+					class="input w-full text-base"
 					name="song"
 					required
 					maxlength={MAX_FIELD_LENGTH}
@@ -88,17 +88,18 @@
 				/>
 			</label>
 			<label class="grid gap-1">
-				<span>Artist <span class="text-slate-500">(optional)</span></span>
+				<span class="text-sm font-medium">Artist <span class="text-muted">(optional)</span></span>
 				<input
-					class="input w-full"
+					class="input w-full text-base"
 					name="artist"
 					maxlength={MAX_FIELD_LENGTH}
 					bind:value={artist}
 				/>
 			</label>
 			<label class="grid gap-1">
-				<span>Lyrics <span class="text-slate-500">(optional)</span></span>
-				<textarea class="textarea h-40 w-full" name="lyrics" bind:value={lyrics}></textarea>
+				<span class="text-sm font-medium">Lyrics <span class="text-muted">(optional)</span></span>
+				<textarea class="textarea h-40 w-full text-base" name="lyrics" bind:value={lyrics}
+				></textarea>
 			</label>
 		</form>
 
@@ -130,16 +131,16 @@
 					onclick={onSend}
 					onauxclick={onAuxSend}
 				>
-					<ExternalLink class="mr-2 h-4 w-4" />
+					<ExternalLink class="h-4 w-4" />
 					Send on GitHub
 				</a>
 			{:else}
 				<button class="btn btn-primary" disabled>
-					<ExternalLink class="mr-2 h-4 w-4" />
+					<ExternalLink class="h-4 w-4" />
 					Send on GitHub
 				</button>
 			{/if}
-			<AlertDialog.Cancel>Close</AlertDialog.Cancel>
+			<AlertDialog.Cancel class="btn btn-ghost m-0">Close</AlertDialog.Cancel>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>

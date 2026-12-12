@@ -6,6 +6,7 @@
 	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
 	import { SongSearcher, type SearchOutcome } from '$lib/search/song-searcher';
 	import { Search, X } from '@lucide/svelte';
+	import { searchText } from '../../../../state/search-text.svelte';
 
 	/** Songs shown for an empty search. */
 	const EMPTY_SEARCH_SONGS = 10;
@@ -13,8 +14,7 @@
 	const PAGE_SIZE = 50;
 
 	const { songs }: { songs: Song[] } = $props();
-	let inputValue = $state<string>('');
-	let searchQuery = $state<string>('');
+	let searchQuery = $state<string>(searchText.value.trim().toLowerCase());
 	let isDrawerOpened = $state<boolean>(false);
 	let isRequestOpened = $state<boolean>(false);
 	let selectedSong: Song = $state(songs[0]);
@@ -50,7 +50,7 @@
 	};
 
 	const clearSearch = () => {
-		inputValue = '';
+		searchText.value = '';
 		searchQuery = '';
 		inputRef?.focus();
 	};
@@ -77,13 +77,13 @@
 
 <div class="grid h-full min-w-0 grid-rows-[auto_1fr] gap-3">
 	<label
-		class="flex items-center gap-2 rounded-xl border border-hairline bg-white px-3 focus-within:border-violet"
+		class="border-hairline focus-within:border-violet flex items-center gap-2 rounded-xl border bg-white px-3"
 	>
-		<Search class="h-5 w-5 shrink-0 text-violet" />
+		<Search class="text-violet h-5 w-5 shrink-0" />
 		<input
-			bind:value={inputValue}
+			bind:value={searchText.value}
 			bind:this={inputRef}
-			class="h-12 w-full min-w-0 bg-transparent text-lg outline-none placeholder:text-muted"
+			class="placeholder:text-muted h-12 w-full min-w-0 bg-transparent text-lg outline-none"
 			oninput={(ev) => {
 				const value = ev.currentTarget.value.trim().toLowerCase();
 				clearTimeout(timeoutId);
@@ -95,7 +95,7 @@
 			placeholder="Search songs, artists or lyrics"
 			aria-label="Search songs, artists or lyrics"
 		/>
-		{#if inputValue}
+		{#if searchText.value}
 			<button onclick={clearSearch} class="btn btn-ghost btn-circle btn-sm" aria-label="Clear">
 				<X class="h-4 w-4" />
 			</button>
@@ -109,9 +109,9 @@
 				{/each}
 			{:else if outcome}
 				{#if titleResults.length > 0}
-					<h2 class="mt-1 flex items-baseline justify-between px-1 font-book text-lg font-bold">
+					<h2 class="font-book mt-1 flex items-baseline justify-between px-1 text-lg font-bold">
 						Title results
-						<span class="font-sans text-sm font-normal text-muted">{titleResults.length}</span>
+						<span class="text-muted font-sans text-sm font-normal">{titleResults.length}</span>
 					</h2>
 					{#each titleResults.slice(0, titleLimit) as song}
 						{@render songLink(song)}
@@ -127,9 +127,9 @@
 				{/if}
 
 				{#if lyricsResults.length > 0}
-					<h2 class="mt-4 flex items-baseline justify-between px-1 font-book text-lg font-bold">
+					<h2 class="font-book mt-4 flex items-baseline justify-between px-1 text-lg font-bold">
 						Lyrics results
-						<span class="font-sans text-sm font-normal text-muted">{lyricsResults.length}</span>
+						<span class="text-muted font-sans text-sm font-normal">{lyricsResults.length}</span>
 					</h2>
 					{#each lyricsResults.slice(0, lyricsLimit) as { song, line }}
 						{@render songLink(song, line)}
@@ -143,15 +143,15 @@
 						</button>
 					{/if}
 				{:else if outcome.lyricsPending}
-					<p class="mt-4 px-1 text-sm text-muted">Searching lyrics…</p>
+					<p class="text-muted mt-4 px-1 text-sm">Searching lyrics…</p>
 				{/if}
 
 				{#if titleResults.length === 0 && lyricsResults.length === 0 && !outcome.lyricsPending}
-					<p class="mt-1 px-1 text-muted">No songs found</p>
+					<p class="text-muted mt-1 px-1">No songs found</p>
 				{/if}
 			{/if}
 			<button
-				class="btn btn-ghost btn-sm mt-2 justify-self-center text-violet"
+				class="btn btn-ghost btn-sm text-violet mt-2 justify-self-center"
 				onclick={() => (isRequestOpened = true)}
 			>
 				Can't find your song? Request it
@@ -162,7 +162,7 @@
 	<SongPopup song={selectedSong} open={isDrawerOpened} {onClose} />
 	<LyricsRequestDialog
 		open={isRequestOpened}
-		searchText={inputValue}
+		searchText={searchText.value}
 		onClose={() => (isRequestOpened = false)}
 	/>
 </div>

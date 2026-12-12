@@ -1,60 +1,63 @@
 <script lang="ts">
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
+	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
 	import { artistHash, filterArtists, type Artist } from '$lib/utils/artists';
-	import { ChevronLeft, X } from '@lucide/svelte';
+	import { Search, X } from '@lucide/svelte';
+	import { searchText } from '../../../../state/search-text.svelte';
 
 	const { artists }: { artists: Artist[] } = $props();
-	let query = $state<string>('');
 	let inputRef: HTMLInputElement;
 
 	const clearFilter = () => {
-		query = '';
+		searchText.value = '';
 		inputRef?.focus();
 	};
 
-	let filteredArtists = $derived(filterArtists(artists, query));
+	let filteredArtists = $derived(filterArtists(artists, searchText.value));
 </script>
 
-<div class="grid h-full min-w-0 grid-rows-[auto_auto_1fr] gap-3">
-	<div class="grid gap-1">
-		<a href="/" class="flex items-center gap-0.5 text-sm text-violet hover:underline">
-			<ChevronLeft class="h-4 w-4" />Search
-		</a>
-		<h2 class="font-book text-3xl leading-tight font-bold">Artists</h2>
-	</div>
+<div class="grid h-full min-w-0 grid-rows-[auto_1fr] gap-3">
 	<label
-		class="flex items-center gap-2 rounded-xl border border-hairline bg-white px-3 focus-within:border-violet"
+		class="border-hairline focus-within:border-violet flex items-center gap-2 rounded-xl border bg-white px-3"
 	>
+		<Search class="text-violet h-5 w-5 shrink-0" />
 		<input
-			bind:value={query}
+			bind:value={searchText.value}
 			bind:this={inputRef}
-			class="h-11 w-full min-w-0 bg-transparent text-lg outline-none placeholder:text-muted"
+			class="placeholder:text-muted h-12 w-full min-w-0 bg-transparent text-lg outline-none"
 			type="text"
 			placeholder="Filter artists"
 			aria-label="Filter artists"
 		/>
-		<button onclick={clearFilter} class="btn btn-ghost btn-circle btn-sm" aria-label="Clear filter">
-			<X class="h-4 w-4" />
-		</button>
+		{#if searchText.value}
+			<button
+				onclick={clearFilter}
+				class="btn btn-ghost btn-circle btn-sm"
+				aria-label="Clear filter"
+			>
+				<X class="h-4 w-4" />
+			</button>
+		{/if}
 	</label>
 	<ScrollArea>
 		{#if filteredArtists.length === 0}
-			<p class="p-2 text-muted">No artists match</p>
+			<p class="text-muted p-2">No artists match</p>
 		{:else}
-			<ul class="grid grid-cols-1 border-t border-rule pb-6">
+			<ul class="border-rule grid grid-cols-1 border-t pb-6">
 				{#each filteredArtists as artist (artist.name_si)}
-					<li class="border-b border-rule">
+					<li class="border-rule border-b">
 						<a
 							href={artistHash(artist.name_si)}
-							class="flex items-baseline justify-between gap-4 px-1 py-2.5 hover:bg-white"
+							class="flex items-center gap-3 px-1 py-2.5 hover:bg-white"
 						>
-							<span class="grid min-w-0">
+							<ArtistPicture {artist} />
+							<span class="grid min-w-0 flex-1">
 								<span class="font-book text-xl leading-snug font-bold break-words">
 									{artist.name_si}
 								</span>
-								<span class="truncate text-sm text-muted">{artist.name_en}</span>
+								<span class="text-muted truncate text-sm">{artist.name_en}</span>
 							</span>
-							<span class="shrink-0 text-sm text-muted tabular-nums">
+							<span class="text-muted shrink-0 text-sm tabular-nums">
 								{artist.songs.length}
 								{artist.songs.length === 1 ? 'song' : 'songs'}
 							</span>

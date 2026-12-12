@@ -60,41 +60,39 @@ body {
 	outline-offset: 2px;
 }
 
-/*
- * A ruled exercise-book page: blue rules every `--rule` and a red margin line. Text set with
- * `line-height: var(--rule)` sits on the rules.
- */
-.ruled-page {
-	--rule: 2.25rem;
-	position: relative;
-	line-height: var(--rule);
-	background-color: #fff;
-	background-image:
-		linear-gradient(
-			to right,
-			transparent calc(var(--margin) - 3px),
-			var(--color-margin) calc(var(--margin) - 3px),
-			var(--color-margin) calc(var(--margin) - 2px),
-			transparent calc(var(--margin) - 2px),
-			transparent var(--margin),
-			var(--color-margin) var(--margin),
-			var(--color-margin) calc(var(--margin) + 1px),
-			transparent calc(var(--margin) + 1px)
-		),
-		repeating-linear-gradient(
-			to bottom,
-			transparent 0,
-			transparent calc(var(--rule) - 1px),
-			var(--color-rule) calc(var(--rule) - 1px),
-			var(--color-rule) var(--rule)
-		);
-	background-attachment: local;
+/* An exercise-book page: the red double margin line down the left. */
+.notebook-margin {
 	--margin: 2.5rem;
 	padding-left: calc(var(--margin) + 1rem);
+	background-color: #fff;
+	background-image: linear-gradient(
+		to right,
+		transparent calc(var(--margin) - 4px),
+		var(--color-margin) calc(var(--margin) - 4px),
+		var(--color-margin) calc(var(--margin) - 3px),
+		transparent calc(var(--margin) - 3px),
+		transparent var(--margin),
+		var(--color-margin) var(--margin),
+		var(--color-margin) calc(var(--margin) + 1px),
+		transparent calc(var(--margin) + 1px)
+	);
 }
 
 @media (min-width: 640px) {
-	.ruled-page {
+	.notebook-margin {
 		--margin: 4rem;
 	}
+}
+
+/* Blue rules every `--rule`; text set with `line-height: var(--rule)` sits on them. */
+.notebook-rules {
+	--rule: 2.25rem;
+	line-height: var(--rule);
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0,
+		transparent calc(var(--rule) - 1px),
+		var(--color-rule) calc(var(--rule) - 1px),
+		var(--color-rule) var(--rule)
+	);
 }

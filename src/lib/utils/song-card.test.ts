@@ -7,10 +7,9 @@ const song = (lyrics: string[][], artists?: Song['artists']) =>
 
 describe('lyricsPreview', () => {
 	it('skips credit lines', () => {
-		expect(lyricsPreview(song([['ගායනය: අ', 'තනුව: ආ', 'ගී පද: ඉ', 'one', 'two', 'three']]))).toEqual([
-			'one',
-			'two'
-		]);
+		expect(
+			lyricsPreview(song([['ගායනය: අ', 'තනුව: ආ', 'ගී පද: ඉ', 'one', 'two', 'three']]))
+		).toEqual(['one', 'two']);
 	});
 	it('continues into the next section', () => {
 		expect(lyricsPreview(song([['තනුව - අ'], ['one'], ['two']]))).toEqual(['one', 'two']);

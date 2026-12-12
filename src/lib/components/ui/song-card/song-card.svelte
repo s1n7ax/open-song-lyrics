@@ -24,14 +24,14 @@
 </script>
 
 <article
-	class="grid grid-cols-1 gap-1 rounded-xl border border-hairline bg-white px-4 pt-3 pb-3.5 transition-colors hover:border-violet/50"
+	class="border-hairline hover:border-violet/50 grid grid-cols-1 gap-1 rounded-xl border bg-white px-4 pt-3 pb-3.5 transition-colors"
 >
 	<div class="min-w-0">
-		<h3 class="font-book text-xl leading-snug font-bold break-words text-ink">
+		<h3 class="font-book text-ink text-xl leading-snug font-bold break-words">
 			{song.track_name_si}
 		</h3>
 		{#if song.track_name_en}
-			<p class="truncate text-sm text-muted">{song.track_name_en}</p>
+			<p class="text-muted truncate text-sm">{song.track_name_en}</p>
 		{/if}
 	</div>
 	{#if artists.length}
@@ -40,14 +40,14 @@
 			{#each artists as artist}
 				<button
 					type="button"
-					class="font-book text-base font-bold text-violet underline decoration-violet/30 underline-offset-4 hover:decoration-violet"
+					class="font-book text-violet decoration-violet/30 hover:decoration-violet text-base font-bold underline underline-offset-4"
 					onclick={(ev) => openArtist(ev, artist.name_si)}>{artist.name_si}</button
 				>
 			{/each}
 		</p>
 	{/if}
 	{#if lines.length}
-		<div class="mt-1.5 border-l-2 border-margin pl-3 font-book text-[1.0625rem] text-ink/80">
+		<div class="border-margin font-book text-ink/80 mt-1.5 border-l-2 pl-3 text-[1.0625rem]">
 			{#each lines as line}
 				<p class="truncate leading-[1.75]">{line}</p>
 			{/each}
