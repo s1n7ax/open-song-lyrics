@@ -2,43 +2,99 @@
 @plugin "daisyui" {
 	themes: false;
 }
+/* The songbook theme: violet duplicator ink on cool exercise-book paper. */
 @plugin "daisyui/theme" {
 	name: 'light';
 	default: true;
 	color-scheme: light;
 	--color-base-100: #ffffff;
-	--color-base-200: #fbf7f4;
-	--color-base-300: #f1e9e3;
-	--color-base-content: #2b2320;
-	--color-primary: #c2410c;
+	--color-base-200: #f5f6fa;
+	--color-base-300: #e3e6f0;
+	--color-base-content: #25214f;
+	--color-primary: #5b3cc4;
 	--color-primary-content: #ffffff;
-	--color-secondary: #be185d;
+	--color-secondary: #d9454f;
 	--color-secondary-content: #ffffff;
-	--color-accent: #f59e0b;
-	--color-accent-content: #2b2320;
-	--color-neutral: #2b2320;
+	--color-accent: #5b3cc4;
+	--color-accent-content: #ffffff;
+	--color-neutral: #25214f;
 	--color-neutral-content: #ffffff;
-	--color-info: #0ea5e9;
+	--color-info: #3b6fd1;
 	--color-info-content: #ffffff;
-	--color-success: #16a34a;
+	--color-success: #23825a;
 	--color-success-content: #ffffff;
-	--color-warning: #f59e0b;
-	--color-warning-content: #2b2320;
-	--color-error: #dc2626;
+	--color-warning: #b7791f;
+	--color-warning-content: #ffffff;
+	--color-error: #c8323d;
 	--color-error-content: #ffffff;
-	--radius-selector: 1rem;
-	--radius-field: 0.75rem;
-	--radius-box: 1.25rem;
+	--radius-selector: 0.5rem;
+	--radius-field: 0.5rem;
+	--radius-box: 0.75rem;
 	--size-selector: 0.25rem;
 	--size-field: 0.25rem;
 	--border: 1px;
-	--depth: 1;
+	--depth: 0;
 	--noise: 0;
 }
 
+@theme {
+	--font-book: 'Abhaya Libre', 'Noto Serif Sinhala', 'Iskoola Pota', serif;
+	--color-paper: #f5f6fa;
+	--color-ink: #25214f;
+	--color-violet: #5b3cc4;
+	--color-muted: #6c6a85;
+	--color-rule: #cbd5ea;
+	--color-hairline: #e3e6f0;
+	--color-margin: #d9454f;
+}
+
 body {
-	font-family: 'Sinhala', ui-sans-serif, system-ui, sans-serif;
-	background: radial-gradient(circle at top, #fff1e6 0%, #fbf7f4 45%, #f6efe9 100%) fixed;
-	color: #2b2320;
-	line-height: 1.6;
+	font-family: ui-sans-serif, system-ui, sans-serif;
+	background: var(--color-paper);
+	color: var(--color-ink);
+	line-height: 1.5;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-violet);
+	outline-offset: 2px;
+}
+
+/*
+ * A ruled exercise-book page: blue rules every `--rule` and a red margin line. Text set with
+ * `line-height: var(--rule)` sits on the rules.
+ */
+.ruled-page {
+	--rule: 2.25rem;
+	position: relative;
+	line-height: var(--rule);
+	background-color: #fff;
+	background-image:
+		linear-gradient(
+			to right,
+			transparent calc(var(--margin) - 3px),
+			var(--color-margin) calc(var(--margin) - 3px),
+			var(--color-margin) calc(var(--margin) - 2px),
+			transparent calc(var(--margin) - 2px),
+			transparent var(--margin),
+			var(--color-margin) var(--margin),
+			var(--color-margin) calc(var(--margin) + 1px),
+			transparent calc(var(--margin) + 1px)
+		),
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0,
+			transparent calc(var(--rule) - 1px),
+			var(--color-rule) calc(var(--rule) - 1px),
+			var(--color-rule) var(--rule)
+		);
+	background-attachment: local;
+	--margin: 2.5rem;
+	padding-left: calc(var(--margin) + 1rem);
+}
+
+@media (min-width: 640px) {
+	.ruled-page {
+		--margin: 4rem;
+	}
 }

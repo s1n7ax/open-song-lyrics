@@ -77,13 +77,13 @@
 
 <div class="grid h-full min-w-0 grid-rows-[auto_1fr] gap-3">
 	<label
-		class="flex items-center gap-2 rounded-2xl border border-orange-100 bg-white px-4 py-2 shadow-sm focus-within:ring-2 focus-within:ring-orange-300"
+		class="flex items-center gap-2 rounded-xl border border-hairline bg-white px-3 focus-within:border-violet"
 	>
-		<Search class="h-5 w-5 shrink-0 text-orange-500" />
+		<Search class="h-5 w-5 shrink-0 text-violet" />
 		<input
 			bind:value={inputValue}
 			bind:this={inputRef}
-			class="h-9 w-full min-w-0 bg-transparent text-lg outline-none placeholder:text-stone-400"
+			class="h-12 w-full min-w-0 bg-transparent text-lg outline-none placeholder:text-muted"
 			oninput={(ev) => {
 				const value = ev.currentTarget.value.trim().toLowerCase();
 				clearTimeout(timeoutId);
@@ -93,6 +93,7 @@
 			}}
 			type="text"
 			placeholder="Search songs, artists or lyrics"
+			aria-label="Search songs, artists or lyrics"
 		/>
 		{#if inputValue}
 			<button onclick={clearSearch} class="btn btn-ghost btn-circle btn-sm" aria-label="Clear">
@@ -108,15 +109,16 @@
 				{/each}
 			{:else if outcome}
 				{#if titleResults.length > 0}
-					<h2 class="mt-1 px-1 text-xs font-semibold tracking-widest text-orange-700 uppercase">
+					<h2 class="mt-1 flex items-baseline justify-between px-1 font-book text-lg font-bold">
 						Title results
+						<span class="font-sans text-sm font-normal text-muted">{titleResults.length}</span>
 					</h2>
 					{#each titleResults.slice(0, titleLimit) as song}
 						{@render songLink(song)}
 					{/each}
 					{#if titleResults.length > titleLimit}
 						<button
-							class="btn btn-sm rounded-full border-orange-200 bg-white text-orange-800"
+							class="btn btn-outline btn-sm btn-primary justify-self-start"
 							onclick={() => (titleLimit += PAGE_SIZE)}
 						>
 							Show more
@@ -125,30 +127,31 @@
 				{/if}
 
 				{#if lyricsResults.length > 0}
-					<h2 class="mt-3 px-1 text-xs font-semibold tracking-widest text-orange-700 uppercase">
+					<h2 class="mt-4 flex items-baseline justify-between px-1 font-book text-lg font-bold">
 						Lyrics results
+						<span class="font-sans text-sm font-normal text-muted">{lyricsResults.length}</span>
 					</h2>
 					{#each lyricsResults.slice(0, lyricsLimit) as { song, line }}
 						{@render songLink(song, line)}
 					{/each}
 					{#if lyricsResults.length > lyricsLimit}
 						<button
-							class="btn btn-sm rounded-full border-orange-200 bg-white text-orange-800"
+							class="btn btn-outline btn-sm btn-primary justify-self-start"
 							onclick={() => (lyricsLimit += PAGE_SIZE)}
 						>
 							Show more
 						</button>
 					{/if}
 				{:else if outcome.lyricsPending}
-					<p class="text-muted-foreground mt-3 text-sm">Searching lyrics…</p>
+					<p class="mt-4 px-1 text-sm text-muted">Searching lyrics…</p>
 				{/if}
 
 				{#if titleResults.length === 0 && lyricsResults.length === 0 && !outcome.lyricsPending}
-					<p class="text-muted-foreground mt-1 text-sm">No songs found</p>
+					<p class="mt-1 px-1 text-muted">No songs found</p>
 				{/if}
 			{/if}
 			<button
-				class="btn btn-ghost btn-sm justify-self-center rounded-full text-orange-700"
+				class="btn btn-ghost btn-sm mt-2 justify-self-center text-violet"
 				onclick={() => (isRequestOpened = true)}
 			>
 				Can't find your song? Request it
