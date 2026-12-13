@@ -4,14 +4,19 @@
 	import { cn } from '$lib/utils';
 
 	/**
-	 * `large` for the artist page header, `small` next to a name. `shown` tells whether the photo
-	 * (not the placeholder) is on screen, so its picture attribution can follow it.
+	 * `large` for the artist page header, `medium` in the lyrics view, `small` in the artist list,
+	 * `card` on a song card. `shown` tells whether the photo (not the placeholder) is on screen, so
+	 * its picture attribution can follow it.
 	 */
 	let {
 		artist,
 		size = 'small',
 		shown = $bindable(false)
-	}: { artist: SongArtist; size?: 'small' | 'large'; shown?: boolean } = $props();
+	}: {
+		artist: SongArtist;
+		size?: 'card' | 'small' | 'medium' | 'large';
+		shown?: boolean;
+	} = $props();
 
 	const picture = $derived(pictureFor(artist.name_si));
 	let failedSrc = $state<string | null>(null);
@@ -20,9 +25,14 @@
 	$effect(() => {
 		shown = showImage;
 	});
-	const box = $derived(
-		size === 'large' ? 'h-24 w-24 rounded-xl text-3xl' : 'h-10 w-10 rounded-full text-base'
-	);
+	// `card` pictures overlap on a duet; the white ring keeps them apart.
+	const boxes = {
+		card: 'h-12 w-12 rounded-full text-base ring-2 ring-white',
+		small: 'h-10 w-10 rounded-full text-base',
+		medium: 'h-14 w-14 rounded-full text-lg',
+		large: 'h-32 w-32 rounded-xl text-4xl'
+	};
+	const box = $derived(boxes[size]);
 </script>
 
 {#if showImage}
