@@ -15,7 +15,10 @@ export default defineConfig({
 		trace: 'retain-on-failure'
 	},
 	webServer: {
-		command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+		// CI builds the site in its own step before this test, so it only serves it here.
+		command: process.env.CI
+			? `npm run preview -- --port ${PORT} --strictPort`
+			: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
 		url: `http://localhost:${PORT}`,
 		reuseExistingServer: !process.env.CI,
 		timeout: 180_000
