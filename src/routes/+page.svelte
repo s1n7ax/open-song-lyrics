@@ -15,7 +15,7 @@
 	let artists = $derived(songs && isArtistPage ? groupArtists(songs) : []);
 </script>
 
-<main class="grid grid-rows-[auto_1fr] gap-3 overflow-hidden">
+<main class="grid grid-rows-[auto_minmax(0,1fr)] gap-3 overflow-hidden">
 	{#if !songs || hash === '#download'}
 		<SongDownloader />
 	{:else}

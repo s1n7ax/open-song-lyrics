@@ -16,7 +16,7 @@
 	let filteredArtists = $derived(filterArtists(artists, searchText.value));
 </script>
 
-<div class="grid h-full min-w-0 grid-rows-[auto_1fr] gap-3">
+<div class="grid h-full min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
 	<label
 		class="border-hairline focus-within:border-violet flex items-center gap-2 rounded-xl border bg-white px-3"
 	>
