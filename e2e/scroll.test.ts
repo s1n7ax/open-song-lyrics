@@ -1,26 +1,21 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { artistHash, groupArtists } from '../src/lib/utils/artists';
+import type { Song } from '../src/state/songs.svelte';
 
 /**
  * Every screen taller than the window scrolls its list, on a phone (touch swipe) and on a desktop
  * (mouse wheel), while the header and the search box stay put (issue #17).
  */
 
-type Song = { track_name_si: string; artists?: { name_si: string }[]; lyrics: string[][] };
-
 const songs: Song[] = JSON.parse(
 	readFileSync(new URL('../static/lyrics.json', import.meta.url), 'utf8')
 );
 
 /** The artist with the most songs, so their page is longer than any window. */
-const busiestArtist = (() => {
-	const counts = new Map<string, number>();
-	for (const song of songs) {
-		for (const { name_si } of song.artists ?? [])
-			counts.set(name_si, (counts.get(name_si) ?? 0) + 1);
-	}
-	return [...counts].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
-})();
+const busiestArtist = groupArtists(songs).reduce((a, b) =>
+	b.songs.length > a.songs.length ? b : a
+);
 
 /** The song with the most lyric lines among those whose title no other song shares. */
 const longestSong = (() => {
@@ -85,6 +80,8 @@ async function expectScrolls(
 	lastItem: Locator
 ) {
 	await expect(viewport).toBeVisible();
+	// A late font swap would reflow the header and look like it moved.
+	await page.evaluate(() => document.fonts.ready);
 	const before = await positions(fixed);
 	expect(await scrollTop(viewport)).toBe(0);
 
@@ -137,7 +134,7 @@ test('artist search scrolls the artist list', async ({ page, isMobile }) => {
 });
 
 test("an artist's page scrolls their songs", async ({ page, isMobile }) => {
-	await page.goto(`/#artist=${encodeURIComponent(busiestArtist)}`);
+	await page.goto(`/${artistHash(busiestArtist.name_si)}`);
 	const viewport = page.locator(VIEWPORT);
 	await expectScrolls(
 		page,
@@ -146,7 +143,7 @@ test("an artist's page scrolls their songs", async ({ page, isMobile }) => {
 		[
 			page.locator('header').first(),
 			page.getByRole('navigation', { name: 'Search' }),
-			page.getByRole('heading', { name: busiestArtist })
+			page.getByRole('heading', { name: busiestArtist.name_si })
 		],
 		viewport.locator('article').last()
 	);
