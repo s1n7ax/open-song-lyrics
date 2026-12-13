@@ -1,3 +1,13 @@
+<script lang="ts" module>
+	// `card` pictures overlap on a duet; the white ring keeps them apart.
+	const BOXES = {
+		card: 'h-12 w-12 rounded-full text-base ring-2 ring-white',
+		small: 'h-10 w-10 rounded-full text-base',
+		medium: 'h-14 w-14 rounded-full text-lg',
+		large: 'h-32 w-32 rounded-xl text-4xl'
+	};
+</script>
+
 <script lang="ts">
 	import type { SongArtist } from '../../../../state/songs.svelte';
 	import { initials, pictureFor } from '$lib/utils/artist-pictures';
@@ -14,7 +24,7 @@
 		shown = $bindable(false)
 	}: {
 		artist: SongArtist;
-		size?: 'card' | 'small' | 'medium' | 'large';
+		size?: keyof typeof BOXES;
 		shown?: boolean;
 	} = $props();
 
@@ -25,14 +35,7 @@
 	$effect(() => {
 		shown = showImage;
 	});
-	// `card` pictures overlap on a duet; the white ring keeps them apart.
-	const boxes = {
-		card: 'h-12 w-12 rounded-full text-base ring-2 ring-white',
-		small: 'h-10 w-10 rounded-full text-base',
-		medium: 'h-14 w-14 rounded-full text-lg',
-		large: 'h-32 w-32 rounded-xl text-4xl'
-	};
-	const box = $derived(boxes[size]);
+	const box = $derived(BOXES[size]);
 </script>
 
 {#if showImage}
