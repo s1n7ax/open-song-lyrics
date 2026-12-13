@@ -65,7 +65,7 @@ A song that is in the corpus more than once: same Sinhala title (ignoring spacin
 _Avoid_: Copy (for the whole set), double, repeat
 
 **Song card**:
-The tile that stands for one song wherever songs are listed: its Sinhala title, English title, artists and a lyrics preview. Tapping it opens the song's lyrics.
+The tile that stands for one song wherever songs are listed: its Sinhala title, English title, artists with their artist pictures (or initials), and a lyrics preview. Tapping it opens the song's lyrics.
 _Avoid_: Song row, result item, tile
 
 **Lyrics preview**:
