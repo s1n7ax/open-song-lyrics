@@ -31,10 +31,12 @@
 	{#if artists.length}
 		<div class="flex shrink-0 flex-col pt-1">
 			{#each artists as artist, i}
+				<!-- The name next to it is the same link for the keyboard and screen readers. -->
 				<button
 					type="button"
 					class="rounded-full {i > 0 ? '-mt-3' : ''}"
-					aria-label={artist.name_en}
+					tabindex="-1"
+					aria-hidden="true"
 					onclick={(ev) => openArtist(ev, artist.name_si)}
 					><ArtistPicture {artist} size="card" /></button
 				>
