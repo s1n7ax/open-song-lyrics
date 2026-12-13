@@ -18,7 +18,7 @@
 		{transition}
 		{transitionConfig}
 		class={cn(
-			'bg-background fixed top-[50%] left-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg sm:rounded-lg md:w-full',
+			'border-hairline fixed top-[50%] left-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-white p-6 shadow-[0_16px_48px_rgba(37,33,79,0.2)] sm:rounded-xl md:w-full',
 			className
 		)}
 		{...$$restProps}

@@ -15,17 +15,19 @@
 	let artists = $derived(songs && isArtistPage ? groupArtists(songs) : []);
 </script>
 
-<main class="grid grid-rows-[auto_1fr] gap-2 overflow-hidden">
+<main class="grid grid-rows-[auto_1fr] gap-3 overflow-hidden">
 	{#if !songs || hash === '#download'}
 		<SongDownloader />
 	{:else}
 		<SearchSwitch current={isArtistPage ? 'artists' : 'songs'} />
 		{#if isArtistPage && !hasArtistLists(songs)}
-			<div class="card card-border bg-base-100 grid min-w-96 gap-3 p-5">
+			<div
+				class="border-hairline grid justify-items-start gap-3 self-start rounded-xl border bg-white p-5"
+			>
 				<p>
 					Your downloaded songs don't have the artist list yet. Refresh songs to browse by artist.
 				</p>
-				<a href="#download" class="btn btn-outline">Refresh Songs</a>
+				<a href="#download" class="btn btn-primary">Refresh Songs</a>
 			</div>
 		{:else if artistName !== null}
 			<ArtistSongs artist={artists.find((a) => a.name_si === artistName)} />

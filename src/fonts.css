@@ -1,0 +1,55 @@
+/*
+ * Abhaya Libre, a Sinhala book face, for titles and lyrics. Bundled so Sinhala looks the same on
+ * every device, offline too. Sinhala and Latin subsets of the two weights the design uses.
+ * `Abhaya Libre Sinhala` is the same Sinhala file, as the fallback for Sinhala in sans-serif UI text.
+ */
+@font-face {
+	font-family: 'Abhaya Libre';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url('@fontsource/abhaya-libre/files/abhaya-libre-sinhala-400-normal.woff2') format('woff2');
+	unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+@font-face {
+	font-family: 'Abhaya Libre';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url('@fontsource/abhaya-libre/files/abhaya-libre-sinhala-700-normal.woff2') format('woff2');
+	unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+@font-face {
+	font-family: 'Abhaya Libre';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url('@fontsource/abhaya-libre/files/abhaya-libre-latin-400-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+		U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'Abhaya Libre';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url('@fontsource/abhaya-libre/files/abhaya-libre-latin-700-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+		U+20AC, U+2122, U+2212;
+}
+@font-face {
+	font-family: 'Abhaya Libre Sinhala';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url('@fontsource/abhaya-libre/files/abhaya-libre-sinhala-400-normal.woff2') format('woff2');
+	unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+@font-face {
+	font-family: 'Abhaya Libre Sinhala';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url('@fontsource/abhaya-libre/files/abhaya-libre-sinhala-700-normal.woff2') format('woff2');
+	unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}

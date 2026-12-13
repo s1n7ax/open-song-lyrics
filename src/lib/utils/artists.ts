@@ -70,3 +70,7 @@ export const parseArtistHash = (hash: string): string | null => {
 		return null;
 	}
 };
+
+/** "1 song", "12 songs". */
+export const songCount = (artist: Artist) =>
+	`${artist.songs.length} ${artist.songs.length === 1 ? 'song' : 'songs'}`;
