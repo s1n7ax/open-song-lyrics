@@ -5,7 +5,12 @@ on:
     branches: 'main'
 
 jobs:
+  # A failing check stops the deploy: build_site waits for it.
+  checks:
+    uses: ./.github/workflows/ci.yml
+
   build_site:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
