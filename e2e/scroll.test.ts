@@ -172,10 +172,10 @@ async function openLongestSong(page: Page) {
 test('the lyrics popup scrolls a long song', async ({ page, isMobile }) => {
 	const dialog = await openLongestSong(page);
 	const viewport = dialog.locator(VIEWPORT);
+	const close = dialog.getByRole('button', { name: 'Close', exact: true });
 
 	// One close button, the ✕, and no Copy button (issue #22).
 	await expect(dialog.getByRole('button')).toHaveCount(1);
-	const close = dialog.getByRole('button', { name: 'Close', exact: true });
 	await expect(dialog.getByRole('button', { name: 'Copy' })).toHaveCount(0);
 
 	await expectScrolls(page, isMobile, viewport, [close], dialog.locator('p').last());
