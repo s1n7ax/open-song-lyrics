@@ -6,6 +6,7 @@
 	import { songState } from '../state/songs.svelte';
 	import Spinner from '$lib/components/ui/spinner/spinner.svelte';
 	import { SongDao } from '$lib/dao/song-dao';
+	import { UPGRADE_BLOCKED_EVENT } from '$lib/db/db';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
 	import { RefreshCcw, MoreVertical } from '@lucide/svelte';
 
@@ -14,7 +15,10 @@
 	// The daisyUI dropdown stays open while it holds focus; drop focus once an entry is picked.
 	const closeMenu = () => (document.activeElement as HTMLElement | null)?.blur();
 
+	let upgradeBlocked = $state(false);
+
 	onMount(async () => {
+		window.addEventListener(UPGRADE_BLOCKED_EVENT, () => (upgradeBlocked = true), { once: true });
 		const [songs] = await Promise.all([new SongDao().find(), playlistState.load()]);
 		if (songs) {
 			songState.songs = songs;
@@ -52,6 +56,11 @@
 		{#if songState.isLoadingSongs}
 			<div class="grid h-full w-full place-content-center content-center items-center">
 				<Spinner />
+				{#if upgradeBlocked}
+					<p class="text-muted mt-4 max-w-xs text-center text-sm" role="status">
+						The app was updated. Close its other tabs or windows to finish loading.
+					</p>
+				{/if}
 			</div>
 		{:else}
 			{@render children()}
