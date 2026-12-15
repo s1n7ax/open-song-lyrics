@@ -69,7 +69,7 @@
 					</div>
 				{/if}
 			</div>
-			<p class="text-muted text-sm">{playlist.songs.length} songs · drag <GripVertical class="inline h-3.5 w-3.5" /> to reorder</p>
+			<p class="text-muted text-sm">{playlist.songs.length} songs · drag the handle to reorder</p>
 		{/if}
 	</div>
 	{#if playlist}
