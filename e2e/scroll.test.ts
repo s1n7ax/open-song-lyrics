@@ -203,6 +203,10 @@ test('clicking outside the lyrics popup closes it on a big screen', async ({ pag
 	test.skip(isMobile, 'On a phone the popup fills the screen; there is no outside to click.');
 	const dialog = await openLongestSong(page);
 	const box = (await dialog.boundingBox())!;
-	await page.mouse.click(box.x / 2, box.y + box.height / 2);
-	await expect(dialog).toBeHidden();
+	// The dialog library ignores outside clicks for the first 100ms after opening, so click
+	// again while the popup is still open. Once it closes, nothing more is clicked.
+	await expect(async () => {
+		if (await dialog.isVisible()) await page.mouse.click(box.x / 2, box.y + box.height / 2);
+		await expect(dialog).toBeHidden({ timeout: 1_000 });
+	}).toPass({ timeout: 5_000 });
 });
