@@ -89,7 +89,7 @@ The screen listing every artist, narrowed by a name filter, from which an artist
 _Avoid_: Artist page (for the list), artists menu
 
 **Search switch**:
-The control at the top of song search and artist search that flips between them in one tap, carrying the typed text across.
+The control at the top of the main screen that flips between song search, artist search and the playlists in one tap, carrying the typed text between the two searches.
 _Avoid_: Tabs, mode toggle
 
 **Playlist**:
@@ -105,5 +105,5 @@ The file a user exports their playlists to, and imports again to restore them or
 _Avoid_: Backup (for the file), export (for the file)
 
 **Unavailable song**:
-A song saved in a playlist that the downloaded corpus no longer has. It stays in the playlist, marked "no longer available", until the user removes it.
+A song saved in a playlist that the downloaded corpus no longer has: no song in it has the same Sinhala title and artists. It stays in the playlist, marked "no longer available", until the user removes it.
 _Avoid_: Missing song (that is a lyrics request), deleted song
