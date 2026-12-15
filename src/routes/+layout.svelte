@@ -25,7 +25,7 @@
 
 <div class="grid h-full w-full grid-cols-1 grid-rows-1 justify-items-center">
 	<div
-		class="grid w-full max-w-2xl grid-rows-[auto_1fr] gap-4 overflow-hidden px-4 pt-3 sm:px-6 sm:pt-6"
+		class="grid w-full max-w-2xl grid-rows-[auto_minmax(0,1fr)] gap-4 overflow-hidden px-4 pt-3 sm:px-6 sm:pt-6"
 	>
 		<header class="border-ink flex items-center gap-3 border-b-2 pb-2">
 			<a href="/" class="font-book text-ink flex-1 text-2xl leading-tight font-bold sm:text-3xl">

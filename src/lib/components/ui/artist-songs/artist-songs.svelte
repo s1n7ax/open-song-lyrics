@@ -10,7 +10,7 @@
 	let pictureShown = $state(false);
 </script>
 
-<div class="grid h-full min-w-0 grid-rows-[auto_1fr] gap-3">
+<div class="grid h-full min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
 	<div class="grid gap-2">
 		<a
 			href={ARTISTS_HASH}
