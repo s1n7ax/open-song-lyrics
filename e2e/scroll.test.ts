@@ -174,12 +174,19 @@ test('the lyrics popup scrolls a long song', async ({ page, isMobile }) => {
 	const viewport = dialog.locator(VIEWPORT);
 	const close = dialog.getByRole('button', { name: 'Close', exact: true });
 
-	// One close button, the ✕, and no Copy button (issue #22).
-	await expect(dialog.getByRole('button')).toHaveCount(1);
+	// One close button, the ✕, and no Copy button (issue #22). Beside it: Favorite and Add to
+	// playlist, which stay put while the lyrics scroll.
+	const corner = [
+		close,
+		dialog.getByRole('button', { name: 'Favorite' }),
+		dialog.getByRole('button', { name: 'Add to playlist' })
+	];
+	await expect(dialog.getByRole('button')).toHaveCount(corner.length);
+	await expect(dialog.getByRole('button', { name: /close/i })).toHaveCount(1);
 	await expect(dialog.getByRole('button', { name: 'Copy' })).toHaveCount(0);
 
-	await expectScrolls(page, isMobile, viewport, [close], dialog.locator('p').last());
-	await expect(close).toBeInViewport({ ratio: 1 });
+	await expectScrolls(page, isMobile, viewport, corner, dialog.locator('p').last());
+	for (const button of corner) await expect(button).toBeInViewport({ ratio: 1 });
 
 	// No bar is left below the lyrics: they run to the popup's bottom edge.
 	const dialogBox = (await dialog.boundingBox())!;
