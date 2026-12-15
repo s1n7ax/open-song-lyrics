@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { Song } from '../../../../state/songs.svelte';
-	import { FAVORITES_ID, nameProblem, playlistSongCount } from '$lib/playlists/playlists';
+	import { nameProblem, playlistSongCount } from '$lib/playlists/playlists';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
-	import { Check, Heart, ListMusic, Plus, X } from '@lucide/svelte';
+	import { Check, Plus, X } from '@lucide/svelte';
+	import PlaylistIcon from '$lib/components/ui/playlist-icon/playlist-icon.svelte';
 	import { onMount } from 'svelte';
 
 	/** A sheet over the lyrics: tick the playlists that hold the song, or make a new one for it. */
@@ -73,13 +74,7 @@
 						>
 							{#if on}<Check class="h-4 w-4" />{/if}
 						</span>
-						<span class="shrink-0 {playlist.id === FAVORITES_ID ? 'text-margin' : 'text-violet'}">
-							{#if playlist.id === FAVORITES_ID}
-								<Heart class="h-4 w-4 fill-current" />
-							{:else}
-								<ListMusic class="h-4 w-4" />
-							{/if}
-						</span>
+						<span class="shrink-0"><PlaylistIcon id={playlist.id} class="h-4 w-4" /></span>
 						<span class="min-w-0 flex-1 truncate">{playlist.name}</span>
 						<span class="text-muted shrink-0 text-sm">{playlistSongCount(playlist)}</span>
 					</button>

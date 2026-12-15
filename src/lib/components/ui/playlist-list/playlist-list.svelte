@@ -8,7 +8,8 @@
 		PlaylistFileError
 	} from '$lib/playlists/playlists';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
-	import { ChevronRight, Download, Heart, ListMusic, Plus, Upload } from '@lucide/svelte';
+	import { ChevronRight, Download, Plus, Upload } from '@lucide/svelte';
+	import PlaylistIcon from '$lib/components/ui/playlist-icon/playlist-icon.svelte';
 
 	let newName = $state('');
 	let problem = $state<string | null>(null);
@@ -49,14 +50,10 @@
 						<span
 							class="grid h-10 w-10 shrink-0 place-items-center rounded-lg {playlist.id ===
 							FAVORITES_ID
-								? 'bg-margin/10 text-margin'
-								: 'bg-violet/10 text-violet'}"
+								? 'bg-margin/10'
+								: 'bg-violet/10'}"
 						>
-							{#if playlist.id === FAVORITES_ID}
-								<Heart class="h-5 w-5 fill-current" />
-							{:else}
-								<ListMusic class="h-5 w-5" />
-							{/if}
+							<PlaylistIcon id={playlist.id} />
 						</span>
 						<span class="grid min-w-0 flex-1">
 							<span class="truncate font-medium">{playlist.name}</span>
