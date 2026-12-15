@@ -160,17 +160,49 @@ test("an artist's page scrolls their songs", async ({ page, isMobile }) => {
 	);
 });
 
-test('the lyrics popup scrolls a long song', async ({ page, isMobile }) => {
+/** Opens the longest song's lyrics popup and waits for its title. */
+async function openLongestSong(page: Page) {
 	await page.getByLabel('Search songs, artists or lyrics').fill(longestSong.track_name_si);
 	await page.getByRole('heading', { name: longestSong.track_name_si, exact: true }).first().click();
-
 	const dialog = page.getByRole('alertdialog');
-	const viewport = dialog.locator(VIEWPORT);
-	const buttons = [
-		dialog.getByRole('button', { name: 'Copy', exact: true }),
-		dialog.getByRole('button', { name: 'Close', exact: true }).last()
-	];
 	await expect(dialog.getByRole('heading', { name: longestSong.track_name_si })).toBeVisible();
-	await expectScrolls(page, isMobile, viewport, buttons, dialog.locator('p').last());
-	for (const button of buttons) await expect(button).toBeInViewport({ ratio: 1 });
+	return dialog;
+}
+
+test('the lyrics popup scrolls a long song', async ({ page, isMobile }) => {
+	const dialog = await openLongestSong(page);
+	const viewport = dialog.locator(VIEWPORT);
+
+	// One close button, the ✕, and no Copy button (issue #22).
+	await expect(dialog.getByRole('button')).toHaveCount(1);
+	const close = dialog.getByRole('button', { name: 'Close', exact: true });
+	await expect(dialog.getByRole('button', { name: 'Copy' })).toHaveCount(0);
+
+	await expectScrolls(page, isMobile, viewport, [close], dialog.locator('p').last());
+	await expect(close).toBeInViewport({ ratio: 1 });
+
+	// No bar is left below the lyrics: they run to the popup's bottom edge.
+	const dialogBox = (await dialog.boundingBox())!;
+	const viewportBox = (await viewport.boundingBox())!;
+	expect(viewportBox.y + viewportBox.height).toBeCloseTo(dialogBox.y + dialogBox.height, 0);
+});
+
+test('the ✕ closes the lyrics popup', async ({ page }) => {
+	const dialog = await openLongestSong(page);
+	await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+	await expect(dialog).toBeHidden();
+});
+
+test('Escape closes the lyrics popup', async ({ page }) => {
+	const dialog = await openLongestSong(page);
+	await page.keyboard.press('Escape');
+	await expect(dialog).toBeHidden();
+});
+
+test('clicking outside the lyrics popup closes it on a big screen', async ({ page, isMobile }) => {
+	test.skip(isMobile, 'On a phone the popup fills the screen; there is no outside to click.');
+	const dialog = await openLongestSong(page);
+	const box = (await dialog.boundingBox())!;
+	await page.mouse.click(box.x / 2, box.y + box.height / 2);
+	await expect(dialog).toBeHidden();
 });
