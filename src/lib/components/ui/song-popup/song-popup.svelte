@@ -8,30 +8,16 @@
 	import type { Song } from '../../../../state/songs.svelte';
 	import { ScrollArea } from '../scroll-area';
 	import * as AlertDialog from '$lib/components/ui/alert-dialog';
-	import { Copy, X, Heart, ListPlus } from '@lucide/svelte';
-	import { playlistState, FAVORITES_ID } from '$lib/playlists/playlists.svelte';
-	import PlaylistPicker from '$lib/components/ui/playlist-picker/playlist-picker.svelte';
+	import { X } from '@lucide/svelte';
 	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
 	import { artistHash } from '$lib/utils/artists';
 
 	let { open, onClose, song }: Props = $props();
-	let pickerOpen = $state(false);
-	const isFavorite = $derived(playlistState.has(FAVORITES_ID, song));
-
-	const copyLyrics = async () => {
-		const lyricsText = song.lyrics.map((section) => section.join('\n')).join('\n\n');
-
-		try {
-			await navigator.clipboard.writeText(lyricsText);
-		} catch (err) {
-			console.error('Failed to copy lyrics:', err);
-		}
-	};
 </script>
 
 <AlertDialog.Root bind:open onOpenChange={onClose} closeOnOutsideClick={true}>
 	<AlertDialog.Content
-		class="grid h-svh max-w-2xl grid-rows-[1fr_auto] gap-0 overflow-hidden border-0 p-0 sm:h-[92svh] sm:rounded-xl"
+		class="grid h-svh max-w-2xl grid-rows-1 gap-0 overflow-hidden border-0 p-0 sm:h-[92svh] sm:rounded-xl"
 	>
 		<AlertDialog.Cancel
 			class="text-muted hover:bg-hairline hover:text-ink absolute top-3 right-3 z-10 m-0 h-9 w-9 rounded-full border-0 bg-white/90 p-0"
@@ -74,26 +60,5 @@
 				{/each}
 			</div>
 		</ScrollArea>
-		<footer class="border-hairline flex items-center gap-2 border-t bg-white px-4 py-3">
-			<button
-				onclick={() => playlistState.toggle(FAVORITES_ID, song)}
-				class="btn {isFavorite ? 'btn-secondary' : 'btn-outline'}"
-				aria-pressed={isFavorite}
-				title={isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
-			>
-				<Heart class="h-4 w-4 {isFavorite ? 'fill-current' : ''}" />
-				Favorite
-			</button>
-			<button onclick={() => (pickerOpen = true)} class="btn btn-outline" title="Add to playlist">
-				<ListPlus class="h-4 w-4" />
-				<span class="hidden sm:inline">Playlist</span>
-			</button>
-			<span class="flex-1"></span>
-			<button onclick={copyLyrics} class="btn btn-ghost" title="Copy lyrics">
-				<Copy class="h-4 w-4" />
-			</button>
-			<AlertDialog.Cancel class="btn btn-primary m-0">Close</AlertDialog.Cancel>
-		</footer>
-		{#if pickerOpen}<PlaylistPicker {song} onClose={() => (pickerOpen = false)} />{/if}
 	</AlertDialog.Content>
 </AlertDialog.Root>
