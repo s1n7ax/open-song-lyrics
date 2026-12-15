@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { ARTISTS_HASH } from '$lib/utils/artists';
-	import { Music, Users } from '@lucide/svelte';
+	import { PLAYLISTS_HASH } from '$lib/playlists/playlists';
+	import { ListMusic, Music, Users } from '@lucide/svelte';
 
-	const { current }: { current: 'songs' | 'artists' } = $props();
+	type Target = 'songs' | 'artists' | 'playlists';
+	const { current }: { current: Target } = $props();
 </script>
 
-{#snippet link(target: 'songs' | 'artists', href: string, label: string, Icon: typeof Music)}
+{#snippet link(target: Target, href: string, label: string, Icon: typeof Music)}
 	<a
 		{href}
 		class="flex items-center justify-center gap-2 rounded-lg py-2 font-medium transition-colors {current ===
@@ -19,7 +21,8 @@
 	</a>
 {/snippet}
 
-<nav class="bg-hairline grid grid-cols-2 gap-1 rounded-xl p-1" aria-label="Search">
+<nav class="bg-hairline grid grid-cols-3 gap-1 rounded-xl p-1" aria-label="Search">
 	{@render link('songs', '/', 'Songs', Music)}
 	{@render link('artists', ARTISTS_HASH, 'Artists', Users)}
+	{@render link('playlists', PLAYLISTS_HASH, 'Playlists', ListMusic)}
 </nav>
