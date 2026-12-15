@@ -82,6 +82,17 @@ async function expectScrolls(
 	await expect(viewport).toBeVisible();
 	// A late font swap would reflow the header and look like it moved.
 	await page.evaluate(() => document.fonts.ready);
+
+	// So would a popup still sliding in (its open transition is a Web Animation).
+	await page.evaluate(() =>
+		Promise.all(
+			document
+				.getAnimations()
+				.filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+				.map((animation) => animation.finished)
+		)
+	);
+
 	const before = await positions(fixed);
 	expect(await scrollTop(viewport)).toBe(0);
 
