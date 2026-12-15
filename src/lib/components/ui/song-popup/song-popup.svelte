@@ -8,23 +8,59 @@
 	import type { Song } from '../../../../state/songs.svelte';
 	import { ScrollArea } from '../scroll-area';
 	import * as AlertDialog from '$lib/components/ui/alert-dialog';
-	import { X } from '@lucide/svelte';
+	import { Heart, ListPlus, X } from '@lucide/svelte';
 	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
+	import PlaylistPicker from '$lib/components/ui/playlist-picker/playlist-picker.svelte';
 	import { artistHash } from '$lib/utils/artists';
+	import { FAVORITES_ID } from '$lib/playlists/playlists';
+	import { playlistState } from '$lib/playlists/playlist-state.svelte';
 
 	let { open, onClose, song }: Props = $props();
+	let pickerOpen = $state(false);
+	const isFavorite = $derived(playlistState.has(FAVORITES_ID, song));
+
+	// A song opened next starts with the playlist sheet shut.
+	$effect(() => {
+		if (!open) pickerOpen = false;
+	});
+
+	const corner =
+		'grid h-9 w-9 place-items-center rounded-full bg-white/90 transition-colors hover:bg-hairline';
 </script>
 
 <AlertDialog.Root bind:open onOpenChange={onClose} closeOnOutsideClick={true}>
 	<AlertDialog.Content
 		class="grid h-svh max-w-2xl grid-rows-1 gap-0 overflow-hidden border-0 p-0 sm:h-[92svh] sm:rounded-xl"
 	>
-		<AlertDialog.Cancel
-			class="text-muted hover:bg-hairline hover:text-ink absolute top-3 right-3 z-10 m-0 h-9 w-9 rounded-full border-0 bg-white/90 p-0"
-			aria-label="Close"><X class="h-5 w-5" /></AlertDialog.Cancel
-		>
+		<!-- Saving sits by the ✕, so it stays in reach however far the lyrics are scrolled. -->
+		<div class="absolute top-3 right-3 z-10 flex items-center gap-1">
+			<button
+				type="button"
+				class="{corner} {isFavorite ? 'text-margin' : 'text-muted hover:text-ink'}"
+				aria-label="Favorite"
+				aria-pressed={isFavorite}
+				title={isFavorite ? 'In Favorites: tap to remove' : 'Add to Favorites'}
+				onclick={() => playlistState.toggle(FAVORITES_ID, song)}
+			>
+				<Heart class="h-5 w-5 {isFavorite ? 'fill-current' : ''}" />
+			</button>
+			<button
+				type="button"
+				class="{corner} text-muted hover:text-ink"
+				aria-label="Add to playlist"
+				aria-haspopup="dialog"
+				title="Add to playlist"
+				onclick={() => (pickerOpen = true)}
+			>
+				<ListPlus class="h-5 w-5" />
+			</button>
+			<AlertDialog.Cancel
+				class="{corner} text-muted hover:text-ink m-0 border-0 p-0"
+				aria-label="Close"><X class="h-5 w-5" /></AlertDialog.Cancel
+			>
+		</div>
 		<ScrollArea class="notebook-margin">
-			<header class="grid gap-1 pt-6 pr-12 pb-4">
+			<header class="grid gap-1 pt-14 pr-4 pb-4 sm:pt-6 sm:pr-36">
 				<h2 class="font-book text-ink text-3xl leading-tight font-bold break-words sm:text-4xl">
 					{song.track_name_si}
 				</h2>
@@ -60,5 +96,6 @@
 				{/each}
 			</div>
 		</ScrollArea>
+		{#if pickerOpen}<PlaylistPicker {song} onClose={() => (pickerOpen = false)} />{/if}
 	</AlertDialog.Content>
 </AlertDialog.Root>

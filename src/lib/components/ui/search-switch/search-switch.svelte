@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ARTISTS_HASH } from '$lib/utils/artists';
-	import { Music, Users, ListMusic } from '@lucide/svelte';
+	import { PLAYLISTS_HASH } from '$lib/playlists/playlists';
+	import { ListMusic, Music, Users } from '@lucide/svelte';
 
 	type Target = 'songs' | 'artists' | 'playlists';
 	const { current }: { current: Target } = $props();
@@ -23,5 +24,5 @@
 <nav class="bg-hairline grid grid-cols-3 gap-1 rounded-xl p-1" aria-label="Search">
 	{@render link('songs', '/', 'Songs', Music)}
 	{@render link('artists', ARTISTS_HASH, 'Artists', Users)}
-	{@render link('playlists', '#playlists', 'Playlists', ListMusic)}
+	{@render link('playlists', PLAYLISTS_HASH, 'Playlists', ListMusic)}
 </nav>

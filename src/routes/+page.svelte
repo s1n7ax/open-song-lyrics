@@ -9,13 +9,14 @@
 	import { songState } from '../state/songs.svelte';
 	import { page } from '$app/stores';
 	import { ARTISTS_HASH, groupArtists, hasArtistLists, parseArtistHash } from '$lib/utils/artists';
+	import { PLAYLISTS_HASH, parsePlaylistHash } from '$lib/playlists/playlists';
 
 	let songs = $derived(songState.songs);
 	let hash = $derived($page.url.hash);
 	let artistName = $derived(parseArtistHash(hash));
 	let isArtistPage = $derived(hash === ARTISTS_HASH || artistName !== null);
-	let playlistId = $derived(hash.startsWith('#playlist=') ? decodeURIComponent(hash.slice(10)) : null);
-	let isPlaylists = $derived(hash === '#playlists' || playlistId !== null);
+	let playlistId = $derived(parsePlaylistHash(hash));
+	let isPlaylists = $derived(hash === PLAYLISTS_HASH || playlistId !== null);
 	let artists = $derived(songs && isArtistPage ? groupArtists(songs) : []);
 </script>
 

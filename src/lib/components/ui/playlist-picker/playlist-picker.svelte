@@ -1,57 +1,104 @@
 <script lang="ts">
-	import { playlistState } from '$lib/playlists/playlists.svelte';
 	import type { Song } from '../../../../state/songs.svelte';
-	import { Check, Heart, Plus, X } from '@lucide/svelte';
+	import { FAVORITES_ID, nameProblem, playlistSongCount } from '$lib/playlists/playlists';
+	import { playlistState } from '$lib/playlists/playlist-state.svelte';
+	import { Check, Heart, ListMusic, Plus, X } from '@lucide/svelte';
+	import { onMount } from 'svelte';
 
+	/** A sheet over the lyrics: tick the playlists that hold the song, or make a new one for it. */
 	const { song, onClose }: { song: Song; onClose: () => void } = $props();
 	let newName = $state('');
+	let problem = $state<string | null>(null);
+	let sheet: HTMLElement;
+
+	onMount(() => sheet.focus());
 
 	const create = async (ev: SubmitEvent) => {
 		ev.preventDefault();
-		if (!newName.trim()) return;
+		problem = nameProblem(newName, playlistState.playlists);
+		if (problem) return;
 		const id = await playlistState.create(newName);
-		await playlistState.toggle(id, song);
+		await playlistState.add(id, song);
 		newName = '';
+	};
+
+	/** Escape shuts this sheet only, not the lyrics under it. */
+	const onKeydown = (ev: KeyboardEvent) => {
+		if (ev.key !== 'Escape') return;
+		ev.stopPropagation();
+		onClose();
 	};
 </script>
 
-<!-- A bottom sheet over the lyrics. -->
-<div class="fixed inset-0 z-[60] grid items-end bg-black/30 sm:place-items-center" role="presentation" onclick={onClose}>
+<div
+	class="absolute inset-0 z-20 grid items-end bg-black/30 sm:place-items-center sm:p-6"
+	role="presentation"
+	onclick={(ev) => {
+		if (ev.target === ev.currentTarget) onClose();
+	}}
+	onkeydown={onKeydown}
+>
 	<div
-		class="grid w-full max-w-2xl gap-3 rounded-t-2xl bg-white p-5 pb-8 shadow-xl sm:rounded-2xl"
+		bind:this={sheet}
+		class="grid max-h-full w-full grid-rows-[auto_minmax(0,1fr)_auto] gap-3 rounded-t-2xl bg-white p-5 pb-8 shadow-xl outline-none sm:max-w-md sm:rounded-2xl sm:pb-5"
 		role="dialog"
+		aria-modal="true"
 		aria-label="Add to playlist"
 		tabindex="-1"
-		onclick={(e) => e.stopPropagation()}
-		onkeydown={() => {}}
 	>
-		<div class="flex items-center justify-between">
-			<h3 class="text-lg font-bold">Add to playlist</h3>
-			<button class="btn btn-ghost btn-circle btn-sm" onclick={onClose} aria-label="Close"><X class="h-5 w-5" /></button>
+		<div class="flex items-center justify-between gap-2">
+			<h3 class="font-book text-2xl font-bold">Add to playlist</h3>
+			<button
+				type="button"
+				class="btn btn-ghost btn-circle btn-sm"
+				onclick={onClose}
+				aria-label="Done"><X class="h-5 w-5" /></button
+			>
 		</div>
-		<ul class="grid max-h-[50svh] gap-1 overflow-y-auto">
-			{#each playlistState.playlists as p (p.id)}
-				{@const on = playlistState.has(p.id, song)}
+		<ul class="-mx-2 grid content-start gap-0.5 overflow-y-auto">
+			{#each playlistState.playlists as playlist (playlist.id)}
+				{@const on = playlistState.has(playlist.id, song)}
 				<li>
 					<button
-						class="hover:bg-paper flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left"
-						onclick={() => playlistState.toggle(p.id, song)}
+						type="button"
+						role="checkbox"
+						aria-checked={on}
+						class="hover:bg-paper flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left"
+						onclick={() => playlistState.toggle(playlist.id, song)}
 					>
 						<span
-							class="grid h-6 w-6 place-items-center rounded-md border-2 {on
+							class="grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 {on
 								? 'border-violet bg-violet text-white'
-								: 'border-hairline'}">{#if on}<Check class="h-4 w-4" />{/if}</span
+								: 'border-rule'}"
 						>
-						{#if p.id === 'favorites'}<Heart class="text-margin h-4 w-4" />{/if}
-						<span class="flex-1">{p.name}</span>
-						<span class="text-muted text-sm">{p.songs.length}</span>
+							{#if on}<Check class="h-4 w-4" />{/if}
+						</span>
+						<span class="shrink-0 {playlist.id === FAVORITES_ID ? 'text-margin' : 'text-violet'}">
+							{#if playlist.id === FAVORITES_ID}
+								<Heart class="h-4 w-4 fill-current" />
+							{:else}
+								<ListMusic class="h-4 w-4" />
+							{/if}
+						</span>
+						<span class="min-w-0 flex-1 truncate">{playlist.name}</span>
+						<span class="text-muted shrink-0 text-sm">{playlistSongCount(playlist)}</span>
 					</button>
 				</li>
 			{/each}
 		</ul>
-		<form class="flex gap-2" onsubmit={create}>
-			<input class="input flex-1" placeholder="New playlist name" bind:value={newName} />
-			<button class="btn btn-primary" type="submit"><Plus class="h-4 w-4" />Create</button>
+		<form class="grid gap-1" onsubmit={create}>
+			<div class="flex gap-2">
+				<input
+					class="input min-w-0 flex-1 text-base"
+					placeholder="New playlist name"
+					aria-label="New playlist name"
+					maxlength="100"
+					bind:value={newName}
+					oninput={() => (problem = null)}
+				/>
+				<button class="btn btn-primary" type="submit"><Plus class="h-4 w-4" />Create</button>
+			</div>
+			{#if problem}<p class="text-error text-sm" role="alert">{problem}</p>{/if}
 		</form>
 	</div>
 </div>
