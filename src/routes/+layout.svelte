@@ -6,6 +6,7 @@
 	import { songState } from '../state/songs.svelte';
 	import Spinner from '$lib/components/ui/spinner/spinner.svelte';
 	import { SongDao } from '$lib/dao/song-dao';
+	import { playlistState } from '$lib/playlists/playlists.svelte';
 	import { RefreshCcw, MoreVertical } from '@lucide/svelte';
 
 	let { children } = $props();
@@ -14,6 +15,7 @@
 	const closeMenu = () => (document.activeElement as HTMLElement | null)?.blur();
 
 	onMount(async () => {
+		await playlistState.load();
 		const songDao = new SongDao();
 		const songs = await songDao.find();
 		if (songs) {
