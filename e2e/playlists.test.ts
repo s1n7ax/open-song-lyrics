@@ -24,6 +24,12 @@ test.beforeEach(async ({ page }) => {
 	await expect(page.getByLabel('Search songs, artists or lyrics')).toBeVisible({ timeout: 60_000 });
 });
 
+/** Reloads the page and waits until it has read the songs back from the browser's database. */
+async function reload(page: Page) {
+	await page.reload();
+	await expect(page.getByRole('navigation', { name: 'Search' })).toBeVisible({ timeout: 30_000 });
+}
+
 /** Opens a song's lyrics from song search. */
 async function openSong(page: Page, title: string) {
 	await page.goto('/');
@@ -81,7 +87,7 @@ test('Favorite is one tap on the lyrics, and a second tap removes it', async ({ 
 	await favorite.click();
 	await expect(favorite).toHaveAttribute('aria-pressed', 'true');
 
-	await page.reload();
+	await reload(page);
 	await openPlaylists(page);
 	await expect(page.getByRole('link', { name: /^Favorites/ })).toContainText('1 song');
 
@@ -137,7 +143,7 @@ test('songs saved and arranged in a playlist stay, through reloads and Refresh S
 	await page.keyboard.press('ArrowUp');
 	await expect(playlistTitles(page)).toHaveText([first, third, second]);
 
-	await page.reload();
+	await reload(page);
 	await expect(playlistTitles(page)).toHaveText([first, third, second]);
 
 	await refreshSongs(page);
@@ -261,7 +267,7 @@ test('playlists export to a file and import again, adding and losing nothing', a
 				};
 			})
 	);
-	await page.reload();
+	await reload(page);
 	await expect(page.getByRole('link', { name: /songs?$/ })).toHaveText([/Favorites\s*0 songs/]);
 	await page.getByLabel('Playlist file').setInputFiles(file);
 	await expect(page.getByRole('status')).toHaveText(/Imported/);
@@ -283,13 +289,13 @@ test('playlists export to a file and import again, adding and losing nothing', a
 test('saving works offline, and playlists are there after reopening offline', async ({ page }) => {
 	// The service worker keeps the app once it has served it, so it opens without a network.
 	await page.evaluate(() => navigator.serviceWorker.ready);
-	await page.reload();
+	await reload(page);
 	await expect(page.getByLabel('Search songs, artists or lyrics')).toBeVisible();
 	await page.context().setOffline(true);
 	await addToPlaylist(page, first, 'Offline', true);
 	await (await openSong(page, second)).getByRole('button', { name: 'Favorite' }).click();
 
-	await page.reload();
+	await reload(page);
 	await openPlaylists(page);
 	await expect(page.getByRole('link', { name: /songs?$/ })).toHaveText([
 		/Favorites\s*1 song/,

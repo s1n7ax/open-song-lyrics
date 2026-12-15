@@ -77,10 +77,11 @@
 		await playlistState.rename(id, newName);
 		renaming = false;
 	};
-	// Leave the page first, so neither it nor the closing dialog shows the playlist gone.
-	const remove = async () => {
-		await goto(PLAYLISTS_HASH);
-		await playlistState.delete(id);
+	// Leave the page in the same update, so neither it nor the closing dialog shows the
+	// playlist gone.
+	const remove = () => {
+		goto(PLAYLISTS_HASH);
+		return playlistState.delete(id);
 	};
 </script>
 
