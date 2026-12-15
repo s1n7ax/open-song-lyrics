@@ -178,14 +178,15 @@ test('a playlist can be renamed and deleted; Favorites cannot', async ({ page })
 
 	await openPlaylist(page, 'Party');
 	await page.getByRole('button', { name: 'Rename' }).click();
-	const rename = page.getByRole('alertdialog');
+	const rename = page.getByRole('alertdialog', { name: 'Rename playlist' });
 	await rename.getByLabel('Name').fill('Birthday');
 	await rename.getByRole('button', { name: 'Save' }).click();
+	await expect(rename).toBeHidden();
 	await expect(page.getByRole('heading', { name: 'Birthday', exact: true })).toBeVisible();
 
 	await page.getByRole('button', { name: 'Delete' }).click();
-	const confirm = page.getByRole('alertdialog');
-	await expect(confirm).toContainText('Delete this playlist?');
+	const confirm = page.getByRole('alertdialog', { name: 'Delete this playlist?' });
+	await expect(confirm).toBeVisible();
 	await confirm.getByRole('button', { name: 'Cancel' }).click();
 	await expect(confirm).toBeHidden();
 	await expect(page.getByRole('heading', { name: 'Birthday', exact: true })).toBeVisible();
