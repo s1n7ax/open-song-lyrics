@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	// `card` pictures overlap on a duet; the white ring keeps them apart.
+	// `card` pictures overlap side by side on a duet; the white ring keeps them apart.
 	const BOXES = {
 		card: 'h-12 w-12 rounded-full text-base ring-2 ring-white',
 		small: 'h-10 w-10 rounded-full text-base',

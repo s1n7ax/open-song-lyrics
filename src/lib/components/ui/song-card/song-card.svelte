@@ -25,51 +25,54 @@
 	};
 </script>
 
+<!-- Pictures sit beside the title only; the lyrics always span the card, whatever the artists. -->
 <article
-	class="border-hairline hover:border-violet/50 flex gap-3 rounded-xl border bg-white px-4 pt-3 pb-3.5 transition-colors"
+	class="border-hairline hover:border-violet/50 grid grid-cols-1 gap-1 rounded-xl border bg-white px-4 pt-3 pb-3.5 transition-colors"
 >
-	{#if artists.length}
-		<div class="flex shrink-0 flex-col pt-1">
-			{#each artists as artist, i}
-				<!-- The name next to it is the same link for the keyboard and screen readers. -->
-				<button
-					type="button"
-					class="rounded-full {i > 0 ? '-mt-3' : ''}"
-					tabindex="-1"
-					aria-hidden="true"
-					onclick={(ev) => openArtist(ev, artist.name_si)}
-					><ArtistPicture {artist} size="card" /></button
-				>
-			{/each}
-		</div>
-	{/if}
-	<div class="grid min-w-0 flex-1 grid-cols-1 gap-1">
-		<div class="min-w-0">
-			<h3 class="font-book text-ink text-xl leading-snug font-bold break-words">
-				{song.track_name_si}
-			</h3>
-			{#if song.track_name_en}
-				<p class="text-muted truncate text-sm leading-6">{song.track_name_en}</p>
-			{/if}
-		</div>
+	<div class="flex min-w-0 items-start gap-3">
 		{#if artists.length}
-			<p class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm">
-				{#if exceptArtist}<span class="text-muted">with</span>{/if}
-				{#each artists as artist}
+			<div class="flex shrink-0 pt-1">
+				{#each artists as artist, i}
+					<!-- The name below is the same link for the keyboard and screen readers. -->
 					<button
 						type="button"
-						class="font-book text-violet decoration-violet/30 hover:decoration-violet text-base font-bold underline underline-offset-4"
-						onclick={(ev) => openArtist(ev, artist.name_si)}>{artist.name_si}</button
+						class="rounded-full {i > 0 ? '-ml-4' : ''}"
+						tabindex="-1"
+						aria-hidden="true"
+						onclick={(ev) => openArtist(ev, artist.name_si)}
+						><ArtistPicture {artist} size="card" /></button
 					>
-				{/each}
-			</p>
-		{/if}
-		{#if lines.length}
-			<div class="border-margin font-book text-ink/80 mt-1.5 border-l-2 pl-3 text-[1.0625rem]">
-				{#each lines as line}
-					<p class="truncate leading-[1.75]">{line}</p>
 				{/each}
 			</div>
 		{/if}
+		<div class="grid min-w-0 flex-1 grid-cols-1 gap-1">
+			<div class="min-w-0">
+				<h3 class="font-book text-ink text-xl leading-snug font-bold break-words">
+					{song.track_name_si}
+				</h3>
+				{#if song.track_name_en}
+					<p class="text-muted truncate text-sm leading-6">{song.track_name_en}</p>
+				{/if}
+			</div>
+			{#if artists.length}
+				<p class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm">
+					{#if exceptArtist}<span class="text-muted">with</span>{/if}
+					{#each artists as artist}
+						<button
+							type="button"
+							class="font-book text-violet decoration-violet/30 hover:decoration-violet text-base font-bold underline underline-offset-4"
+							onclick={(ev) => openArtist(ev, artist.name_si)}>{artist.name_si}</button
+						>
+					{/each}
+				</p>
+			{/if}
+		</div>
 	</div>
+	{#if lines.length}
+		<div class="border-margin font-book text-ink/80 mt-1.5 border-l-2 pl-3 text-[1.0625rem]">
+			{#each lines as line}
+				<p class="truncate leading-[1.75]">{line}</p>
+			{/each}
+		</div>
+	{/if}
 </article>
