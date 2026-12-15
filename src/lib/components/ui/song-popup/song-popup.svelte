@@ -8,26 +8,16 @@
 	import type { Song } from '../../../../state/songs.svelte';
 	import { ScrollArea } from '../scroll-area';
 	import * as AlertDialog from '$lib/components/ui/alert-dialog';
-	import { Copy, X } from '@lucide/svelte';
+	import { X } from '@lucide/svelte';
 	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
 	import { artistHash } from '$lib/utils/artists';
 
 	let { open, onClose, song }: Props = $props();
-
-	const copyLyrics = async () => {
-		const lyricsText = song.lyrics.map((section) => section.join('\n')).join('\n\n');
-
-		try {
-			await navigator.clipboard.writeText(lyricsText);
-		} catch (err) {
-			console.error('Failed to copy lyrics:', err);
-		}
-	};
 </script>
 
 <AlertDialog.Root bind:open onOpenChange={onClose} closeOnOutsideClick={true}>
 	<AlertDialog.Content
-		class="grid h-svh max-w-2xl grid-rows-[1fr_auto] gap-0 overflow-hidden border-0 p-0 sm:h-[92svh] sm:rounded-xl"
+		class="grid h-svh max-w-2xl grid-rows-1 gap-0 overflow-hidden border-0 p-0 sm:h-[92svh] sm:rounded-xl"
 	>
 		<AlertDialog.Cancel
 			class="text-muted hover:bg-hairline hover:text-ink absolute top-3 right-3 z-10 m-0 h-9 w-9 rounded-full border-0 bg-white/90 p-0"
@@ -70,12 +60,5 @@
 				{/each}
 			</div>
 		</ScrollArea>
-		<footer class="border-hairline flex justify-end gap-2 border-t bg-white px-4 py-3">
-			<button onclick={copyLyrics} class="btn btn-outline" title="Copy lyrics">
-				<Copy class="h-4 w-4" />
-				Copy
-			</button>
-			<AlertDialog.Cancel class="btn btn-primary m-0">Close</AlertDialog.Cancel>
-		</footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>
