@@ -4,6 +4,8 @@
 	import ArtistList from '$lib/components/ui/artist-list/artist-list.svelte';
 	import ArtistSongs from '$lib/components/ui/artist-songs/artist-songs.svelte';
 	import SearchSwitch from '$lib/components/ui/search-switch/search-switch.svelte';
+	import PlaylistList from '$lib/components/ui/playlist-list/playlist-list.svelte';
+	import PlaylistSongs from '$lib/components/ui/playlist-songs/playlist-songs.svelte';
 	import { songState } from '../state/songs.svelte';
 	import { page } from '$app/stores';
 	import { ARTISTS_HASH, groupArtists, hasArtistLists, parseArtistHash } from '$lib/utils/artists';
@@ -12,6 +14,8 @@
 	let hash = $derived($page.url.hash);
 	let artistName = $derived(parseArtistHash(hash));
 	let isArtistPage = $derived(hash === ARTISTS_HASH || artistName !== null);
+	let playlistId = $derived(hash.startsWith('#playlist=') ? decodeURIComponent(hash.slice(10)) : null);
+	let isPlaylists = $derived(hash === '#playlists' || playlistId !== null);
 	let artists = $derived(songs && isArtistPage ? groupArtists(songs) : []);
 </script>
 
@@ -19,8 +23,12 @@
 	{#if !songs || hash === '#download'}
 		<SongDownloader />
 	{:else}
-		<SearchSwitch current={isArtistPage ? 'artists' : 'songs'} />
-		{#if isArtistPage && !hasArtistLists(songs)}
+		<SearchSwitch current={isPlaylists ? 'playlists' : isArtistPage ? 'artists' : 'songs'} />
+		{#if playlistId !== null}
+			<PlaylistSongs id={playlistId} {songs} />
+		{:else if isPlaylists}
+			<PlaylistList />
+		{:else if isArtistPage && !hasArtistLists(songs)}
 			<div
 				class="border-hairline grid justify-items-start gap-3 self-start rounded-xl border bg-white p-5"
 			>

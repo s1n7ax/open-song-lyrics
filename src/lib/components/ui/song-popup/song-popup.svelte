@@ -8,11 +8,15 @@
 	import type { Song } from '../../../../state/songs.svelte';
 	import { ScrollArea } from '../scroll-area';
 	import * as AlertDialog from '$lib/components/ui/alert-dialog';
-	import { Copy, X } from '@lucide/svelte';
+	import { Copy, X, Heart, ListPlus } from '@lucide/svelte';
+	import { playlistState, FAVORITES_ID } from '$lib/playlists/playlists.svelte';
+	import PlaylistPicker from '$lib/components/ui/playlist-picker/playlist-picker.svelte';
 	import ArtistPicture from '$lib/components/ui/artist-picture/artist-picture.svelte';
 	import { artistHash } from '$lib/utils/artists';
 
 	let { open, onClose, song }: Props = $props();
+	let pickerOpen = $state(false);
+	const isFavorite = $derived(playlistState.has(FAVORITES_ID, song));
 
 	const copyLyrics = async () => {
 		const lyricsText = song.lyrics.map((section) => section.join('\n')).join('\n\n');
@@ -70,12 +74,26 @@
 				{/each}
 			</div>
 		</ScrollArea>
-		<footer class="border-hairline flex justify-end gap-2 border-t bg-white px-4 py-3">
-			<button onclick={copyLyrics} class="btn btn-outline" title="Copy lyrics">
+		<footer class="border-hairline flex items-center gap-2 border-t bg-white px-4 py-3">
+			<button
+				onclick={() => playlistState.toggle(FAVORITES_ID, song)}
+				class="btn {isFavorite ? 'btn-secondary' : 'btn-outline'}"
+				aria-pressed={isFavorite}
+				title={isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
+			>
+				<Heart class="h-4 w-4 {isFavorite ? 'fill-current' : ''}" />
+				Favorite
+			</button>
+			<button onclick={() => (pickerOpen = true)} class="btn btn-outline" title="Add to playlist">
+				<ListPlus class="h-4 w-4" />
+				<span class="hidden sm:inline">Playlist</span>
+			</button>
+			<span class="flex-1"></span>
+			<button onclick={copyLyrics} class="btn btn-ghost" title="Copy lyrics">
 				<Copy class="h-4 w-4" />
-				Copy
 			</button>
 			<AlertDialog.Cancel class="btn btn-primary m-0">Close</AlertDialog.Cancel>
 		</footer>
+		{#if pickerOpen}<PlaylistPicker {song} onClose={() => (pickerOpen = false)} />{/if}
 	</AlertDialog.Content>
 </AlertDialog.Root>
