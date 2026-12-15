@@ -48,7 +48,7 @@
 									class="font-book text-violet flex items-center gap-2 text-lg font-bold hover:underline"
 									onclick={onClose}
 								>
-									<ArtistPicture {artist} />
+									<ArtistPicture {artist} size="medium" />
 									{artist.name_si}
 								</a>
 							</li>
