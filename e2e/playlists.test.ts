@@ -24,15 +24,49 @@ test.beforeEach(async ({ page }) => {
 	await expect(page.getByLabel('Search songs, artists or lyrics')).toBeVisible({ timeout: 60_000 });
 });
 
+/**
+ * Runs a read-write transaction on the `playlists` store in the page and waits until it is
+ * done, emptying the store first if `clear`.
+ */
+const playlistsTransaction = (page: Page, clear = false) =>
+	page.evaluate(
+		(clear) =>
+			new Promise<void>((resolve, reject) => {
+				const open = indexedDB.open('open_lyrics');
+				open.onerror = () => reject(open.error);
+				open.onsuccess = () => {
+					const tx = open.result.transaction('playlists', 'readwrite');
+					if (clear) tx.objectStore('playlists').clear();
+					tx.oncomplete = () => (open.result.close(), resolve());
+					tx.onerror = tx.onabort = () => (open.result.close(), reject(tx.error));
+				};
+			}),
+		clear
+	);
+
+/**
+ * Loads `url`, or reloads the page when there is none, once every playlist change made so far
+ * is in the browser's database. Every page load after the first goes through here.
+ *
+ * The app shows a change at once and writes it a moment later (`PlaylistState.save`), so a page
+ * load right after a tap can drop that write (issue #25). IndexedDB starts read-write
+ * transactions on the same store in the order they were created, across connections too, so an
+ * empty one on `playlists` completes only after the app's pending writes have completed.
+ */
+async function navigate(page: Page, url?: string) {
+	await playlistsTransaction(page);
+	await (url === undefined ? page.reload() : page.goto(url));
+}
+
 /** Reloads the page and waits until it has read the songs back from the browser's database. */
 async function reload(page: Page) {
-	await page.reload();
+	await navigate(page);
 	await expect(page.getByRole('navigation', { name: 'Search' })).toBeVisible({ timeout: 30_000 });
 }
 
 /** Opens a song's lyrics from song search. */
 async function openSong(page: Page, title: string) {
-	await page.goto('/');
+	await navigate(page, '/');
 	await page.getByLabel('Search songs, artists or lyrics').fill(title);
 	await page.getByRole('heading', { name: title, exact: true }).first().click();
 	const dialog = page.getByRole('alertdialog');
@@ -59,7 +93,7 @@ async function addToPlaylist(page: Page, title: string, playlist: string, create
 }
 
 async function openPlaylists(page: Page) {
-	await page.goto('/');
+	await navigate(page, '/');
 	await page.getByRole('link', { name: 'Playlists' }).click();
 }
 
@@ -75,7 +109,7 @@ const playlistTitles = (page: Page) =>
 
 /** Downloads the songs again from the Refresh Songs page. */
 async function refreshSongs(page: Page) {
-	await page.goto('/#download');
+	await navigate(page, '/#download');
 	await page.getByRole('button', { name: 'Download' }).click();
 	await expect(page.getByLabel('Search songs, artists or lyrics')).toBeVisible({ timeout: 60_000 });
 }
@@ -256,18 +290,7 @@ test('playlists export to a file and import again, adding and losing nothing', a
 	]);
 
 	// A browser with no playlists: importing recreates them all, in the same order.
-	await page.evaluate(
-		() =>
-			new Promise<void>((resolve, reject) => {
-				const open = indexedDB.open('open_lyrics');
-				open.onsuccess = () => {
-					const tx = open.result.transaction('playlists', 'readwrite');
-					tx.objectStore('playlists').clear();
-					tx.oncomplete = () => (open.result.close(), resolve());
-					tx.onerror = () => reject(tx.error);
-				};
-			})
-	);
+	await playlistsTransaction(page, true);
 	await reload(page);
 	await expect(page.getByRole('link', { name: /songs?$/ })).toHaveText([/Favorites\s*0 songs/]);
 	await page.getByLabel('Playlist file').setInputFiles(file);
