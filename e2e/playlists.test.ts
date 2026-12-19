@@ -25,6 +25,26 @@ test.beforeEach(async ({ page }) => {
 });
 
 /**
+ * Runs a read-write transaction on the `playlists` store in the page and waits until it is
+ * done, emptying the store first if `clear`.
+ */
+const playlistsTransaction = (page: Page, clear = false) =>
+	page.evaluate(
+		(clear) =>
+			new Promise<void>((resolve, reject) => {
+				const open = indexedDB.open('open_lyrics');
+				open.onerror = () => reject(open.error);
+				open.onsuccess = () => {
+					const tx = open.result.transaction('playlists', 'readwrite');
+					if (clear) tx.objectStore('playlists').clear();
+					tx.oncomplete = () => (open.result.close(), resolve());
+					tx.onerror = tx.onabort = () => (open.result.close(), reject(tx.error));
+				};
+			}),
+		clear
+	);
+
+/**
  * Loads `url`, or reloads the page when there is none, once every playlist change made so far
  * is in the browser's database. Every page load after the first goes through here.
  *
@@ -34,18 +54,7 @@ test.beforeEach(async ({ page }) => {
  * empty one on `playlists` completes only after the app's pending writes have completed.
  */
 async function navigate(page: Page, url?: string) {
-	await page.evaluate(
-		() =>
-			new Promise<void>((resolve, reject) => {
-				const open = indexedDB.open('open_lyrics');
-				open.onerror = () => reject(open.error);
-				open.onsuccess = () => {
-					const tx = open.result.transaction('playlists', 'readwrite');
-					tx.oncomplete = () => (open.result.close(), resolve());
-					tx.onerror = tx.onabort = () => (open.result.close(), reject(tx.error));
-				};
-			})
-	);
+	await playlistsTransaction(page);
 	await (url === undefined ? page.reload() : page.goto(url));
 }
 
@@ -281,18 +290,7 @@ test('playlists export to a file and import again, adding and losing nothing', a
 	]);
 
 	// A browser with no playlists: importing recreates them all, in the same order.
-	await page.evaluate(
-		() =>
-			new Promise<void>((resolve, reject) => {
-				const open = indexedDB.open('open_lyrics');
-				open.onsuccess = () => {
-					const tx = open.result.transaction('playlists', 'readwrite');
-					tx.objectStore('playlists').clear();
-					tx.oncomplete = () => (open.result.close(), resolve());
-					tx.onerror = () => reject(tx.error);
-				};
-			})
-	);
+	await playlistsTransaction(page, true);
 	await reload(page);
 	await expect(page.getByRole('link', { name: /songs?$/ })).toHaveText([/Favorites\s*0 songs/]);
 	await page.getByLabel('Playlist file').setInputFiles(file);
