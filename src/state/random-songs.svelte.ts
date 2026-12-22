@@ -2,7 +2,7 @@ import { pickRandomSongs } from '$lib/utils/random-songs';
 import type { Song } from './songs.svelte';
 
 /** Songs shown for an empty song search. */
-export const RANDOM_SONG_COUNT = 10;
+const RANDOM_SONG_COUNT = 10;
 
 /**
  * The random songs of the empty song search. App-wide, not in the song search component, so the
