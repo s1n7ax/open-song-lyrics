@@ -67514,33 +67514,6 @@
     ]
   },
   {
-    "track_id": 1996,
-    "track_name_en": "Adarey Katawath",
-    "track_name_si": "අදරෙය් කාටවත්",
-    "track_rating": "5",
-    "album_name_en": "B Plus Music, Vol. 2",
-    "album_name_si": "බ ප්ලුස් මුසික්, වෝල්. 2",
-    "artist_name_en": "Dimanka Wellalage",
-    "artist_name_si": "දිමංක වෙල්ලාලගේ",
-    "artists": [
-      { "name_si": "දිමංක වෙල්ලාලගේ", "name_en": "Dimanka Wellalage" }
-    ],
-    "artist_rating": "17",
-    "lyrics": [
-      [
-        "දුක දැනෙන අයුරූ",
-        "නොදැන වස්තු",
-        "ඔබ යන්න ගියේ ඇයි පෙරදා",
-        "ආදරය මැරුණු හේතු කරුණු",
-        "පහදන්න යලි මාව අමතා",
-        "ඔබගෙ සතුටම පැතූ",
-        "පෙම්වතෙකි තනි වුනූ",
-        "නමුදු මියෙනා තුරූ",
-        "ආදරෙයි වස්තු"
-      ]
-    ]
-  },
-  {
     "track_id": 1998,
     "track_name_en": "Me Hitha Langa",
     "track_name_si": "මේ හිත ළඟ",
@@ -67913,29 +67886,6 @@
     ]
   },
   {
-    "track_id": 2008,
-    "track_name_en": "Mathakayan",
-    "track_name_si": "මතකයන්",
-    "track_rating": "7",
-    "album_name_en": "Mathakayan",
-    "album_name_si": "මතකයන්",
-    "artist_name_en": "Dushan Jayathilaka",
-    "artist_name_si": "දුෂාන් ජයතිලක",
-    "artists": [
-      { "name_si": "දුෂාන් ජයතිලක", "name_en": "Dushan Jayathilaka" }
-    ],
-    "artist_rating": "15",
-    "lyrics": [
-      [
-        "මතකයන් අමතක කෙරුවත්",
-        "අමතක වෙන්නේ නෑ",
-        "ඔබ එපා යැයි මට සිතුනත් එපා වෙන්නේ නෑ",
-        "යළි ඒවි යැයි සිත කීවත් ඔබ යළි එන්නේ නෑ",
-        "සිත පුරා ආදරේ කරන්නට මට දැන් කවුරුත් නෑ"
-      ]
-    ]
-  },
-  {
     "track_id": 2009,
     "track_name_en": "Oba dutu e muldine",
     "track_name_si": "ඔබ දුටු ඒ මුල්දිනේ",
@@ -68097,29 +68047,6 @@
         "බුදු බණ ඇසුවාත් නිරන්තරේ.",
         "ගති ගුණ අතින් අපි තවමාත්",
         "වනාන්තරේ වනාන්තරේ"
-      ]
-    ]
-  },
-  {
-    "track_id": 2012,
-    "track_name_en": "Kundumani",
-    "track_name_si": "කුන්දුමනි",
-    "track_rating": "1",
-    "album_name_en": "Kundumani",
-    "album_name_si": "කුන්දුමනි",
-    "artist_name_en": "Freddie Silva",
-    "artist_name_si": "ප්‍රෙඩී සිල්වා",
-    "artists": [
-      { "name_si": "ප්‍රෙඩී සිල්වා", "name_en": "Freddie Silva" }
-    ],
-    "artist_rating": "7",
-    "lyrics": [
-      [
-        "මන්නාරම් පිටි වැල්ලේ මදටිය වැල් ඔංචිල්ලේ කොන්ඩෙ කඩන් හඳට අඩන් සිංදු කියන්නී කුන්ඩුමනී...",
-        "කුන්ඩුමනී කුන්ඩුමනී කුන්ඩුමනී",
-        "නැහැය කරාබුව දෙකනේ කෝඩුක්කන්ද",
-        "මහ සියොලඟ පොට්ටක්.කිලියෙන් හැඩකොට අාස හිතෙනවා",
-        "උළුඳු කොටා තල වේලා තල්පත්"
       ]
     ]
   },

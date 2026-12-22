@@ -7,8 +7,9 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { overlap } from '../song-dedup/dedup.js';
 import { words } from '../song-dedup/text.js';
-import { isCopy, songId } from './plan.js';
+import { isCopy, SHORT_COPY, songId } from './plan.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 /** @param {string} path */
@@ -61,6 +62,8 @@ describe('the fixed lyrics.json', () => {
 		kept.forEach((plan, i) => {
 			if (plan.status !== 'changed')
 				expect(songId(after[i]), `song ${plan.index + 1}`).toBe(plan.id);
+			else if (plan.changes.length === 0)
+				expect(songId(after[i]), `song ${plan.index + 1}`).not.toBe(plan.id);
 		});
 	});
 
@@ -82,6 +85,8 @@ describe('the fixed lyrics.json', () => {
 		});
 		/** @type {string[]} */
 		const copies = [];
+		/** @type {string[]} */
+		const within = [];
 		for (let i = 0; i < after.length; i++) {
 			if (after[i].artists.length === 0 || unresolved.has(ids[i])) continue;
 			const seen = new Set();
@@ -89,11 +94,14 @@ describe('the fixed lyrics.json', () => {
 				for (const j of byWord.get(word) ?? [])
 					if (j > i && !seen.has(j) && !unresolved.has(ids[j])) {
 						seen.add(j);
-						if (isCopy(known[i], known[j]))
-							copies.push(`${after[i].track_name_si} = ${after[j].track_name_si}`);
+						const pair = `${after[i].track_name_si} = ${after[j].track_name_si}`;
+						if (isCopy(known[i], known[j])) copies.push(pair);
+						else if (overlap(known[i], known[j]) >= SHORT_COPY) within.push(pair);
 					}
 		}
 		expect(copies).toEqual([]);
+		// The only song that holds another whole is a medley of two songs, which all stay.
+		expect(within).toEqual(['කුල ගෙදරින් = අඩව්ව කන්දේ ලන්දේ (යක ච්රෙව්)']);
 	});
 
 	it('resolves the round-1 examples', () => {

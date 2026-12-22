@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCopy, judge, letterLikeness, planFix, readingDistance } from './plan.js';
+import { isCopy, judge, letterLikeness, planFix, readingDistance, shortCopiesOf } from './plan.js';
 
 /** How many songs or pages use each word, for `judge`. @param {Record<string, number>} uses */
 const usage = (uses) => (/** @type {string} */ word) => uses[word] ?? 0;
@@ -30,10 +30,25 @@ describe('judge', () => {
 });
 
 describe('isCopy', () => {
-	it('takes songs sharing 40% of their words as copies, but not a part of a medley', () => {
+	it('takes songs sharing 40% of their words as copies, but not a small part of a larger song', () => {
 		const song = new Set('අ ආ ඇ ඈ ඉ ඊ උ ඌ එ ඒ'.split(' '));
 		expect(isCopy(song, new Set('අ ආ ඇ ඈ ඉ ක ඛ ග'.split(' ')))).toBe(true);
 		expect(isCopy(song, new Set(['අ', 'ආ']))).toBe(false);
+	});
+});
+
+describe('shortCopiesOf', () => {
+	const large = new Set('අ ආ ඇ ඈ ඉ ඊ උ ඌ එ ඒ'.split(' '));
+	const opening = new Set(['අ', 'ආ', 'ඇ']);
+	const other = new Set(['උ', 'ඌ', 'ක', 'ඛ']);
+
+	it('takes a song whose words are nearly all in the larger one', () => {
+		expect(shortCopiesOf(large, [opening, new Set(['අ', 'ආ'])])).toEqual([0, 1]);
+	});
+
+	it('leaves the parts of a medley, and a song that shares only some words', () => {
+		expect(shortCopiesOf(large, [opening, other])).toEqual([]);
+		expect(shortCopiesOf(large, [other])).toEqual([]);
 	});
 });
 
@@ -102,6 +117,35 @@ describe('planFix', () => {
 		expect(plans[1].changes).toContainEqual(
 			expect.objectContaining({ what: 'title_si', from: 'තාරුකා නිවා දූර', to: 'තාරුකා නිවා දුර' })
 		);
+	});
+
+	const verses = [
+		...lyrics,
+		['සඳ පායා ගුවන් තලේ ඉහළ', 'මල් පිපී සුවඳ හමයි වනයේ'],
+		['ගඟ ගලා බසී මුහුද සොයා', 'කුරුල්ලෝ ගයති මිහිරි ගී'],
+		['හිරු බැස යන සැඳෑ කලක', 'රළ නැඟී බිඳෙයි වෙරළ මත']
+	];
+	// A word counts only when other songs use it. Songs with no artist are never copies.
+	const usingTheWords = [1, 2].map(() => song({ artists: [], lyrics: verses.slice(2) }));
+
+	it('merges a copy that holds only the opening of the song into the full one', () => {
+		const songs = [song({ track_name_si: 'තාරුකා' }), song({ lyrics: verses }), ...usingTheWords];
+		const { plans } = planFix(songs, [page({ lines: verses.flat() })]);
+		expect(plans.map((p) => p.status)).toEqual(['removed', 'ok', 'skipped', 'skipped']);
+		expect(plans[0].keptIn).toBe(1);
+	});
+
+	it('lists a short and a full copy no source holds as one unresolved set', () => {
+		const songs = [song({ ...sanka }), song({ lyrics: verses }), ...usingTheWords];
+		const { plans } = planFix(songs, []);
+		expect(plans.map((p) => p.status)).toEqual(['unresolved', 'unresolved', 'skipped', 'skipped']);
+		expect(plans[0].set).toBe(plans[1].set);
+	});
+
+	it('does not count a song as changed when the most complete copy has the same text', () => {
+		const { plans } = planFix([song({ ...sanka }), song({})], [page({})]);
+		expect(plans.map((p) => p.status)).toEqual(['removed', 'ok']);
+		expect(plans[1].lyricsFrom).toBeUndefined();
 	});
 
 	it('leaves copies whose original singer no source names unresolved and unchanged', () => {

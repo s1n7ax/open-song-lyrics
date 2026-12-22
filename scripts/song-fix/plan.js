@@ -69,6 +69,12 @@ export { songId };
  * @property {string} reason
  */
 
+/**
+ * A song that is a small part of a larger one is a short copy of it when the larger one has at
+ * least this share of its words; songs that only use the same common words share far less.
+ */
+export const SHORT_COPY = 0.7;
+
 /** @param {Song} song */
 const artistKey = (song) =>
 	song.artists
@@ -179,6 +185,8 @@ export function planFix(songs, allPages, rejected = []) {
 			else byWord.set(word, [i]);
 		}
 	});
+	/** For a song, the smaller songs it holds a good part of. @type {Map<number, number[]>} */
+	const parts = new Map();
 	for (let i = 0; i < songs.length; i++) {
 		if (songs[i].artists.length === 0) continue;
 		/** @type {Set<number>} */
@@ -188,7 +196,21 @@ export function planFix(songs, allPages, rejected = []) {
 				if (j > i && !seen.has(j)) {
 					seen.add(j);
 					if (isCopy(known[i], known[j])) parent[root(j)] = root(i);
+					else if (overlap(known[i], known[j]) >= SAME_SONG) {
+						const [small, large] = known[i].size <= known[j].size ? [i, j] : [j, i];
+						parts.set(large, [...(parts.get(large) ?? []), small]);
+					}
 				}
+	}
+	/** For a song, its short copies. @type {Map<number, number[]>} */
+	const shortCopies = new Map();
+	for (const [large, smalls] of parts) {
+		const short = shortCopiesOf(
+			known[large],
+			smalls.map((i) => known[i])
+		).map((k) => smalls[k]);
+		shortCopies.set(large, short);
+		for (const i of short) parent[root(i)] = root(large);
 	}
 	/** @type {Map<number, number[]>} */
 	const groups = new Map();
@@ -206,9 +228,11 @@ export function planFix(songs, allPages, rejected = []) {
 	for (let copies = queue.shift(); copies; copies = queue.shift()) {
 		if (copies.length < 2) continue;
 		// Sets chain through shared words; every copy must be the same song as the set's largest.
-		// A copy that holds only a small part of it is a medley's part, not a copy.
 		const first = copies.reduce((a, b) => (known[b].size > known[a].size ? b : a));
-		const same = copies.filter((i) => i === first || isCopy(known[first], known[i]));
+		const same = copies.filter(
+			(i) =>
+				i === first || isCopy(known[first], known[i]) || (shortCopies.get(first) ?? []).includes(i)
+		);
 		if (same.length < copies.length) {
 			queue.push(
 				same,
@@ -305,16 +329,18 @@ export function planFix(songs, allPages, rejected = []) {
 			top.length === 1
 				? top[0]
 				: [...top].sort((a, b) => closeness[b] - closeness[a] || copies[a] - copies[b])[0];
-		const lyricsFrom = copies[lyricsK];
+		const mostComplete = copies[lyricsK];
 		// The entry is an original singer's copy, spelled as the sources spell the singer.
 		const entries = originals.filter((i) => !variants.has(i));
-		const entryK = entries.includes(lyricsFrom)
+		const entryK = entries.includes(mostComplete)
 			? lyricsK
 			: copies
 					.map((_, k) => k)
 					.filter((k) => entries.includes(copies[k]))
 					.sort((a, b) => score[b] - score[a] || a - b)[0];
 		const kept = copies[entryK];
+		// A copy with the very same text gives the kept song nothing.
+		const lyricsFrom = ids[mostComplete] === ids[kept] ? kept : mostComplete;
 		const completeness =
 			top.length === 1
 				? `Its lyrics are the most complete (${pct(score[lyricsK])} of the set's words).`
@@ -402,7 +428,8 @@ export function planFix(songs, allPages, rejected = []) {
 
 /**
  * Whether two songs' known words make them copies of one song: they share at least `SAME_SONG` of
- * the smaller's words, and the smaller is not just a small part of the larger (a medley).
+ * the smaller's words, and the smaller is not just a small part of the larger. Such a part is a
+ * copy only when `shortCopiesOf` says so.
  *
  * @param {Set<string>} a
  * @param {Set<string>} b
@@ -413,6 +440,23 @@ export function isCopy(a, b) {
 	let shared = 0;
 	for (const word of small) if (large.has(word)) shared++;
 	return large.size === 0 || shared / large.size >= SAME_SONG;
+}
+
+/**
+ * Which of the songs a larger song holds a part of are short copies of it: the larger has nearly
+ * all their words. When it also holds a part of a different song, it is a medley and has no short
+ * copies.
+ *
+ * @param {Set<string>} large the larger song's known words
+ * @param {Set<string>[]} parts the known words of every smaller song it shares `SAME_SONG` with
+ * @returns {number[]} positions in `parts`
+ */
+export function shortCopiesOf(large, parts) {
+	return parts.flatMap((part, k) =>
+		overlap(part, large) >= SHORT_COPY && parts.every((other) => overlap(part, other) >= SAME_SONG)
+			? [k]
+			: []
+	);
 }
 
 /**
