@@ -49,9 +49,9 @@ test('every app open lists a new set of songs', async ({ page }) => {
 
 test('the set stays through a switch to artists and back', async ({ page }) => {
 	const before = await listedSongs(page);
-	await page.getByRole('link', { name: 'Artists' }).click();
+	await page.getByRole('link', { name: 'Artists', exact: true }).click();
 	await expect(page.getByLabel('Filter artists')).toBeVisible();
-	await page.getByRole('link', { name: 'Songs' }).click();
+	await page.getByRole('link', { name: 'Songs', exact: true }).click();
 	expect(await listedSongs(page)).toEqual(before);
 });
 
