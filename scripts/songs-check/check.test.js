@@ -119,7 +119,8 @@ describe('checkSongs', () => {
 		expect(formatResult(result, 'static/lyrics.json')).toBe(
 			`static/lyrics.json: ${result.songs} songs, every field the app reads is good`
 		);
-		expect(result.songs).toBeGreaterThan(5000);
+		// The web-checked fix (scripts/song-fix) left 3,777 songs; far fewer means the file was cut.
+		expect(result.songs).toBeGreaterThan(3500);
 	});
 });
 
