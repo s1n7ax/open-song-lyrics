@@ -154,5 +154,7 @@ describe('planFix', () => {
 		const { plans } = planFix(songs, pages, [{ id, from: 'සද', to: 'සඳ', reason: 'test' }]);
 		expect(plans[0].changes).toEqual([]);
 		expect(plans[0].status).toBe('ok');
+		const everywhere = planFix(songs, pages, [{ from: 'සද', to: 'සඳ', reason: 'test' }]);
+		expect(everywhere.plans[0].changes).toEqual([]);
 	});
 });

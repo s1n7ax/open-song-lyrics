@@ -63,7 +63,7 @@ export { songId };
 
 /**
  * @typedef {object} Rejection a correction the rules make that was read and found wrong
- * @property {string} id the song's lyrics id
+ * @property {string} [id] the song's lyrics id; without one, the correction is wrong in every song
  * @property {string} from
  * @property {string} to
  * @property {string} reason
@@ -103,7 +103,7 @@ function standardJoiner(ours, theirs) {
  */
 export function planFix(songs, allPages, rejected = []) {
 	const isRejected = (/** @type {string} */ id, /** @type {Change} */ c) =>
-		rejected.some((r) => r.id === id && r.from === c.from && r.to === c.to);
+		rejected.some((r) => (r.id === undefined || r.id === id) && r.from === c.from && r.to === c.to);
 	const pages = allPages.filter((page) => page.lines.length >= 2);
 	const index = indexPages(pages);
 	const ids = songs.map(songId);
@@ -378,7 +378,12 @@ export function planFix(songs, allPages, rejected = []) {
 		plan.left.push(...left);
 		// Rejected lyrics corrections are dropped before the titles are fixed from the lyrics.
 		const accepted = changes.filter((c) => !isRejected(plan.id, c));
-		plan.changes.push(...changes, ...fixTitles(song, lyrics, accepted, sources, df));
+		plan.changes.push(
+			...changes,
+			...fixTitles(song, lyrics, accepted, sources, df, (from, to) =>
+				isRejected(plan.id, { what: 'word', from, to, why: '', sources: [] })
+			)
+		);
 		const dropped = plan.changes.filter((c) => isRejected(plan.id, c));
 		for (const c of dropped)
 			plan.left.push({
@@ -698,9 +703,10 @@ export function readingDistance(/** @type {string} */ english, /** @type {string
  * @param {Change[]} changes the lyrics' corrections
  * @param {SourcePage[]} sources
  * @param {(word: string) => number} df
+ * @param {(from: string, to: string) => boolean} isWrong whether a word correction was rejected
  * @returns {Change[]}
  */
-function fixTitles(song, lyrics, changes, sources, df) {
+function fixTitles(song, lyrics, changes, sources, df, isWrong) {
 	/** @type {Change[]} */
 	const out = [];
 	const title = song.track_name_si;
@@ -728,7 +734,9 @@ function fixTitles(song, lyrics, changes, sources, df) {
 		const fromLyrics = [...lyricWords].filter(
 			(w) => fold(w) === fold(word) || (distance(w, word) === 1 && [...word].length >= 3)
 		);
-		const candidates = [...new Set([...fromSources, ...fromLyrics])].filter((w) => w !== word);
+		const candidates = [...new Set([...fromSources, ...fromLyrics])].filter(
+			(w) => w !== word && !isWrong(word, w)
+		);
 		if (candidates.length === 0) continue;
 		const best = candidates.sort((a, b) => df(b) - df(a))[0];
 		// A source's title and the song's own source-backed lyrics agreeing is two sources; else the
