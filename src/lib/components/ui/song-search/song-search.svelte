@@ -5,11 +5,10 @@
 	import SongPopup from '../song-popup/song-popup.svelte';
 	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
 	import { SongSearcher, type SearchOutcome } from '$lib/search/song-searcher';
-	import { Search, X } from '@lucide/svelte';
+	import { Search, Shuffle, X } from '@lucide/svelte';
 	import { searchText } from '../../../../state/search-text.svelte';
+	import { randomSongs } from '../../../../state/random-songs.svelte';
 
-	/** Songs shown for an empty search. */
-	const EMPTY_SEARCH_SONGS = 10;
 	/** Songs shown per section before "Show more". */
 	const PAGE_SIZE = 50;
 
@@ -66,6 +65,8 @@
 		outcome ? outcome.lyrics.map(({ index, line }) => ({ song: songs[index], line })) : []
 	);
 
+	let emptySearchSongs = $derived(randomSongs.of(songs));
+
 	let timeoutId: number;
 </script>
 
@@ -104,7 +105,16 @@
 	<ScrollArea>
 		<div class="grid grid-cols-1 gap-3 pb-6">
 			{#if searchQuery === ''}
-				{#each songs.slice(0, EMPTY_SEARCH_SONGS) as song}
+				{#if searchText.value.trim() === ''}
+					<button
+						class="btn btn-outline btn-sm btn-primary justify-self-end"
+						onclick={() => randomSongs.shuffle()}
+					>
+						<Shuffle class="h-4 w-4" />
+						Shuffle
+					</button>
+				{/if}
+				{#each emptySearchSongs as song}
 					{@render songLink(song)}
 				{/each}
 			{:else if outcome}
