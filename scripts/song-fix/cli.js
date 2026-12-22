@@ -41,7 +41,8 @@ const pages = readdirSync(pagesDir)
 const text = readFileSync(input, 'utf8');
 const songs = JSON.parse(text);
 const rejected = JSON.parse(readFileSync(join(here, 'lists', 'rejected.json'), 'utf8'));
-const { plans } = planFix(songs, pages, rejected);
+const readTitles = JSON.parse(readFileSync(join(here, 'lists', 'titles.json'), 'utf8'));
+const { plans } = planFix(songs, pages, rejected, readTitles);
 const result = applyPlan(text, plans);
 writeFileSync(output, result.text);
 writeFileSync(

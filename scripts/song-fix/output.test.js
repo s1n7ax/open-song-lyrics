@@ -56,6 +56,18 @@ describe('the fix plan', () => {
 	});
 });
 
+describe('the titles corrected by reading', () => {
+	it('are all in the plan, so none is stale', () => {
+		/** @type {import('./plan.js').ReadTitle[]} */
+		const titles = JSON.parse(read('lists/titles.json'));
+		for (const { id, from, to } of titles)
+			expect(
+				plans.find((p) => p.id === id && p.status === 'changed')?.changes,
+				`title ${from}`
+			).toContainEqual(expect.objectContaining({ what: 'title_si', from, to }));
+	});
+});
+
 describe('the fixed lyrics.json', () => {
 	it('has every song the plan keeps, in order, and leaves every unchanged song as it was', () => {
 		expect(after).toHaveLength(kept.length);

@@ -1,0 +1,44 @@
+[
+	{
+		"id": "d5d2d579",
+		"from": "දවසක්ද ර",
+		"to": "දවසක් දා රෑ",
+		"reason": "The song's first words, and the title sinhalasongbook.com gives it."
+	},
+	{
+		"id": "2c68c179",
+		"from": "එදා මේද තුර",
+		"to": "එදා මෙදා තුර",
+		"reason": "The song's first words, and the title sinhalasongbook.com gives it."
+	},
+	{
+		"id": "5ba59a65",
+		"from": "ඔබි මමී මු සිහින",
+		"to": "ඔබයි මමයි මැවූ සිහින",
+		"reason": "The song's first line, and the title sinhalasongbook.com gives it."
+	},
+	{
+		"id": "37f9fec1",
+		"from": "සමද මන් ඔබේ",
+		"to": "සැමදා මන් ඔබේ",
+		"reason": "The song's first words; the source's first line differs only in vowel length (සෑමදා මං ඔබේ)."
+	},
+	{
+		"id": "576e398d",
+		"from": "සංවේදන රෙමිෂ්",
+		"to": "සංවේදනා රෙමිෂ්",
+		"reason": "The song's first word, as the source writes it."
+	},
+	{
+		"id": "c6c7eb29",
+		"from": "වෙරදුන තෙන",
+		"to": "වැරදුන තැන",
+		"reason": "The source writes both words so in the lyrics; ours misspells them."
+	},
+	{
+		"id": "291477ff",
+		"from": "පිටුපාල යන දාක මගෙ වටිනකම්",
+		"to": "පිටුපාලා යන දාක මගෙ වටිනකම්",
+		"reason": "The source writes පිටුපාලා in this line, as our lyrics do where it is repeated."
+	}
+]

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { isCopy, judge, letterLikeness, planFix, readingDistance, shortCopiesOf } from './plan.js';
+import {
+	isCopy,
+	judge,
+	letterLikeness,
+	planFix,
+	quoteDistance,
+	readingDistance,
+	shortCopiesOf
+} from './plan.js';
 
 /** How many songs or pages use each word, for `judge`. @param {Record<string, number>} uses */
 const usage = (uses) => (/** @type {string} */ word) => uses[word] ?? 0;
@@ -49,6 +57,17 @@ describe('shortCopiesOf', () => {
 	it('leaves the parts of a medley, and a song that shares only some words', () => {
 		expect(shortCopiesOf(large, [opening, other])).toEqual([]);
 		expect(shortCopiesOf(large, [other])).toEqual([]);
+	});
+});
+
+describe('quoteDistance', () => {
+	it('compares a title with the closest whole words of the text, however they are spaced', () => {
+		const text = 'හෙට\nමන්ද නාව කාරණාව, යන්න';
+		expect(quoteDistance('මන්දනාව කාරණාව', text)).toBe(0);
+		expect(quoteDistance('වන්දනාව කාරණාව', text)).toBe(1);
+		// A quote ends with its word, so a title that drops the last letter is still off by it.
+		expect(quoteDistance('ලියතඹර', 'ලියතඹරා මල')).toBe(1);
+		expect(quoteDistance('දවසක්', '')).toBe(5);
 	});
 });
 
@@ -200,5 +219,37 @@ describe('planFix', () => {
 		expect(plans[0].status).toBe('ok');
 		const everywhere = planFix(songs, pages, [{ from: 'සද', to: 'සඳ', reason: 'test' }]);
 		expect(everywhere.plans[0].changes).toEqual([]);
+	});
+
+	describe('titles', () => {
+		const ours = [['මන්දනාව කාරනාව යන්න අපේ වන්දනාව', 'දවසක් දා රෑ වසන්ත සැණකෙලියේ']];
+		const theirs = ['මන්ද නාව කාරණාව යන්න අපේ වන්දනාව', 'දවසක් දා රෑ වසන්ත සැණකෙලියේ'];
+		const titled = (/** @type {string} */ title, /** @type {any[]} */ readTitles = []) => {
+			// Other songs and pages use the words, so the judgment takes them as common.
+			const songs = [
+				song({ track_name_si: title, lyrics: ours }),
+				...Array.from({ length: 6 }, () =>
+					song({ artists: [], lyrics: [['වන්දනාව කාරණාව දවසක් දා රෑ']] })
+				)
+			];
+			const { plans } = planFix(songs, [page({ lines: theirs, title_si: '' })], [], readTitles);
+			return plans[0];
+		};
+		const newTitle = (/** @type {import('./plan.js').SongPlan} */ plan) =>
+			plan.changes.find((c) => c.what === 'title_si')?.to;
+
+		it('does not take a word from elsewhere in the song that the title does not quote', () => {
+			expect(newTitle(titled('මන්දනාව කාරනාව යන්න අපේ වන්දනාව'))).toBe(
+				'මන්දනාව කාරණාව යන්න අපේ වන්දනාව'
+			);
+			expect(newTitle(titled('දවසක්ද ර'))).toBeUndefined();
+		});
+
+		it('takes a title corrected by reading the sources', () => {
+			const read = { from: 'දවසක්ද ර', to: 'දවසක් දා රෑ', reason: 'test' };
+			const id = titled('දවසක්ද ර').id;
+			expect(newTitle(titled('දවසක්ද ර', [{ ...read, id }]))).toBe('දවසක් දා රෑ');
+			expect(newTitle(titled('දවසක්ද ර', [{ ...read, id: 'other' }]))).toBeUndefined();
+		});
 	});
 });

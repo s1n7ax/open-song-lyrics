@@ -2,7 +2,7 @@
 
 Checks every song of the songs file, `static/lyrics.json`, against lyrics found on the web, and fixes it: copies of one song become one song under its original singer ([ADR 0007](../../docs/adr/0007-the-corpus-keeps-only-the-original-singers-copy-of-a-song.md)), and typing mistakes are corrected against the web text, which is a reference and never replaces ours ([ADR 0008](../../docs/adr/0008-lyrics-are-corrected-against-web-sources-not-replaced-by-them.md)).
 
-[`FIXES.md`](FIXES.md) lists every change with why and the web page it came from, every song no source holds, and every set of copies left alone. It is generated; edit [`lists/rejected.json`](lists/rejected.json) or the script instead.
+[`FIXES.md`](FIXES.md) lists every change with why and the web page it came from, every song no source holds, and every set of copies left alone. It is generated; edit [`lists/rejected.json`](lists/rejected.json), [`lists/titles.json`](lists/titles.json) or the script instead.
 
 ## Lyrics sources
 
@@ -18,7 +18,7 @@ Checks every song of the songs file, `static/lyrics.json`, against lyrics found 
 - **Words.** Each of our lines is lined up with the source's line, and a word is corrected only when it looks like a typo of the source's word. A correction needs two sources that agree. Where only one source has the song, or the sources differ, the correction is judged by how Sinhala text spells the word, counting every corpus song and source page: the source's standard joiner (`්‍ර`, `්‍ය`) is taken; a word no other song or page uses is corrected to a common one; and of two spellings of one word (ණ/න, ළ/ල, ද/ඳ, long and short vowels), the one used at least four times as often is taken. A word another source writes as we do, a long or short vowel at the end of a longer word (`ඉන්නෙ`/`ඉන්නේ`), and a hal sign added or dropped (`මල`/`මල්`) are not changed. Every other difference is listed in `FIXES.md` and not changed.
 - **Corrections read and found wrong** are in [`lists/rejected.json`](lists/rejected.json), each with the reason, and the song's lyrics id when it is wrong in that song only, for example හඳ (the moon) wrongly "corrected" to හද (the heart).
 - **Lines.** A line is added only when both sources have it and our text has no line like it, spelled or spaced differently.
-- **Titles.** A Sinhala title word is corrected to the spelling of the song's own source-backed lyrics or a source's title, by the same rules. An English title is replaced by a source's only when ours does not read as the Sinhala title, is not a shortened reading of it, and the source's reads exactly.
+- **Titles.** A Sinhala title word is corrected to the spelling of the song's own source-backed lyrics or a source's title, by the same rules; a correction to more than a spelling variant is made only when it brings the whole title closer, letter by letter, to the song's lyrics or a source's title: a word that is right elsewhere in the song can be wrong in the title. A title too garbled for this is corrected by reading the sources, in [`lists/titles.json`](lists/titles.json), each with the reason. An English title is replaced by a source's only when ours does not read as the Sinhala title, is not a shortened reading of it, and the source's reads exactly.
 
 Line breaks, sections and repeat marks (`//`) stay as they are; the script checks this, and that every other song is unchanged, before it writes anything.
 

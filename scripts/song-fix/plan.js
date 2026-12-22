@@ -70,6 +70,14 @@ export { songId };
  */
 
 /**
+ * @typedef {object} ReadTitle a Sinhala title too garbled for the word rules, corrected by reading
+ * @property {string} id the song's lyrics id
+ * @property {string} from
+ * @property {string} to
+ * @property {string} reason what in the sources shows it
+ */
+
+/**
  * A song that is a small part of a larger one is a short copy of it when the larger one has at
  * least this share of its words; songs that only use the same common words share far less.
  */
@@ -106,8 +114,9 @@ function standardJoiner(ours, theirs) {
  * @param {Song[]} songs the songs file before the fix
  * @param {SourcePage[]} allPages every source page read
  * @param {Rejection[]} [rejected] corrections read and found wrong
+ * @param {ReadTitle[]} [readTitles] titles corrected by reading the sources
  */
-export function planFix(songs, allPages, rejected = []) {
+export function planFix(songs, allPages, rejected = [], readTitles = []) {
 	const isRejected = (/** @type {string} */ id, /** @type {Change} */ c) =>
 		rejected.some((r) => (r.id === undefined || r.id === id) && r.from === c.from && r.to === c.to);
 	const pages = allPages.filter((page) => page.lines.length >= 2);
@@ -406,8 +415,14 @@ export function planFix(songs, allPages, rejected = []) {
 		const accepted = changes.filter((c) => !isRejected(plan.id, c));
 		plan.changes.push(
 			...changes,
-			...fixTitles(song, lyrics, accepted, sources, df, (from, to) =>
-				isRejected(plan.id, { what: 'word', from, to, why: '', sources: [] })
+			...fixTitles(
+				song,
+				lyrics,
+				accepted,
+				sources,
+				df,
+				(from, to) => isRejected(plan.id, { what: 'word', from, to, why: '', sources: [] }),
+				readTitles.find((t) => t.id === plan.id && t.from === song.track_name_si)
 			)
 		);
 		const dropped = plan.changes.filter((c) => isRejected(plan.id, c));
@@ -487,6 +502,41 @@ export function letterLikeness(a, b) {
 		return new Set(letters.slice(1).map((letter, k) => letters[k] + letter));
 	};
 	return overlap(pairs(a), pairs(b));
+}
+
+/**
+ * How many letters a title is from the closest run of whole words in a text, ignoring spaces, so a
+ * title whose words are split or run together still lines up with the words it quotes.
+ *
+ * @param {string} title
+ * @param {string} text
+ */
+export function quoteDistance(title, text) {
+	const ours = [...(title.match(WORD) ?? []).join('')];
+	/** @type {string[]} */
+	const theirs = [];
+	// The cost of starting the quote before each letter: free only at the start of a word.
+	let row = [0];
+	const wordEnds = [0];
+	for (const word of text.match(WORD) ?? []) {
+		[...word].forEach((letter, k) => {
+			theirs.push(letter);
+			row.push(k + 1);
+		});
+		row[theirs.length] = 0;
+		wordEnds.push(theirs.length);
+	}
+	ours.forEach((letter, i) => {
+		const next = [i + 1];
+		for (let j = 1; j <= theirs.length; j++)
+			next[j] = Math.min(
+				row[j] + 1,
+				next[j - 1] + 1,
+				row[j - 1] + (letter === theirs[j - 1] ? 0 : 1)
+			);
+		row = next;
+	});
+	return Math.min(...wordEnds.map((end) => row[end]));
 }
 
 /** @param {number} share */
@@ -748,9 +798,10 @@ export function readingDistance(/** @type {string} */ english, /** @type {string
  * @param {SourcePage[]} sources
  * @param {(word: string) => number} df
  * @param {(from: string, to: string) => boolean} isWrong whether a word correction was rejected
+ * @param {ReadTitle} [readTitle] the title corrected by reading, which the word rules leave as it is
  * @returns {Change[]}
  */
-function fixTitles(song, lyrics, changes, sources, df, isWrong) {
+function fixTitles(song, lyrics, changes, sources, df, isWrong, readTitle) {
 	/** @type {Change[]} */
 	const out = [];
 	const title = song.track_name_si;
@@ -760,14 +811,19 @@ function fixTitles(song, lyrics, changes, sources, df, isWrong) {
 		.map((line, n) =>
 			changes
 				.filter((c) => c.what === 'word' && c.line === n + 1)
-				.reduce((text, c) => text.replace(c.from, c.to), line)
+				.reduce((text, c) => replaceWord(text, c.from, c.to), line)
 		);
 	const sourceWords = new Set(sources.flatMap((p) => p.lines.flatMap((l) => l.match(WORD) ?? [])));
 	const lyricWords = new Set(
 		fixed.flatMap((l) => l.match(WORD) ?? []).filter((w) => sourceWords.has(w))
 	);
-	let newTitle = title;
-	const titleWords = title.match(WORD) ?? [];
+	// A word that is right elsewhere in the song can be wrong in the title: a correction to more than
+	// a spelling variant must bring the title closer to what it quotes, the lyrics or a source's title.
+	const quoted = [fixed.join('\n'), ...sources.flatMap((p) => p.title_si || [])];
+	const isCloser = (/** @type {string} */ to, /** @type {string} */ from) =>
+		quoted.some((text) => quoteDistance(to, text) < quoteDistance(from, text));
+	let newTitle = readTitle?.to ?? title;
+	const titleWords = readTitle ? [] : (title.match(WORD) ?? []);
 	for (const word of titleWords) {
 		if (lyricWords.has(word)) continue;
 		const fromSources = sources
@@ -779,7 +835,10 @@ function fixTitles(song, lyrics, changes, sources, df, isWrong) {
 			(w) => fold(w) === fold(word) || (distance(w, word) === 1 && [...word].length >= 3)
 		);
 		const candidates = [...new Set([...fromSources, ...fromLyrics])].filter(
-			(w) => w !== word && !isWrong(word, w)
+			(w) =>
+				w !== word &&
+				!isWrong(word, w) &&
+				(fold(w) === fold(word) || isCloser(replaceWord(newTitle, word, w), newTitle))
 		);
 		if (candidates.length === 0) continue;
 		const best = candidates.sort((a, b) => df(b) - df(a))[0];
@@ -794,7 +853,9 @@ function fixTitles(song, lyrics, changes, sources, df, isWrong) {
 			what: 'title_si',
 			from: title,
 			to: newTitle,
-			why: 'the title’s words are spelled as in the sources’ lyrics',
+			why: readTitle
+				? `read against the sources: ${readTitle.reason}`
+				: 'the title’s words are spelled as in the sources’ lyrics',
 			sources: sources.map((p) => p.url)
 		});
 	const english = song.track_name_en ?? '';
