@@ -66,6 +66,7 @@ describe('the fixed lyrics.json', () => {
 
 	it('has no two copies of one song, except the unresolved ones', () => {
 		const unresolved = new Set(plans.filter((p) => p.status === 'unresolved').map((p) => p.id));
+		const ids = after.map(songId);
 		const songWords = after.map((song) => new Set(song.lyrics.flat().flatMap(words)));
 		/** @type {Map<string, number>} */
 		const using = new Map();
@@ -82,11 +83,11 @@ describe('the fixed lyrics.json', () => {
 		/** @type {string[]} */
 		const copies = [];
 		for (let i = 0; i < after.length; i++) {
-			if (after[i].artists.length === 0 || unresolved.has(songId(after[i]))) continue;
+			if (after[i].artists.length === 0 || unresolved.has(ids[i])) continue;
 			const seen = new Set();
 			for (const word of known[i])
 				for (const j of byWord.get(word) ?? [])
-					if (j > i && !seen.has(j) && !unresolved.has(songId(after[j]))) {
+					if (j > i && !seen.has(j) && !unresolved.has(ids[j])) {
 						seen.add(j);
 						if (isCopy(known[i], known[j]))
 							copies.push(`${after[i].track_name_si} = ${after[j].track_name_si}`);

@@ -5,6 +5,7 @@
  */
 
 import { createHash } from 'node:crypto';
+import { replaceWord } from './apply.js';
 import { fold, words } from '../song-dedup/text.js';
 import {
 	creditedCount,
@@ -62,6 +63,7 @@ export const CLEAR_LEAD = 0.05;
  * @property {number} [keptIn] for a removed copy, the index of the song that stays
  * @property {number} [lyricsFrom] for a kept song, the copy its lyrics come from, when another
  * @property {string} [reason] why the song was removed or left unresolved
+ * @property {number} [set] for a copy, the number of its set of copies, from 1
  */
 
 /**
@@ -117,18 +119,14 @@ export function planFix(songs, allPages, rejected = []) {
 	const ids = songs.map(songId);
 	const songWords = songs.map((song) => new Set(song.lyrics.flat().flatMap(words)));
 
-	// How many corpus songs and source pages use each word as written, and each folded word.
+	// How many corpus songs and source pages use each word as written.
 	/** @type {Map<string, number>} */
 	const used = new Map();
-	/** @type {Map<string, number>} */
-	const usedFolded = new Map();
 	for (const text of [...songs.map((s) => s.lyrics.flat()), ...pages.map((p) => p.lines)]) {
 		const raw = new Set(
 			text.flatMap((line) => line.match(WORD) ?? []).map((w) => w.normalize('NFC'))
 		);
 		for (const word of raw) used.set(word, (used.get(word) ?? 0) + 1);
-		for (const word of new Set(text.flatMap(words)))
-			usedFolded.set(word, (usedFolded.get(word) ?? 0) + 1);
 	}
 	const df = (/** @type {string} */ word) => used.get(word.normalize('NFC')) ?? 0;
 
@@ -318,11 +316,13 @@ export function planFix(songs, allPages, rejected = []) {
 				? top[0]
 				: [...top].sort((a, b) => closeness[b] - closeness[a] || copies[a] - copies[b])[0];
 		const lyricsFrom = copies[lyricsK];
-		const entryK = originals.includes(lyricsFrom)
+		// The entry is an original singer's copy, spelled as the sources spell the singer.
+		const entries = originals.filter((i) => !variants.has(i));
+		const entryK = entries.includes(lyricsFrom)
 			? lyricsK
 			: copies
 					.map((_, k) => k)
-					.filter((k) => originals.includes(copies[k]))
+					.filter((k) => entries.includes(copies[k]))
 					.sort((a, b) => score[b] - score[a] || a - b)[0];
 		const kept = copies[entryK];
 		const completeness =
@@ -343,6 +343,9 @@ export function planFix(songs, allPages, rejected = []) {
 	// The text every surviving song ends up with, before corrections.
 	/** @type {Map<number, string[][]>} */
 	const lyricsOf = new Map();
+	sets.forEach((set, k) => {
+		for (const i of set.copies) plans[i].set = k + 1;
+	});
 	for (const set of sets) {
 		if (!set.resolved) {
 			for (const i of set.copies) {
@@ -382,9 +385,10 @@ export function planFix(songs, allPages, rejected = []) {
 			continue;
 		}
 		const { changes, left } = correct(lyrics, sources, df);
-		plan.changes.push(...changes);
 		plan.left.push(...left);
-		plan.changes.push(...fixTitles(song, lyrics, changes, sources, df));
+		// Rejected lyrics corrections are dropped before the titles are fixed from the lyrics.
+		const accepted = changes.filter((c) => !isRejected(plan.id, c));
+		plan.changes.push(...changes, ...fixTitles(song, lyrics, accepted, sources, df));
 		const dropped = plan.changes.filter((c) => isRejected(plan.id, c));
 		for (const c of dropped)
 			plan.left.push({
@@ -741,7 +745,7 @@ function fixTitles(song, lyrics, changes, sources, df) {
 		// same judgment as for a lyrics word.
 		const agree = fromSources.includes(best) && fromLyrics.includes(best);
 		if (!agree && !judge(word, best, df)) continue;
-		newTitle = newTitle.replace(word, best);
+		newTitle = replaceWord(newTitle, word, best);
 	}
 	if (newTitle !== title)
 		out.push({

@@ -120,12 +120,10 @@ export function writeReport({ songs, plans, source }) {
 		'| Copies | Why | Sources |',
 		'| ------ | --- | ------- |'
 	);
-	/** @type {Map<string, SongPlan[]>} */
+	/** @type {Map<number | undefined, SongPlan[]>} */
 	const unresolved = new Map();
-	for (const plan of having('unresolved')) {
-		const key = `${plan.reason}\0${plan.sources.join(' ')}`;
-		unresolved.set(key, [...(unresolved.get(key) ?? []), plan]);
-	}
+	for (const plan of having('unresolved'))
+		unresolved.set(plan.set, [...(unresolved.get(plan.set) ?? []), plan]);
 	for (const group of unresolved.values())
 		lines.push(
 			`| ${group.map((plan) => `${songName(songs[plan.index], plan)} by ${cell(songs[plan.index].artist_name_en || songs[plan.index].artist_name_si)}`).join('<br>')} | ${cell(group[0].reason ?? '')} | ${links(group[0].sources) || '—'} |`
