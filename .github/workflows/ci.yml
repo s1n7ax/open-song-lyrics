@@ -50,3 +50,11 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+      # deploy.yml builds the site under the repository's name; build it that way here too, so a
+      # PR fails on anything that would break the deploy's build. The end-to-end test above
+      # serves the site at /, so it uses its own build.
+      - name: Build as deployed
+        env:
+          BASE_PATH: '/${{ github.event.repository.name }}'
+        run: pnpm build
