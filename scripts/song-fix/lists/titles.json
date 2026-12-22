@@ -40,5 +40,11 @@
 		"from": "පිටුපාල යන දාක මගෙ වටිනකම්",
 		"to": "පිටුපාලා යන දාක මගෙ වටිනකම්",
 		"reason": "The source writes පිටුපාලා in this line, as our lyrics do where it is repeated."
+	},
+	{
+		"id": "1c5e43e3",
+		"from": "අම තෙලේ දරම තෙමේ සෝන්ග්",
+		"to": "දෙකොපුල් කඳුලින් තෙමා",
+		"reason": "The song's first line, and the title sinhalasongbook.com gives it (with කදුලින් for කඳුලින්); ours was “Ama Tele Drama Theme Song” in Sinhala letters."
 	}
 ]
