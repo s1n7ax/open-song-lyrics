@@ -1,0 +1,194 @@
+[
+	{
+		"id": "8b0d02dd",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "1f3ad9cd",
+		"from": "තුඹු",
+		"to": "තුරු",
+		"reason": "තුඹු and තුරු are different words."
+	},
+	{
+		"id": "004ff06e",
+		"from": "නපුරන්",
+		"to": "නපුරක්",
+		"reason": "Different words; the source is not clearly right."
+	},
+	{
+		"id": "f7fe8f78",
+		"from": "ළා",
+		"to": "ලා",
+		"reason": "ළා සඳ (the young moon) is spelled with ළ."
+	},
+	{
+		"id": "fc12b363",
+		"from": "ළා",
+		"to": "ලා",
+		"reason": "ළා සඳ (the young moon) is spelled with ළ."
+	},
+	{
+		"id": "541a5fe8",
+		"from": "අකුණ",
+		"to": "අකුණු",
+		"reason": "අකුණ පරිද්දෙන් (like lightning) is right as one flash."
+	},
+	{
+		"id": "dce91fc6",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "055ec55b",
+		"from": "නාඬං",
+		"to": "නාඬා",
+		"reason": "නාඬං is the spoken form of \"don’t cry\", not a typo."
+	},
+	{
+		"id": "c04e41e2",
+		"from": "කල්පයක",
+		"to": "කල්පයක්",
+		"reason": "කල්පයක වගේ is right without the hal sign."
+	},
+	{
+		"id": "c04e41e2",
+		"from": "දරෙයී",
+		"to": "ආදරෙයි",
+		"reason": "The line splits the word on purpose (ආ... දරෙයී)."
+	},
+	{
+		"id": "dfb2fda8",
+		"from": "මළ",
+		"to": "මල",
+		"reason": "මළ means died here (මා මළ දවසට); මල is a flower."
+	},
+	{
+		"id": "6e89b05d",
+		"from": "රන",
+		"to": "රණ",
+		"reason": "රන is gold here (රන තිසරු, රන මොණරි); රණ is war."
+	},
+	{
+		"id": "3b5f5330",
+		"from": "අඟ",
+		"to": "අග",
+		"reason": "අඟ හිඟ is the right spelling of the phrase."
+	},
+	{
+		"id": "2c4e2ec4",
+		"from": "ළා",
+		"to": "ලා",
+		"reason": "ළා සඳ (the young moon) is spelled with ළ."
+	},
+	{
+		"id": "7bdeaa47",
+		"from": "රන",
+		"to": "රණ",
+		"reason": "රන is gold here (රන තිසරු, රන මොණරි); රණ is war."
+	},
+	{
+		"id": "24649ec3",
+		"from": "භව",
+		"to": "බව",
+		"reason": "භව කතර (the desert of existence) is spelled with භ."
+	},
+	{
+		"id": "e69b13b7",
+		"from": "මළ",
+		"to": "මල",
+		"reason": "මළ means died here (මා මළ දවසට); මල is a flower."
+	},
+	{
+		"id": "00ba1421",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "15e58db1",
+		"from": "රන",
+		"to": "රණ",
+		"reason": "රන is gold here (රන තිසරු, රන මොණරි); රණ is war."
+	},
+	{
+		"id": "ceb450a7",
+		"from": "බේර",
+		"to": "බෙර",
+		"reason": "බේර ගන්න means to save; බෙර is a drum."
+	},
+	{
+		"id": "9710ff4a",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "8288eb85",
+		"from": "කියනවෝ",
+		"to": "කියනවා",
+		"reason": "කියනවෝ is the sung form, not a typo."
+	},
+	{
+		"id": "8288eb85",
+		"from": "කරනවෝ",
+		"to": "කරනවා",
+		"reason": "කරනවෝ is the sung form, not a typo."
+	},
+	{
+		"id": "29f53e0b",
+		"from": "අඟ",
+		"to": "අග",
+		"reason": "අඟ හිඟ is the right spelling of the phrase."
+	},
+	{
+		"id": "9d3154ca",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "c2f086f5",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "ba2b9f22",
+		"from": "මේ කොඉ යන්නේ",
+		"to": "මේ කොඉ යාන්නේ",
+		"reason": "යන්නේ is the right word."
+	},
+	{
+		"id": "d96690f7",
+		"from": "දෝතින් දෝති",
+		"to": "දෝතයින් දෝති",
+		"reason": "දෝතින් is the right word."
+	},
+	{
+		"id": "347deadc",
+		"from": "මම ගන්නෙමි කරකර බැඳලා",
+		"to": "මම ගන්නෙමි කරකාර බැඳලා",
+		"reason": "කරකාර is not clearly right."
+	},
+	{
+		"id": "3b508e18",
+		"from": "සල් සපුන",
+		"to": "සල් සපු",
+		"reason": "The title is not a typo of the lyrics’ words."
+	},
+	{
+		"id": "e0119f78",
+		"from": "තරු දහසක්",
+		"to": "තරු දවසක්",
+		"reason": "දහසක් (a thousand) is right; දවසක් is a different word."
+	},
+	{
+		"id": "17f2ac9d",
+		"from": "පිය මං කෙරුවෙමි",
+		"to": "පිය මං කෙරුවෙමු",
+		"reason": "කෙරුවෙමි (I) and කෙරුවෙමු (we) are different words."
+	}
+]
