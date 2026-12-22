@@ -28,19 +28,23 @@ async function listedSongs(page: Page): Promise<string[]> {
 	return cards.allInnerTexts();
 }
 
-/** The cards the corpus's first 10 songs would show: what the empty search listed before. */
-const firstTitles = songs.slice(0, 10).map((song) => song.track_name_si);
-const titlesOf = (cards: string[]) => cards.map((card) => card.split('\n')[0].trim());
+/** The titles of the song cards on screen, in order. */
+const listedTitles = (page: Page) =>
+	page.locator('[data-scroll-area-viewport] article h3').allInnerTexts();
+
+/** The titles of the corpus's first 10 songs: what the empty search listed before. */
+const firstTitles = songs.slice(0, 10).map((song) => song.track_name_si.trim());
 
 test('every app open lists a new set of songs', async ({ page }) => {
 	const first = await listedSongs(page);
+	expect(await listedTitles(page)).not.toEqual(firstTitles);
+
 	await page.reload();
 	await expect(page.getByLabel(SEARCH)).toBeVisible({ timeout: 30_000 });
 	const second = await listedSongs(page);
+	expect(await listedTitles(page)).not.toEqual(firstTitles);
 
 	expect(second).not.toEqual(first);
-	expect(titlesOf(first)).not.toEqual(firstTitles);
-	expect(titlesOf(second)).not.toEqual(firstTitles);
 });
 
 test('the set stays through a switch to artists and back', async ({ page }) => {
