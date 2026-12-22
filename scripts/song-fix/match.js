@@ -3,26 +3,13 @@
  * lines up a song's lines and words with a page's, so typos can be told from different wording.
  */
 
+import { overlap, SAME_SONG } from '../song-dedup/dedup.js';
 import { fold, words } from '../song-dedup/text.js';
+
+export { overlap };
 
 /** @typedef {import('./sources.js').SourcePage} SourcePage */
 /** @typedef {import('../song-dedup/dedup.js').Song} Song */
-
-/** A page is a source for a song when they share at least this share of their distinct words. */
-export const SAME_SONG = 0.4;
-
-/**
- * @param {Set<string>} a
- * @param {Set<string>} b
- * @returns {number} the share of the smaller set's words the other has
- */
-export function overlap(a, b) {
-	const [small, large] = a.size <= b.size ? [a, b] : [b, a];
-	if (small.size === 0) return 0;
-	let shared = 0;
-	for (const word of small) if (large.has(word)) shared++;
-	return shared / small.size;
-}
 
 /**
  * Folds a romanised (Singlish) name or title so spelling variants compare equal:

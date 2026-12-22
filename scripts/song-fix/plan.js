@@ -4,7 +4,7 @@
  * The plan is pure data: `apply.js` writes it into the file and `report.js` into `FIXES.md`.
  */
 
-import { createHash } from 'node:crypto';
+import { CLEAR_LEAD, KNOWN_IN, SAME_SONG, songId } from '../song-dedup/dedup.js';
 import { replaceWord } from './apply.js';
 import { fold, words } from '../song-dedup/text.js';
 import {
@@ -23,15 +23,10 @@ import {
 	WORD
 } from './match.js';
 
+export { songId };
+
 /** @typedef {import('../song-dedup/dedup.js').Song} Song */
 /** @typedef {import('./sources.js').SourcePage} SourcePage */
-
-/** Copies sharing at least this share of their known words are the same song. */
-export const SAME_SONG = 0.4;
-/** A word is real Sinhala, not garbled text, when at least this many corpus songs use it. */
-export const KNOWN_IN = 3;
-/** A copy this many points ahead of every other is the most complete without a tie-break. */
-export const CLEAR_LEAD = 0.05;
 
 /**
  * @typedef {object} Change
@@ -73,11 +68,6 @@ export const CLEAR_LEAD = 0.05;
  * @property {string} to
  * @property {string} reason
  */
-
-/** @param {Song} song */
-export function songId(song) {
-	return createHash('sha256').update(JSON.stringify(song.lyrics)).digest('hex').slice(0, 8);
-}
 
 /** @param {Song} song */
 const artistKey = (song) =>
