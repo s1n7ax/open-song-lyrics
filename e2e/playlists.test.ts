@@ -58,6 +58,43 @@ async function navigate(page: Page, url?: string) {
 	await (url === undefined ? page.reload() : page.goto(url));
 }
 
+/**
+ * Holds back every playlist change the app writes from now on, until the returned function is
+ * called: a transaction kept open on `playlists` makes the app's own wait in line behind it.
+ */
+async function holdPlaylistWrites(page: Page) {
+	const release = await page.evaluateHandle(
+		() =>
+			new Promise<() => void>((resolve, reject) => {
+				const open = indexedDB.open('open_lyrics');
+				open.onerror = () => reject(open.error);
+				open.onsuccess = () => {
+					const store = open.result.transaction('playlists', 'readwrite').objectStore('playlists');
+					let held = true;
+					// A transaction stays open for as long as it is given another request.
+					const keepOpen = () => {
+						if (held) store.count().onsuccess = keepOpen;
+						else open.result.close();
+					};
+					keepOpen();
+					resolve(() => (held = false));
+				};
+			})
+	);
+	return () => release.evaluate((release) => release());
+}
+
+/** Makes every playlist change the app writes fail, until the page is loaded again. */
+const failPlaylistWrites = (page: Page) =>
+	page.evaluate(() => {
+		const put = IDBObjectStore.prototype.put;
+		IDBObjectStore.prototype.put = function (...args) {
+			const request = put.apply(this, args);
+			this.transaction.abort();
+			return request;
+		};
+	});
+
 /** Reloads the page and waits until it has read the songs back from the browser's database. */
 async function reload(page: Page) {
 	await navigate(page);
@@ -231,6 +268,71 @@ test('a playlist can be renamed and deleted; Favorites cannot', async ({ page })
 	await expect(page.getByRole('link', { name: /^Birthday/ })).toHaveCount(0);
 	await expect(page.getByRole('link', { name: /^Favorites/ })).toBeVisible();
 });
+
+/** The two places with a "New playlist name" box. Each opens its place and finds its parts. */
+const newPlaylistForms = {
+	'the Playlists screen': async (page: Page) => {
+		await openPlaylists(page);
+		return {
+			box: page.getByLabel('New playlist name'),
+			add: page.getByRole('button', { name: 'New playlist' }),
+			playlist: (name: string) => page.getByRole('link', { name: new RegExp(`^${name}`) }),
+			/** What the playlist shows once it is saved. */
+			saved: '0 songs'
+		};
+	},
+	'the Add to playlist sheet': async (page: Page) => {
+		const dialog = await openSong(page, first);
+		await dialog.getByRole('button', { name: 'Add to playlist' }).click();
+		const sheet = dialog.getByRole('dialog', { name: 'Add to playlist' });
+		return {
+			box: sheet.getByLabel('New playlist name'),
+			add: sheet.getByRole('button', { name: 'Create' }),
+			playlist: (name: string) => sheet.getByRole('checkbox', { name: new RegExp(`^${name}`) }),
+			saved: '1 song'
+		};
+	}
+};
+
+for (const [place, openForm] of Object.entries(newPlaylistForms)) {
+	test(`${place} keeps a name typed while the last playlist is being saved`, async ({ page }) => {
+		const { box, add, playlist, saved } = await openForm(page);
+		const release = await holdPlaylistWrites(page);
+		await box.fill('Party');
+		await add.click();
+		await expect(playlist('Party'), 'shown before it is saved').toBeVisible();
+		await expect(box, 'emptied before the playlist is saved').toHaveValue('');
+
+		await box.fill('Wedding');
+		await release();
+		// The sheet writes twice: the playlist, then the song in it. Wait for both.
+		await expect(playlist('Party')).toContainText(saved);
+		await playlistsTransaction(page);
+		await expect(box).toHaveValue('Wedding');
+
+		await add.click();
+		await expect(playlist('Wedding')).toContainText(saved);
+		await expect(playlist('Party')).toContainText(saved);
+	});
+
+	test(`${place} gives back the name of a playlist it cannot save`, async ({ page }) => {
+		const { box, add, playlist } = await openForm(page);
+		await failPlaylistWrites(page);
+		await box.fill('Party');
+		await add.click();
+		await expect(box).toHaveValue('Party');
+		await expect(playlist('Party')).toHaveCount(0);
+
+		// Unless another name was typed meanwhile.
+		const release = await holdPlaylistWrites(page);
+		await add.click();
+		await expect(box).toHaveValue('');
+		await box.fill('Wedding');
+		await release();
+		await expect(playlist('Party')).toHaveCount(0);
+		await expect(box).toHaveValue('Wedding');
+	});
+}
 
 test('a song the refreshed songs no longer have is shown as no longer available', async ({
 	page
