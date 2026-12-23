@@ -1,27 +1,17 @@
 <script lang="ts">
 	import type { Song } from '../../../../state/songs.svelte';
-	import { nameProblem, playlistSongCount } from '$lib/playlists/playlists';
+	import { playlistSongCount } from '$lib/playlists/playlists';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
-	import { Check, Plus, X } from '@lucide/svelte';
+	import { Check, X } from '@lucide/svelte';
+	import { NewPlaylistForm } from '$lib/components/ui/new-playlist-form';
 	import PlaylistIcon from '$lib/components/ui/playlist-icon/playlist-icon.svelte';
 	import { onMount } from 'svelte';
 
 	/** A sheet over the lyrics: tick the playlists that hold the song, or make a new one for it. */
 	const { song, onClose }: { song: Song; onClose: () => void } = $props();
-	let newName = $state('');
-	let problem = $state<string | null>(null);
 	let sheet: HTMLElement;
 
 	onMount(() => sheet.focus());
-
-	const create = async (ev: SubmitEvent) => {
-		ev.preventDefault();
-		problem = nameProblem(newName, playlistState.playlists);
-		if (problem) return;
-		const id = await playlistState.create(newName);
-		await playlistState.add(id, song);
-		newName = '';
-	};
 
 	/** Escape shuts this sheet only, not the lyrics under it. */
 	const onKeydown = (ev: KeyboardEvent) => {
@@ -81,19 +71,6 @@
 				</li>
 			{/each}
 		</ul>
-		<form class="grid gap-1" onsubmit={create}>
-			<div class="flex gap-2">
-				<input
-					class="input min-w-0 flex-1 text-base"
-					placeholder="New playlist name"
-					aria-label="New playlist name"
-					maxlength="100"
-					bind:value={newName}
-					oninput={() => (problem = null)}
-				/>
-				<button class="btn btn-primary" type="submit"><Plus class="h-4 w-4" />Create</button>
-			</div>
-			{#if problem}<p class="text-error text-sm" role="alert">{problem}</p>{/if}
-		</form>
+		<NewPlaylistForm buttonLabel="Create" onCreated={(id) => playlistState.add(id, song)} />
 	</div>
 </div>
