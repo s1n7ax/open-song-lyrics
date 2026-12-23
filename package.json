@@ -19,7 +19,9 @@
 		"db:studio": "drizzle-kit studio",
 		"artists:clean": "node scripts/artist-cleanup/cli.js",
 		"artists:pictures": "node scripts/artist-pictures/cli.js",
-		"songs:dedup": "node scripts/song-dedup/cli.js"
+		"songs:dedup": "node scripts/song-dedup/cli.js",
+		"songs:fetch": "node scripts/song-fix/fetch.js",
+		"songs:fix": "node scripts/song-fix/cli.js"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.22.0",

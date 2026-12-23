@@ -61,8 +61,20 @@ Songs a search matches only by their lyrics. Listed in their own section below t
 _Avoid_: Full-text results, secondary results
 
 **Duplicate**:
-A song that is in the corpus more than once: same Sinhala title (ignoring spacing and punctuation), same artists, and lyrics of the same song. One copy stays and the others are removed.
+A song that is in the corpus more than once: the same lyrics, even when one copy's title is mistyped or shortened, or a copy credits a cover singer. One copy stays and the others are removed.
 _Avoid_: Copy (for the whole set), double, repeat
+
+**Original singer**:
+The artist, or for a duet all the artists, who first sang a song. The corpus keeps a song only under its original singer.
+_Avoid_: Real singer, first artist
+
+**Cover**:
+A copy of a song credited to an artist other than its original singer. It counts as a duplicate.
+_Avoid_: Version, remake, cover song (for the original)
+
+**Lyrics source**:
+A web page with a song's lyrics that a correction to the corpus is checked against. It is a reference: our text is fixed, not replaced.
+_Avoid_: Original lyrics, correct lyrics, scraped lyrics
 
 **Song card**:
 The tile that stands for one song wherever songs are listed: its Sinhala title, English title, artists with their artist pictures (or initials), and a lyrics preview. Tapping it opens the song's lyrics.

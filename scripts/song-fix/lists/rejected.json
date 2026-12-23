@@ -1,0 +1,906 @@
+[
+	{
+		"id": "8b0d02dd",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "1f3ad9cd",
+		"from": "තුඹු",
+		"to": "තුරු",
+		"reason": "තුඹු and තුරු are different words."
+	},
+	{
+		"id": "004ff06e",
+		"from": "නපුරන්",
+		"to": "නපුරක්",
+		"reason": "Different words; the source is not clearly right."
+	},
+	{
+		"id": "f7fe8f78",
+		"from": "ළා",
+		"to": "ලා",
+		"reason": "ළා සඳ (the young moon) is spelled with ළ."
+	},
+	{
+		"id": "fc12b363",
+		"from": "ළා",
+		"to": "ලා",
+		"reason": "ළා සඳ (the young moon) is spelled with ළ."
+	},
+	{
+		"id": "541a5fe8",
+		"from": "අකුණ",
+		"to": "අකුණු",
+		"reason": "අකුණ පරිද්දෙන් (like lightning) is right as one flash."
+	},
+	{
+		"id": "dce91fc6",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "055ec55b",
+		"from": "නාඬං",
+		"to": "නාඬා",
+		"reason": "නාඬං is the spoken form of \"don’t cry\", not a typo."
+	},
+	{
+		"id": "c04e41e2",
+		"from": "කල්පයක",
+		"to": "කල්පයක්",
+		"reason": "කල්පයක වගේ is right without the hal sign."
+	},
+	{
+		"id": "c04e41e2",
+		"from": "දරෙයී",
+		"to": "ආදරෙයි",
+		"reason": "The line splits the word on purpose (ආ... දරෙයී)."
+	},
+	{
+		"id": "dfb2fda8",
+		"from": "මළ",
+		"to": "මල",
+		"reason": "මළ means died here (මා මළ දවසට); මල is a flower."
+	},
+	{
+		"id": "6e89b05d",
+		"from": "රන",
+		"to": "රණ",
+		"reason": "රන is gold here (රන තිසරු, රන මොණරි); රණ is war."
+	},
+	{
+		"id": "3b5f5330",
+		"from": "අඟ",
+		"to": "අග",
+		"reason": "අඟ හිඟ is the right spelling of the phrase."
+	},
+	{
+		"id": "2c4e2ec4",
+		"from": "ළා",
+		"to": "ලා",
+		"reason": "ළා සඳ (the young moon) is spelled with ළ."
+	},
+	{
+		"id": "7bdeaa47",
+		"from": "රන",
+		"to": "රණ",
+		"reason": "රන is gold here (රන තිසරු, රන මොණරි); රණ is war."
+	},
+	{
+		"id": "24649ec3",
+		"from": "භව",
+		"to": "බව",
+		"reason": "භව කතර (the desert of existence) is spelled with භ."
+	},
+	{
+		"id": "e69b13b7",
+		"from": "මළ",
+		"to": "මල",
+		"reason": "මළ means died here (මා මළ දවසට); මල is a flower."
+	},
+	{
+		"id": "00ba1421",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "15e58db1",
+		"from": "රන",
+		"to": "රණ",
+		"reason": "රන is gold here (රන තිසරු, රන මොණරි); රණ is war."
+	},
+	{
+		"id": "ceb450a7",
+		"from": "බේර",
+		"to": "බෙර",
+		"reason": "බේර ගන්න means to save; බෙර is a drum."
+	},
+	{
+		"id": "9710ff4a",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "8288eb85",
+		"from": "කියනවෝ",
+		"to": "කියනවා",
+		"reason": "කියනවෝ is the sung form, not a typo."
+	},
+	{
+		"id": "8288eb85",
+		"from": "කරනවෝ",
+		"to": "කරනවා",
+		"reason": "කරනවෝ is the sung form, not a typo."
+	},
+	{
+		"id": "29f53e0b",
+		"from": "අඟ",
+		"to": "අග",
+		"reason": "අඟ හිඟ is the right spelling of the phrase."
+	},
+	{
+		"id": "9d3154ca",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "c2f086f5",
+		"from": "හඳ",
+		"to": "හද",
+		"reason": "හඳ is the moon here (ඉර හඳ, පෝදා හඳ); හද is the heart."
+	},
+	{
+		"id": "ba2b9f22",
+		"from": "මේ කොඉ යන්නේ",
+		"to": "මේ කොඉ යාන්නේ",
+		"reason": "යන්නේ is the right word."
+	},
+	{
+		"id": "d96690f7",
+		"from": "දෝතින් දෝති",
+		"to": "දෝතයින් දෝති",
+		"reason": "දෝතින් is the right word."
+	},
+	{
+		"id": "347deadc",
+		"from": "මම ගන්නෙමි කරකර බැඳලා",
+		"to": "මම ගන්නෙමි කරකාර බැඳලා",
+		"reason": "කරකාර is not clearly right."
+	},
+	{
+		"id": "3b508e18",
+		"from": "සල් සපුන",
+		"to": "සල් සපු",
+		"reason": "The title is not a typo of the lyrics’ words."
+	},
+	{
+		"id": "e0119f78",
+		"from": "තරු දහසක්",
+		"to": "තරු දවසක්",
+		"reason": "දහසක් (a thousand) is right; දවසක් is a different word."
+	},
+	{
+		"id": "17f2ac9d",
+		"from": "පිය මං කෙරුවෙමි",
+		"to": "පිය මං කෙරුවෙමු",
+		"reason": "කෙරුවෙමි (I) and කෙරුවෙමු (we) are different words."
+	},
+	{
+		"from": "ඇළදොළ",
+		"to": "ඇලදොල",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නැඟෙන",
+		"to": "නැගෙන",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නැඟේ",
+		"to": "නැගේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නැඟුනා",
+		"to": "නැගුනා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නැඟූ",
+		"to": "නැගූ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නඟේ",
+		"to": "නගේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නඟන",
+		"to": "නගන",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "මඟක්",
+		"to": "මගක්",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "මඟදි",
+		"to": "මගදී",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "මඟින්",
+		"to": "මගින්",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "දැනුණේ",
+		"to": "දැනුනේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "පීදුණා",
+		"to": "පීදුනා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "වලාකුළට",
+		"to": "වළාකුලට",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "වලාකුලු",
+		"to": "වළාකුළු",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "වලාකුළින්",
+		"to": "වළාකුලින්",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "වලාකුලින්",
+		"to": "වළාකුලින්",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "සමණල",
+		"to": "සමනළ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "අඳුරෙ",
+		"to": "අදුරේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නැගුණා",
+		"to": "නැගුනා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "බැඳුණේ",
+		"to": "බැඳුනේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "රැඳුණ",
+		"to": "රැඳුන",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "වැටුණට",
+		"to": "වැටුනට",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "සේදුණා",
+		"to": "සේදුනා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "ගැළපෙන",
+		"to": "ගැලපෙන",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "සුණු",
+		"to": "සුනු",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "යළී",
+		"to": "යලි",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "ඉඟී",
+		"to": "ඉගි",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "මන්දාකිනි",
+		"to": "මන්දාකිණි",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "මන්දාකිනියේ",
+		"to": "මන්දාකිණියේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "සෙවණැල්ලේ",
+		"to": "සෙවනැල්ලේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "අතැඟිලී",
+		"to": "අතැගිලි",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "කළෙ",
+		"to": "කලේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නොකළෙ",
+		"to": "නොකලේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "කෝළ",
+		"to": "කෝල",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "හෙළා",
+		"to": "හෙලා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "හෙළලා",
+		"to": "හෙලලා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "හෙළන්නේ",
+		"to": "හෙලන්නේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "හෙළාලා",
+		"to": "හෙලාලා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "නෙළා",
+		"to": "නෙලා",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "කඳුළේ",
+		"to": "කඳුලේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "සක්වළ",
+		"to": "සක්වල",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "ළදුනේ",
+		"to": "ලඳුනේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "ළදුන්",
+		"to": "ලඳුන්",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "සෙවණෙ",
+		"to": "සෙවනේ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "දැවටුණ",
+		"to": "දැවටුනු",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "ලියැවුන",
+		"to": "ලියැවුණු",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "මූන",
+		"to": "මුණ",
+		"reason": "Our spelling is the standard one; the source’s is a common misspelling."
+	},
+	{
+		"from": "කථා",
+		"to": "කතා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ක‍ථා",
+		"to": "කතා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "සාන්ත",
+		"to": "ශාන්ත",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ඵලක්",
+		"to": "පලක්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "පේම",
+		"to": "පෙම",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "වරුෂා",
+		"to": "වරුසා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "විෂකුරු",
+		"to": "විසකුරු",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ළග",
+		"to": "ලඟ",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ඇපැල්",
+		"to": "ඇපල්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "හොරං",
+		"to": "හොරා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ගොම්මං",
+		"to": "ගොම්මන්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "හොරින්",
+		"to": "හොරෙන්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ආදරයෙයි",
+		"to": "ආදරෙයි",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "නිදුකාණනි",
+		"to": "නිදුකාණනේ",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "වදනෙන්",
+		"to": "වදනින්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "මරණයට",
+		"to": "මරණෙට",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "එනමුද්",
+		"to": "එනමුත්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "කම්බුල්",
+		"to": "කම්මුල්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "සුරතලෙන්",
+		"to": "හුරතලෙන්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "වැඩියෙම",
+		"to": "වැඩියෙන්",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ඇසෙනව",
+		"to": "ඇසෙනවා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "ඉල්ලනව",
+		"to": "ඉල්ලනවා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "හැදෙනව",
+		"to": "හැදෙනවා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "හෙලනව",
+		"to": "හෙලනවා",
+		"reason": "Our spelling is a valid variant, not a typo."
+	},
+	{
+		"from": "සැඳුනේ",
+		"to": "රැදුනේ",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "සුවදුක්",
+		"to": "සුවදක්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ගවසලා",
+		"to": "පවසලා",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "හාමුදුරුවොත්",
+		"to": "හාමුදුරුවො",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "රැසි",
+		"to": "වැසි",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "යනවදී",
+		"to": "යනවද",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ගිලෙනවා",
+		"to": "දිලෙනවා",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "රැදුනෙ",
+		"to": "රැඳුන",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "සිසිරෙන්",
+		"to": "සිසිලෙන්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "අල්ලනා",
+		"to": "අල්ලලා",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "වෙහෙසූ",
+		"to": "වෙහෙස",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "සල්පිලි",
+		"to": "සල්පිල්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "වින්දන",
+		"to": "සින්දන",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "කවත්",
+		"to": "කවක්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "රකින්නෙද",
+		"to": "රකින්නේ",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "බිඳවලා",
+		"to": "රිදවලා",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "තෙජ",
+		"to": "තෙද",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ජීවිතට",
+		"to": "ජීවිතය",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "දුකක්‌",
+		"to": "දුකත්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "අයුක්ති",
+		"to": "යුක්ති",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ප්‍රාණෙ",
+		"to": "ප්‍රාණ",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "මිහිදන්න",
+		"to": "මිහිදන්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "මහිස",
+		"to": "හිස",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ඇඟේ",
+		"to": "ඇගෙ",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ආඳා",
+		"to": "ආදා",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "වේලා",
+		"to": "වෙලා",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ඉහළා",
+		"to": "ඉහලා",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "නිධන්",
+		"to": "නිදන්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "රුව්",
+		"to": "රුව",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ගැරහුම",
+		"to": "ගැරහුම්",
+		"reason": "A different word or form; ours fits the line."
+	},
+	{
+		"from": "ලෙංගතුකම",
+		"to": "ලෙංගතු කම",
+		"reason": "One word in Sinhala; the source splits it."
+	},
+	{
+		"from": "දුප්පත්කමයි",
+		"to": "දුප්පත් කමයි",
+		"reason": "One word in Sinhala; the source splits it."
+	},
+	{
+		"from": "වත්කමින්",
+		"to": "වත් කමින්",
+		"reason": "One word in Sinhala; the source splits it."
+	},
+	{
+		"from": "සහකරුවා",
+		"to": "සහ කරුවා",
+		"reason": "One word in Sinhala; the source splits it."
+	},
+	{
+		"from": "ඉරණම්කාරී",
+		"to": "ඉරණම් කාරී",
+		"reason": "One word in Sinhala; the source splits it."
+	},
+	{
+		"from": "සිරියාමේ",
+		"to": "සිරියා මේ",
+		"reason": "One word in Sinhala; the source splits it."
+	},
+	{
+		"from": "වැඩිහිටියන්",
+		"to": "වෑඩිහිටියන්",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "අලුත්",
+		"to": "අළුත්",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "ගිනිගත්",
+		"to": "ගිණිගත්",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "අඬාවී",
+		"to": "අඩාවී",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "බැඳුන",
+		"to": "බැදුනු",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "හිඳී",
+		"to": "හිදී",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "හිඳි",
+		"to": "හිදි",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "සඳකි",
+		"to": "සදකි",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "සඳුත්",
+		"to": "සදුත්",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "බඳුනක්",
+		"to": "බදුනක්",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "කඳුළැල්",
+		"to": "කදුලැල්",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "සුවඳේ",
+		"to": "සුවදේ",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "විඳින්නයි",
+		"to": "විදින්නයි",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "විඳ",
+		"to": "විද",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "රැඳි",
+		"to": "රැදි",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "රඟන්න",
+		"to": "රගන්න",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "රැඟුම",
+		"to": "රැගුම",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "හඬවයි",
+		"to": "හඩවයි",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "නොහඬන්න",
+		"to": "නොහඩන්න",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "නොහඳුන",
+		"to": "නොහදුන",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "අඬවාවී",
+		"to": "හඩවාවී",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "සංසිඳේ",
+		"to": "සංසිදේ",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "දිනිඳා",
+		"to": "දිනිදා",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "බැඳුනා",
+		"to": "බැදුනා",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "බැඳි",
+		"to": "බැදි",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "නඳුන්",
+		"to": "නදුන්",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "රැඳවෙනා",
+		"to": "රැදවෙනා",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "කුළුඳුලේ",
+		"to": "කුළුදුලේ",
+		"reason": "Both sources drop a letter that belongs in the word."
+	},
+	{
+		"from": "විසිරුණු මල් පෙති",
+		"to": "විසිරුනු මල් පෙති",
+		"reason": "The title is not a typo; ours is right."
+	},
+	{
+		"from": "කඳුළින්ම ගැයූ පෙම් ගීතේ",
+		"to": "කඳුලින්ම ගැයූ පෙම් ගීතේ",
+		"reason": "The title is not a typo; ours is right."
+	},
+	{
+		"from": "පාරමී දහම්",
+		"to": "පාරමී දම්",
+		"reason": "The title is not a typo; ours is right."
+	},
+	{
+		"from": "ඇස දෙක පියන",
+		"to": "ඇස් දෙක පියාන",
+		"reason": "The title is not a typo; ours is right."
+	},
+	{
+		"from": "දෑසේ වේලෙමින් ම",
+		"to": "දෑසේ වෙලෙමින් ම",
+		"reason": "The title is not a typo; ours is right."
+	},
+	{
+		"id": "bddbb368",
+		"from": "පළා",
+		"to": "පලා",
+		"reason": "පළා (splitting the earth) is right; පලා is fleeing."
+	},
+	{
+		"id": "aa9c2a7c",
+		"from": "නාඩගම්",
+		"to": "නාඩගමේ",
+		"reason": "නාඩගම් ගීය (the theatre song) is the title, as the source’s Nadagam Geeya reads; නාඩගමේ is only a word of the lyrics."
+	}
+]
