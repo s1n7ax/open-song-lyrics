@@ -2,27 +2,17 @@
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import {
 		FAVORITES_ID,
-		nameProblem,
 		playlistHash,
 		playlistSongCount,
 		PlaylistFileError
 	} from '$lib/playlists/playlists';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
-	import { ChevronRight, Download, Plus, Upload } from '@lucide/svelte';
+	import { ChevronRight, Download, Upload } from '@lucide/svelte';
+	import NewPlaylistForm from '$lib/components/ui/new-playlist-form/new-playlist-form.svelte';
 	import PlaylistIcon from '$lib/components/ui/playlist-icon/playlist-icon.svelte';
 
-	let newName = $state('');
-	let problem = $state<string | null>(null);
 	let importStatus = $state<{ ok: boolean; text: string } | null>(null);
 	let fileInput: HTMLInputElement;
-
-	const create = async (ev: SubmitEvent) => {
-		ev.preventDefault();
-		problem = nameProblem(newName, playlistState.playlists);
-		if (problem) return;
-		await playlistState.create(newName);
-		newName = '';
-	};
 
 	const onFile = async () => {
 		const file = fileInput.files?.[0];
@@ -64,20 +54,7 @@
 				</li>
 			{/each}
 		</ul>
-		<form class="grid gap-1" onsubmit={create}>
-			<div class="flex gap-2">
-				<input
-					class="input min-w-0 flex-1 text-base"
-					placeholder="New playlist name"
-					aria-label="New playlist name"
-					maxlength="100"
-					bind:value={newName}
-					oninput={() => (problem = null)}
-				/>
-				<button class="btn btn-primary" type="submit"><Plus class="h-4 w-4" />New playlist</button>
-			</div>
-			{#if problem}<p class="text-error text-sm" role="alert">{problem}</p>{/if}
-		</form>
+		<NewPlaylistForm button="New playlist" />
 		<section class="border-rule text-muted grid gap-2 border-t pt-4 text-sm">
 			<p>
 				Playlists are kept on this device only. Export them to a file to keep a copy, or to move
