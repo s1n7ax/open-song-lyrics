@@ -8,7 +8,7 @@
 	} from '$lib/playlists/playlists';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
 	import { ChevronRight, Download, Upload } from '@lucide/svelte';
-	import NewPlaylistForm from '$lib/components/ui/new-playlist-form/new-playlist-form.svelte';
+	import { NewPlaylistForm } from '$lib/components/ui/new-playlist-form';
 	import PlaylistIcon from '$lib/components/ui/playlist-icon/playlist-icon.svelte';
 
 	let importStatus = $state<{ ok: boolean; text: string } | null>(null);
@@ -54,7 +54,7 @@
 				</li>
 			{/each}
 		</ul>
-		<NewPlaylistForm button="New playlist" />
+		<NewPlaylistForm buttonLabel="New playlist" />
 		<section class="border-rule text-muted grid gap-2 border-t pt-4 text-sm">
 			<p>
 				Playlists are kept on this device only. Export them to a file to keep a copy, or to move

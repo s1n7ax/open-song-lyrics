@@ -277,7 +277,7 @@ const newPlaylistForms = {
 			box: page.getByLabel('New playlist name'),
 			add: page.getByRole('button', { name: 'New playlist' }),
 			playlist: (name: string) => page.getByRole('link', { name: new RegExp(`^${name}`) }),
-			/** What the playlist shows once it is saved. */
+			/** The new playlist's song count once everything is saved: the sheet adds its song. */
 			saved: '0 songs'
 		};
 	},

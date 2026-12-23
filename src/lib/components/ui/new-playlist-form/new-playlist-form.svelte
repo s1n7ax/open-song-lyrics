@@ -4,7 +4,8 @@
 	import { Plus } from '@lucide/svelte';
 
 	/** The "New playlist name" box and its button. `onCreated` gets the id of the saved playlist. */
-	const { button, onCreated }: { button: string; onCreated?: (id: string) => unknown } = $props();
+	const { buttonLabel, onCreated }: { buttonLabel: string; onCreated?: (id: string) => unknown } =
+		$props();
 	let newName = $state('');
 	let problem = $state<string | null>(null);
 
@@ -33,7 +34,7 @@
 			bind:value={newName}
 			oninput={() => (problem = null)}
 		/>
-		<button class="btn btn-primary" type="submit"><Plus class="h-4 w-4" />{button}</button>
+		<button class="btn btn-primary" type="submit"><Plus class="h-4 w-4" />{buttonLabel}</button>
 	</div>
 	{#if problem}<p class="text-error text-sm" role="alert">{problem}</p>{/if}
 </form>

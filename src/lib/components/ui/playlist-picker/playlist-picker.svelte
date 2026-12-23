@@ -3,7 +3,7 @@
 	import { playlistSongCount } from '$lib/playlists/playlists';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
 	import { Check, X } from '@lucide/svelte';
-	import NewPlaylistForm from '$lib/components/ui/new-playlist-form/new-playlist-form.svelte';
+	import { NewPlaylistForm } from '$lib/components/ui/new-playlist-form';
 	import PlaylistIcon from '$lib/components/ui/playlist-icon/playlist-icon.svelte';
 	import { onMount } from 'svelte';
 
@@ -71,6 +71,6 @@
 				</li>
 			{/each}
 		</ul>
-		<NewPlaylistForm button="Create" onCreated={(id) => playlistState.add(id, song)} />
+		<NewPlaylistForm buttonLabel="Create" onCreated={(id) => playlistState.add(id, song)} />
 	</div>
 </div>
