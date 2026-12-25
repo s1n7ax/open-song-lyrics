@@ -86,6 +86,11 @@ class PlayerState {
 		return this.song !== null && (this.status === 'playing' || this.status === 'loading');
 	}
 
+	/** YouTube's player once its functions work: it gains most of them only when it is ready. */
+	get #readyPlayer() {
+		return this.ready ? this.#player : null;
+	}
+
 	attach(host: HTMLElement) {
 		this.#host = host;
 		return () => (this.#host = null);
@@ -100,22 +105,22 @@ class PlayerState {
 
 	pause() {
 		this.status = 'paused';
-		this.#player?.pauseVideo();
+		this.#readyPlayer?.pauseVideo();
 	}
 
 	resume() {
-		if (this.ready && this.status !== 'failed') {
+		if (this.#readyPlayer && this.status !== 'failed') {
 			this.status = 'loading';
-			this.#player?.playVideo();
+			this.#readyPlayer.playVideo();
 		} else if (this.song) this.#start(this.song);
 	}
 
 	/** Jumps to a position. `settled` is false while the position bar is still being dragged. */
 	seek(seconds: number, settled = true) {
-		if (!this.ready || this.duration === 0) return;
+		if (!this.#readyPlayer || this.duration === 0) return;
 		this.time = Math.min(Math.max(seconds, 0), this.duration);
 		this.#ignorePositionUntil = settled ? performance.now() + SEEK_SETTLE_MS : Infinity;
-		this.#player?.seekTo(this.time, settled);
+		this.#readyPlayer.seekTo(this.time, settled);
 	}
 
 	setVolume(volume: number) {
@@ -138,9 +143,9 @@ class PlayerState {
 	}
 
 	#applyVolume() {
-		this.#player?.setVolume(this.volume);
-		if (this.muted) this.#player?.mute();
-		else this.#player?.unMute();
+		this.#readyPlayer?.setVolume(this.volume);
+		if (this.muted) this.#readyPlayer?.mute();
+		else this.#readyPlayer?.unMute();
 	}
 
 	#removeVideo() {
@@ -167,9 +172,9 @@ class PlayerState {
 			return;
 		}
 		this.status = 'loading';
-		if (this.ready) {
+		if (this.#readyPlayer) {
 			this.#videoId = videoId;
-			this.#player?.loadVideoById(videoId);
+			this.#readyPlayer.loadVideoById(videoId);
 			return;
 		}
 		// Still loading, or failed to: start over with this video.
@@ -243,6 +248,7 @@ class PlayerState {
 	}
 
 	#onError(code: number) {
+		clearTimeout(this.#readyTimer);
 		if (this.#songKey !== null && UNPLAYABLE_ERRORS.includes(code))
 			this.#unplayable.add(this.#songKey);
 		this.status = 'failed';

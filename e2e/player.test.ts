@@ -32,6 +32,8 @@ interface Fake {
 	volume: number;
 	muted: boolean;
 	created: number;
+	/** Milliseconds before the player is ready. */
+	readyDelay: number;
 	unblock: () => void;
 }
 declare global {
@@ -59,7 +61,13 @@ const STAND_IN = `
 				this.timer = setInterval(() => {
 					if (fake.playing) fake.time = Math.min(fake.time + 0.05, ${LENGTH});
 				}, 50);
-				setTimeout(() => this.events.onReady({}), 20);
+				// Like YouTube's, it has its functions only once it is ready.
+				const names = ['playVideo', 'pauseVideo', 'loadVideoById', 'seekTo', 'getCurrentTime', 'getDuration', 'mute', 'unMute', 'setVolume'];
+				for (const name of names) this[name] = undefined;
+				setTimeout(() => {
+					for (const name of names) delete this[name];
+					this.events.onReady({});
+				}, fake.readyDelay);
 			}
 			tell(state) { setTimeout(() => this.events.onStateChange({ data: state }), 0); }
 			playVideo() {
@@ -102,6 +110,7 @@ test.beforeEach(async ({ page, context }) => {
 			volume: -1,
 			muted: false,
 			created: 0,
+			readyDelay: 20,
 			unblock: () => {}
 		};
 	});
@@ -352,6 +361,21 @@ test('a video that fails says so and offers the YouTube search', async ({ page }
 	await page.evaluate(() => (window.fake.mode = 'play'));
 	await playFromCard(page, second);
 	await expect(controls(page)).not.toContainText('cannot be played');
+});
+
+test('a song paused while the video loads stays silent until play', async ({ page }) => {
+	const errors: Error[] = [];
+	page.on('pageerror', (error) => errors.push(error));
+	await page.evaluate(() => (window.fake.readyDelay = 2_000));
+	await playFromCard(page, first);
+	await cardButton(page, 'Pause', first).click();
+	await controls(page).getByRole('button', { name: 'Mute' }).click();
+	await expect(controls(page).getByLabel('Position')).toBeEnabled({ timeout: 15_000 });
+	expect(await fake(page)).toMatchObject({ playing: false, muted: true });
+
+	await cardButton(page, 'Play', first).click();
+	await expect.poll(async () => (await fake(page)).playing).toBe(true);
+	expect(errors).toEqual([]);
 });
 
 test('when the browser blocks the sound, the player says to tap the video', async ({ page }) => {
