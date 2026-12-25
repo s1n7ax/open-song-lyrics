@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
-	import SongCard from '$lib/components/ui/song-card/song-card.svelte';
+	import SongLink from '$lib/components/ui/song-link/song-link.svelte';
 	import type { Song } from '../../../../state/songs.svelte';
 	import SongPopup from '../song-popup/song-popup.svelte';
 	import { LyricsRequestDialog } from '$lib/components/ui/lyrics-request';
@@ -54,8 +54,7 @@
 		inputRef?.focus();
 	};
 
-	const openSong = (ev: MouseEvent, song: Song) => {
-		ev.preventDefault();
+	const openSong = (song: Song) => {
 		selectedSong = song;
 		isDrawerOpened = true;
 	};
@@ -71,9 +70,7 @@
 </script>
 
 {#snippet songLink(song: Song, matchedLine?: string)}
-	<a href="/#" role="button" onclick={(ev) => openSong(ev, song)}>
-		<SongCard {song} {matchedLine}></SongCard>
-	</a>
+	<SongLink {song} {matchedLine} onOpen={() => openSong(song)} />
 {/snippet}
 
 <div class="grid h-full min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-3">

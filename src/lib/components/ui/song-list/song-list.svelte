@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
-	import SongCard from '$lib/components/ui/song-card/song-card.svelte';
+	import SongLink from '$lib/components/ui/song-link/song-link.svelte';
 	import SongPopup from '$lib/components/ui/song-popup/song-popup.svelte';
 	import type { Song } from '../../../../state/songs.svelte';
 
@@ -17,17 +17,14 @@
 <ScrollArea>
 	<div class="grid grid-cols-1 gap-3 pb-6">
 		{#each songs as song}
-			<a
-				href="/#"
-				role="button"
-				onclick={(ev) => {
-					ev.preventDefault();
+			<SongLink
+				{song}
+				{exceptArtist}
+				onOpen={() => {
 					selectedSong = song;
 					isDrawerOpened = true;
 				}}
-			>
-				<SongCard {song} {exceptArtist}></SongCard>
-			</a>
+			/>
 		{/each}
 	</div>
 </ScrollArea>

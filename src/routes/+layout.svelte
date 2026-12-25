@@ -7,6 +7,7 @@
 	import Spinner from '$lib/components/ui/spinner/spinner.svelte';
 	import { SongDao } from '$lib/dao/song-dao';
 	import { UPGRADE_BLOCKED_EVENT } from '$lib/db/db';
+	import { Player } from '$lib/components/ui/player';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
 	import { RefreshCcw, MoreVertical } from '@lucide/svelte';
 
@@ -27,7 +28,9 @@
 	});
 </script>
 
-<div class="grid h-full w-full grid-cols-1 grid-rows-1 justify-items-center">
+<div
+	class="grid h-full w-full grid-cols-1 grid-rows-1 justify-items-center pb-[var(--player-height)]"
+>
 	<div
 		class="grid w-full max-w-2xl grid-rows-[auto_minmax(0,1fr)] gap-4 overflow-hidden px-4 pt-3 sm:px-6 sm:pt-6"
 	>
@@ -67,3 +70,5 @@
 		{/if}
 	</div>
 </div>
+
+<Player />

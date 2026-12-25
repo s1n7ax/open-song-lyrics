@@ -50,6 +50,7 @@ pnpm db:studio   # Open Drizzle Studio
 - **SongDownloader**: Handles initial song data download and IndexedDB storage
 - **SongSearch**: Main search interface with real-time filtering
 - **Song Popup/Card**: Display song lyrics and metadata
+- **Player**: Plays a song's recording in one YouTube video that never leaves `+layout.svelte` (`src/state/player.svelte.ts`, ADR 0009)
 - **Service Worker**: Provides offline capability with cache-first strategy
 
 ### Database Layer

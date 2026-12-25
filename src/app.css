@@ -49,6 +49,15 @@
 }
 
 @layer base {
+	/* The player's bar: what is left of the screen above it holds everything else. */
+	:root {
+		--player-height: 0px;
+	}
+
+	:root[data-player] {
+		--player-height: 221px;
+	}
+
 	body {
 		/* Sinhala inside UI text falls back to the bundled Sinhala face, not to boxes. */
 		font-family: ui-sans-serif, system-ui, 'Abhaya Libre Sinhala', sans-serif;

@@ -67,7 +67,7 @@
 	}}
 	closeOnOutsideClick={true}
 >
-	<AlertDialog.Content class="max-h-svh overflow-y-auto">
+	<AlertDialog.Content>
 		<AlertDialog.Header class="text-left">
 			<AlertDialog.Title class="font-book text-3xl font-bold">Request a song</AlertDialog.Title>
 			<AlertDialog.Description>

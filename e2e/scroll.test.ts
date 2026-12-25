@@ -181,7 +181,9 @@ test('the lyrics popup scrolls a long song', async ({ page, isMobile }) => {
 		dialog.getByRole('button', { name: 'Favorite' }),
 		dialog.getByRole('button', { name: 'Add to playlist' })
 	];
-	await expect(dialog.getByRole('button')).toHaveCount(corner.length);
+	// A song with a recording has its play button too, with its title.
+	const play = dialog.getByRole('button', { name: 'Play', exact: true });
+	await expect(dialog.getByRole('button')).toHaveCount(corner.length + (await play.count()));
 	await expect(dialog.getByRole('button', { name: /close/i })).toHaveCount(1);
 	await expect(dialog.getByRole('button', { name: 'Copy' })).toHaveCount(0);
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
 	import * as AlertDialog from '$lib/components/ui/alert-dialog';
-	import SongCard from '$lib/components/ui/song-card/song-card.svelte';
+	import SongLink from '$lib/components/ui/song-link/song-link.svelte';
 	import SongPopup from '$lib/components/ui/song-popup/song-popup.svelte';
 	import {
 		FAVORITES_ID,
@@ -138,17 +138,13 @@
 						>
 						<div class="min-w-0 flex-1">
 							{#if song}
-								<a
-									href="/#"
-									role="button"
-									onclick={(ev) => {
-										ev.preventDefault();
+								<SongLink
+									{song}
+									onOpen={() => {
 										selected = song;
 										popupOpen = true;
 									}}
-								>
-									<SongCard {song} />
-								</a>
+								/>
 							{:else}
 								<div
 									class="border-rule bg-paper grid gap-1 rounded-xl border border-dashed px-4 pt-3 pb-3.5"
