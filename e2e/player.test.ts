@@ -331,6 +331,43 @@ test('the player hides no lyrics and no list', async ({ page }) => {
 	);
 });
 
+test('the controls stay on the video while the lyrics open and close', async ({ page }) => {
+	await playFromCard(page, first);
+	// Looks at every frame: the controls must lie on the video, and nothing around them may fade.
+	await page.evaluate(() => {
+		const seen = { frames: 0, off: 0 };
+		Object.assign(window, { seen });
+		const look = () => {
+			const video = document.querySelector('[data-player-video]')!.getBoundingClientRect();
+			const shown = [...document.querySelectorAll('[data-player-controls]')].some((el) => {
+				const box = el.getBoundingClientRect();
+				if (Math.abs(box.top - video.top) > 0.1 || Math.abs(box.width - video.width) > 0.1)
+					return false;
+				for (let node: Element | null = el; node; node = node.parentElement)
+					if (getComputedStyle(node).opacity !== '1') return false;
+				return true;
+			});
+			seen.frames++;
+			if (!shown) seen.off++;
+			requestAnimationFrame(look);
+		};
+		requestAnimationFrame(look);
+	});
+	const seen = () =>
+		page.evaluate(() => (window as unknown as { seen: { frames: number; off: number } }).seen);
+
+	await card(page, first).click();
+	await expect(dialog(page).locator('[data-player-controls]')).toBeVisible();
+	await page.waitForTimeout(400); // Longer than the popup's animation.
+	expect((await seen()).frames).toBeGreaterThan(5);
+	expect((await seen()).off).toBe(0);
+
+	await dialog(page).getByRole('button', { name: 'Close', exact: true }).click();
+	await expect(dialog(page)).toHaveCount(0);
+	await page.waitForTimeout(400);
+	expect((await seen()).off).toBe(0);
+});
+
 test('the controls stay on the video when nothing is touched', async ({ page }) => {
 	await playFromCard(page, first);
 	await card(page, first).click();

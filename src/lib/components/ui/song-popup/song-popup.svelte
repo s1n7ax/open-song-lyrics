@@ -44,8 +44,12 @@
 </script>
 
 <AlertDialog.Root bind:open onOpenChange={onClose} closeOnOutsideClick={true} {onOutsideClick}>
-	<!-- With a song in the player, the video shows through the popup, under the controls. -->
+	<!--
+		With a song in the player, the video shows through the popup, under the controls. The popup then
+		opens and closes at once: its animation would move the controls off the video and fade them.
+	-->
 	<AlertDialog.Content
+		transitionConfig={playerState.song ? { duration: 0 } : undefined}
 		class="z-60 grid max-w-2xl grid-rows-[minmax(0,1fr)_auto] gap-0 overflow-hidden border-0 p-0 {playerState.song
 			? 'pointer-events-none top-auto bottom-0 h-svh max-h-svh translate-y-0 bg-transparent sm:h-[96svh] sm:rounded-t-xl'
 			: 'h-svh sm:h-[92svh] sm:rounded-xl'}"
