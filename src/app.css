@@ -49,6 +49,16 @@
 }
 
 @layer base {
+	/* The player: what is left of the screen above it holds everything else. */
+	:root {
+		--player-height: 0px;
+	}
+
+	:root[data-player] {
+		/* As tall as a 16:9 video across the screen, but leaving most of the screen to the lyrics. */
+		--player-height: clamp(200px, min(56.25vw, 34svh), 270px);
+	}
+
 	body {
 		/* Sinhala inside UI text falls back to the bundled Sinhala face, not to boxes. */
 		font-family: ui-sans-serif, system-ui, 'Abhaya Libre Sinhala', sans-serif;
@@ -61,6 +71,13 @@
 		outline: 2px solid var(--color-violet);
 		outline-offset: 2px;
 	}
+}
+
+/* Where the video lies; the controls take the same place on top of it. */
+.player-frame {
+	margin-inline: auto;
+	height: var(--player-height);
+	width: min(100%, calc(var(--player-height) * 16 / 9));
 }
 
 /* An exercise-book page: the red double margin line down the left. */

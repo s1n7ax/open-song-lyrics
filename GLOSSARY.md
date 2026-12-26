@@ -77,7 +77,7 @@ A web page with a song's lyrics that a correction to the corpus is checked again
 _Avoid_: Original lyrics, correct lyrics, scraped lyrics
 
 **Song card**:
-The tile that stands for one song wherever songs are listed: its Sinhala title, English title, artists with their artist pictures (or initials), and a lyrics preview. Tapping it opens the song's lyrics.
+The tile that stands for one song wherever songs are listed: its Sinhala title, English title, artists with their artist pictures (or initials), a lyrics preview, and its play button. Tapping it opens the song's lyrics.
 _Avoid_: Song row, result item, tile
 
 **Lyrics preview**:
@@ -105,7 +105,7 @@ The control at the top of the main screen that flips between song search, artist
 _Avoid_: Tabs, mode toggle
 
 **Playlist**:
-A user's own named, ordered list of songs, kept on their device. It holds lyrics to open, not audio to play.
+A user's own named, ordered list of songs, kept on their device. It lists songs to open or play one at a time; it does not play them in a row.
 _Avoid_: Set list, collection, saved songs (for a named list)
 
 **Favorites**:
@@ -119,3 +119,11 @@ _Avoid_: Backup (for the file), export (for the file)
 **Unavailable song**:
 A song saved in a playlist that the downloaded corpus no longer has: no song in it has the same Sinhala title and artists. It stays in the playlist, marked "no longer available", until the user removes it.
 _Avoid_: Missing song (that is a lyrics request), deleted song
+
+**Recording**:
+The YouTube video of a song, sung by its credited artists, that the app plays. Karaoke and other singers' versions are not recordings of the song.
+_Avoid_: Track, audio, video (when the song's recording is meant)
+
+**Player**:
+The part of the screen that plays one recording: the YouTube video with the app's controls on top.
+_Avoid_: Media bar, audio player, mini player

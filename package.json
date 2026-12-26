@@ -21,7 +21,8 @@
 		"artists:pictures": "node scripts/artist-pictures/cli.js",
 		"songs:dedup": "node scripts/song-dedup/cli.js",
 		"songs:fetch": "node scripts/song-fix/fetch.js",
-		"songs:fix": "node scripts/song-fix/cli.js"
+		"songs:fix": "node scripts/song-fix/cli.js",
+		"songs:recordings": "node scripts/recordings/cli.js"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.22.0",

@@ -1,6 +1,7 @@
 /// <reference types="@sveltejs/kit" />
 import { build, files, version } from '$service-worker';
 import { isCommonsFile } from '$lib/utils/wikimedia';
+import { isYouTube } from '$lib/player/youtube';
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
@@ -44,6 +45,9 @@ self.addEventListener('fetch', (event) => {
 	if (event.request.method !== 'GET') return;
 
 	const url = new URL(event.request.url);
+
+	// The player's script must come from YouTube each time, and never be kept.
+	if (isYouTube(url)) return;
 
 	// Cache first: a picture's address names one file version, so a kept copy never goes stale.
 	// When it is neither kept nor reachable the request fails and the app shows the placeholder.

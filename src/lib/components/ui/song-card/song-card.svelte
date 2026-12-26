@@ -29,7 +29,8 @@
 <article
 	class="border-hairline hover:border-violet/50 grid grid-cols-1 gap-1 rounded-xl border bg-white px-4 pt-3 pb-3.5 transition-colors"
 >
-	<div class="flex min-w-0 items-start gap-3">
+	<!-- The space on the right is for the play button, which `SongLink` lays over the card. -->
+	<div class="flex min-w-0 items-start gap-3 pr-16">
 		{#if artists.length}
 			<div class="flex shrink-0 pt-1">
 				{#each artists as artist, i}

@@ -18,7 +18,8 @@
 		{transition}
 		{transitionConfig}
 		class={cn(
-			'border-hairline fixed top-[50%] left-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-white p-6 shadow-[0_16px_48px_rgba(37,33,79,0.2)] sm:rounded-xl md:w-full',
+			// Centred in the part of the screen the player leaves free.
+			'border-hairline fixed top-[calc((100svh-var(--player-height))/2)] left-[50%] z-50 grid max-h-[calc(100svh-var(--player-height))] w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 overflow-y-auto border bg-white p-6 shadow-[0_16px_48px_rgba(37,33,79,0.2)] sm:rounded-xl md:w-full',
 			className
 		)}
 		{...$$restProps}
