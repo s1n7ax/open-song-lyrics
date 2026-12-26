@@ -3,8 +3,8 @@
 	import PlayerControls from './player-controls.svelte';
 
 	/**
-	 * The player's bar at the bottom of the screen. Its video stays in this one place while screens
-	 * and lyrics open and close: moving an iframe in the page reloads it.
+	 * The player at the bottom of the screen: the video with the controls on top. The video stays in
+	 * this one place while screens and lyrics open and close: moving an iframe in the page reloads it.
 	 */
 	let video: HTMLElement;
 
@@ -16,23 +16,21 @@
 	$effect(() => playerState.attach(video));
 </script>
 
-{#if playerState.song && !playerState.controlsInLyrics}
-	<section aria-label="Player" class="fixed inset-x-0 bottom-0 z-40 bg-white">
-		<div class="mx-auto max-w-2xl"><PlayerControls /></div>
-	</section>
-{/if}
-
 <!--
-	Above the lyrics and every dialog (z-50): YouTube's rules forbid covering the video, hiding it,
-	or making it smaller than 200 by 200 pixels (ADR 0009).
+	Above the dialogs' backdrop (z-50) and below the opened lyrics (z-60), which bring the controls
+	and leave this place see-through. Only the controls may cover the video, and it must not be
+	hidden or smaller than 200 by 200 pixels (ADR 0009).
 -->
-<div
-	class="pointer-events-none fixed inset-x-0 bottom-0 z-60 mx-auto max-w-2xl p-2.5"
+<section
+	aria-label="Player"
+	data-player-band
+	class="bg-ink fixed inset-x-0 bottom-0 z-55 mx-auto grid max-w-2xl grid-cols-1 *:[grid-area:1/1]"
 	class:hidden={!playerState.song}
 >
+	<div bind:this={video} data-player-video class="player-frame overflow-hidden"></div>
+	<!-- Darkens the video, so the controls can be read on any picture. -->
 	<div
-		bind:this={video}
-		data-player-video
-		class="bg-ink pointer-events-auto h-[200px] w-[200px] overflow-hidden sm:w-[320px]"
+		class="player-frame pointer-events-none bg-linear-to-b from-black/70 via-black/35 to-black/80"
 	></div>
-</div>
+	{#if !playerState.controlsInLyrics}<PlayerControls />{/if}
+</section>

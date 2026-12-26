@@ -13,7 +13,7 @@
 	import PlaylistPicker from '$lib/components/ui/playlist-picker/playlist-picker.svelte';
 	import { artistHash } from '$lib/utils/artists';
 	import PlayButton from '$lib/components/ui/play-button/play-button.svelte';
-	import { isPlayerVideo, PlayerControls } from '$lib/components/ui/player';
+	import { isPlayer, PlayerControls } from '$lib/components/ui/player';
 	import { playerState } from '../../../../state/player.svelte';
 	import { FAVORITES_ID } from '$lib/playlists/playlists';
 	import { playlistState } from '$lib/playlists/playlist-state.svelte';
@@ -34,9 +34,9 @@
 		return () => (playerState.controlsInLyrics = false);
 	});
 
-	/** The video lies over the popup, outside it; a tap on it is no reason to close the lyrics. */
+	/** The video shows through the popup but is outside it; a tap on it must not close the lyrics. */
 	const onOutsideClick = (ev: PointerEvent | MouseEvent | TouchEvent) => {
-		if (isPlayerVideo(ev.target)) ev.preventDefault();
+		if (isPlayer(ev.target)) ev.preventDefault();
 	};
 
 	const corner =
@@ -44,12 +44,13 @@
 </script>
 
 <AlertDialog.Root bind:open onOpenChange={onClose} closeOnOutsideClick={true} {onOutsideClick}>
+	<!-- With a song in the player, the video shows through the popup, under the controls. -->
 	<AlertDialog.Content
-		class="grid max-w-2xl grid-rows-[minmax(0,1fr)_auto] gap-0 overflow-hidden border-0 p-0 {playerState.song
-			? 'top-auto bottom-0 h-svh max-h-svh translate-y-0 sm:h-[96svh] sm:rounded-t-xl'
+		class="z-60 grid max-w-2xl grid-rows-[minmax(0,1fr)_auto] gap-0 overflow-hidden border-0 p-0 {playerState.song
+			? 'pointer-events-none top-auto bottom-0 h-svh max-h-svh translate-y-0 bg-transparent sm:h-[96svh] sm:rounded-t-xl'
 			: 'h-svh sm:h-[92svh] sm:rounded-xl'}"
 	>
-		<div class="relative grid min-h-0 grid-cols-1 grid-rows-1">
+		<div class="pointer-events-auto relative grid min-h-0 grid-cols-1 grid-rows-1 bg-white">
 			<!-- Saving sits by the ✕, so it stays in reach however far the lyrics are scrolled. -->
 			<div class="absolute top-3 right-3 z-10 flex items-center gap-1">
 				<button

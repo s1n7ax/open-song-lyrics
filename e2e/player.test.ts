@@ -141,12 +141,17 @@ async function playFromCard(page: Page, song: Song) {
 
 const bottom = (box: { y: number; height: number }) => box.y + box.height;
 
-/** The video is big enough, on screen, and the topmost thing at its corners and middle. */
-async function expectVideoUncovered(page: Page) {
+/** The video is a wide one, big enough, on screen, and covered by nothing but the controls. */
+async function expectVideoShown(page: Page) {
 	const box = (await video(page).boundingBox())!;
 	expect(box.width).toBeGreaterThanOrEqual(200);
 	expect(box.height).toBeGreaterThanOrEqual(200);
-	const uncovered = await video(page).evaluate((el) => {
+	expect(box.width / box.height).toBeCloseTo(16 / 9, 1);
+	const { width, height } = page.viewportSize()!;
+	if (width === 390) expect(box.width).toBe(width);
+	expect(bottom(box)).toBeLessThanOrEqual(height + 1);
+	expect(await controls(page).boundingBox()).toEqual(box);
+	const shown = await video(page).evaluate((el) => {
 		const { left, right, top, bottom } = el.getBoundingClientRect();
 		const points = [
 			[left + 2, top + 2],
@@ -155,10 +160,20 @@ async function expectVideoUncovered(page: Page) {
 			[right - 2, bottom - 2],
 			[(left + right) / 2, (top + bottom) / 2]
 		];
-		return points.every(([x, y]) => el.contains(document.elementFromPoint(x, y)));
+		return points.every(([x, y]) => {
+			const top = document.elementFromPoint(x, y);
+			return el.contains(top) || !!top?.closest('[data-player-controls]');
+		});
 	});
-	expect(uncovered).toBe(true);
+	expect(shown).toBe(true);
 }
+
+/** Whether a tap at this point reaches the video, rather than a control. */
+const isVideoAt = (page: Page, { x, y }: { x: number; y: number }) =>
+	page.evaluate(
+		([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-player-video]'),
+		[x, y]
+	);
 
 async function setSlider(slider: Locator, value: number) {
 	await slider.evaluate((el: HTMLInputElement, value) => {
@@ -181,7 +196,7 @@ test('a card plays its song without opening the lyrics, and nothing goes to YouT
 	await expect.poll(async () => (await fake(page)).playing).toBe(true);
 	expect((await fake(page)).videoId).toBe(recordings[songKey(first)]);
 	expect(youTubeRequests).toHaveLength(1);
-	await expectVideoUncovered(page);
+	await expectVideoShown(page);
 
 	// The rest of the card still opens the lyrics, and the song plays on in the same video.
 	await card(page, first).click();
@@ -238,7 +253,7 @@ test('the opened lyrics play the song and all controls work there', async ({ pag
 	expect(await fake(page)).toMatchObject({ volume: 30, muted: false });
 
 	await expect(popup).toBeVisible();
-	await expectVideoUncovered(page);
+	await expectVideoShown(page);
 
 	await bar.getByRole('button', { name: 'Close player' }).click();
 	await expect(bar).toHaveCount(0);
@@ -256,21 +271,25 @@ test('the controls work with the keyboard while the lyrics are open', async ({ p
 	await page.keyboard.press('Enter');
 	const bar = controls(page);
 	const position = bar.getByLabel('Position');
+	const back = bar.getByRole('button', { name: 'Back 10 seconds' });
 	await expect(position).toBeEnabled();
 
 	// Tab reaches the controls from the lyrics.
 	for (let i = 0; i < 30; i++) {
-		if (await position.evaluate((el) => el === document.activeElement)) break;
+		if (await back.evaluate((el) => el === document.activeElement)) break;
 		await page.keyboard.press('Tab');
 	}
+	await expect(back).toBeFocused();
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
 	await expect(position).toBeFocused();
 	const before = (await fake(page)).time;
 	for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
 	expect((await fake(page)).time).toBeGreaterThanOrEqual(before + 4);
 
-	await page.keyboard.press('Tab');
-	await expect(bar.getByRole('button', { name: 'Back 10 seconds' })).toBeFocused();
-	await page.keyboard.press('Tab');
+	await page.keyboard.press('Shift+Tab');
+	await page.keyboard.press('Shift+Tab');
 	await page.keyboard.press('Space');
 	await expect.poll(async () => (await fake(page)).playing).toBe(false);
 	await expect(dialog(page)).toBeVisible();
@@ -294,11 +313,14 @@ test('the player hides no lyrics and no list', async ({ page }) => {
 			return bottom(line) <= (await controls(page).boundingBox())!.y;
 		})
 		.toBe(true);
-	await expectVideoUncovered(page);
+	await expectVideoShown(page);
 
 	// A tap on the video is meant for YouTube, not for closing the lyrics.
 	await page.waitForTimeout(200); // Outside taps are ignored just after the lyrics open.
-	await video(page).click();
+	const { x, y, height } = (await video(page).boundingBox())!;
+	const gap = { x: x + 20, y: y + height / 2 };
+	expect(await isVideoAt(page, gap)).toBe(true);
+	await page.mouse.click(gap.x, gap.y);
 	await expect(popup).toBeVisible();
 
 	// The sheet over the lyrics stays above the player too.
@@ -307,6 +329,34 @@ test('the player hides no lyrics and no list', async ({ page }) => {
 	expect(bottom((await sheet.boundingBox())!)).toBeLessThanOrEqual(
 		(await controls(page).boundingBox())!.y + 1
 	);
+});
+
+test('the controls stay on the video when nothing is touched', async ({ page }) => {
+	await playFromCard(page, first);
+	await card(page, first).click();
+	await expect(dialog(page).locator('[data-player-controls]')).toBeVisible();
+	await page.waitForTimeout(10_000);
+	const bar = controls(page);
+	const buttons = ['Close player', 'Back 10 seconds', 'Pause', 'Forward 10 seconds', 'Mute'];
+	const all = [
+		...buttons.map((name) => bar.getByRole('button', { name })),
+		bar.getByLabel('Position'),
+		bar.getByLabel('Volume'),
+		bar.locator('[data-player-time]'),
+		bar.locator('[data-player-duration]')
+	];
+	for (const control of all) {
+		await expect(control).toBeInViewport({ ratio: 1 });
+		// Nor faded out, on it or on anything around it.
+		const opacity = await control.evaluate((el) => {
+			let lowest = 1;
+			for (let node: Element | null = el; node; node = node.parentElement)
+				lowest = Math.min(lowest, Number(getComputedStyle(node).opacity));
+			return lowest;
+		});
+		expect(opacity).toBe(1);
+	}
+	await expectVideoShown(page);
 });
 
 test('a second song replaces the first, and the song plays on through the app', async ({
@@ -383,6 +433,9 @@ test('when the browser blocks the sound, the player says to tap the video', asyn
 	await search(page, first);
 	await cardButton(page, 'Play', first).click();
 	await expect(controls(page)).toContainText('Tap the video');
+	// The play button lies on the middle of the video, and must not catch that tap.
+	const { x, y, width, height } = (await video(page).boundingBox())!;
+	expect(await isVideoAt(page, { x: x + width / 2, y: y + height / 2 })).toBe(true);
 	await page.evaluate(() => window.fake.unblock());
 	await expect(controls(page)).not.toContainText('Tap the video');
 	await expect(cardButton(page, 'Pause', first)).toBeVisible();

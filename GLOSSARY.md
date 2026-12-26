@@ -125,5 +125,5 @@ The YouTube video of a song, sung by its credited artists, that the app plays. K
 _Avoid_: Track, audio, video (when the song's recording is meant)
 
 **Player**:
-The part of the screen that plays one recording: the small YouTube video and the app's controls.
+The part of the screen that plays one recording: the YouTube video with the app's controls on top.
 _Avoid_: Media bar, audio player, mini player
